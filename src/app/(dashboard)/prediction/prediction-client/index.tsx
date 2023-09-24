@@ -37,7 +37,7 @@ export default function PredictionClient({ board, accessToken, cloudId }: Predic
           setLoading(false);
         }}
         isLoading={isLoading}>
-        Envoyer les Issues
+        Réévaluer les issues
       </ButtonWithLoading>
       {isLoading && <Loading></Loading>}
       {issues.map((issue) => (
