@@ -1,4 +1,3 @@
-import React from 'react';
 import { Member } from '@/app/(dashboard)/schedules/calendar/member.service';
 import { Controller, useForm } from 'react-hook-form';
 import { format } from 'date-fns';

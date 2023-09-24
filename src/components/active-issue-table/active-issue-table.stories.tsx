@@ -1,16 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import ActiveIssueTable from './index';
+import IssueTable from './index';
 import { seedDoingIssues, seedDoneIssues, seedToDoIssues } from '@/seeds/issue';
 
 const meta = {
-  component: ActiveIssueTable,
+  component: IssueTable,
   parameters: {
     layout: 'fullscreen',
   },
   tags: ['autodocs'],
   argTypes: {},
-} satisfies Meta<typeof ActiveIssueTable>;
+} satisfies Meta<typeof IssueTable>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

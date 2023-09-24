@@ -1,6 +1,5 @@
 import { format, parseISO } from 'date-fns';
 import { ActiveSprint } from '@/lib/sprint.service';
-import React from 'react';
 
 interface SprintPanelProps {
   sprint: ActiveSprint;

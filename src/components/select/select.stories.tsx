@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 
 import Select from '.';
 import { seedBoards } from '@/seeds/board';
-import React from 'react';
+
 import SelectItem from '@/components/select/select-item';
 
 const meta = {

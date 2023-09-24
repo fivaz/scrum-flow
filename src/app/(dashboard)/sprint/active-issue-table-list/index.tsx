@@ -1,7 +1,7 @@
-import ActiveIssueTable from './active-issue-table';
 import { getIssuesFromSprintWithTimeSpent } from '@/lib/issue/issue-time-spent.service';
 import { Sprint } from '@/lib/sprint.service';
 import { Board } from '@/lib/board.service';
+import IssueTable from '@/components/active-issue-table';
 
 interface CurrentIssueListProps {
   board: Board;
@@ -28,9 +28,9 @@ export default async function ActiveIssueTableList({
 
   return (
     <div className="flex flex-col gap-6 mt-4">
-      <ActiveIssueTable label="To Do" issues={toDoIssues}></ActiveIssueTable>
-      <ActiveIssueTable label="Doing" issues={doingIssues}></ActiveIssueTable>
-      <ActiveIssueTable label="Done" issues={doneIssues}></ActiveIssueTable>
+      <IssueTable label="To Do" issues={toDoIssues}></IssueTable>
+      <IssueTable label="Doing" issues={doingIssues}></IssueTable>
+      <IssueTable label="Done" issues={doneIssues}></IssueTable>
     </div>
   );
 }

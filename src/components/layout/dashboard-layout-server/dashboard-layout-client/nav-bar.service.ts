@@ -6,6 +6,7 @@ export const navigation: Link[] = [
   { name: 'Rapport des sprints', href: '/report' },
   { name: 'Plan de travail', href: '/schedules' },
   { name: 'Prédiction des sprints', href: '/prediction' },
+  { name: 'Issues précédentes', href: '/previous-issues' },
 ];
 
 export function getPrivateLinks(): Link[] {

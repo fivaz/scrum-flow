@@ -47,7 +47,7 @@ async function refreshAccessToken(token: JWT): Promise<JWT> {
 }
 
 export const config = {
-  matcher: ['/sprint', '/prediction', '/report', '/schedules'],
+  matcher: ['/sprint', '/report', '/schedules', '/prediction', '/previous-issues'],
 };
 
 function signOut(request: NextRequest) {

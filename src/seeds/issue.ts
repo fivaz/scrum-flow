@@ -1,4 +1,5 @@
 import { IssueWithTimeSpent } from '@/lib/issue/issue.service';
+import { DoneIssue } from '@/app/(dashboard)/previous-issues/previous-issue-table-server/service';
 
 export const seedToDoIssues: IssueWithTimeSpent[] = [
   {
@@ -378,7 +379,7 @@ export const seedDoingIssues: IssueWithTimeSpent[] = [
   },
 ];
 
-export const seedDoneIssues: IssueWithTimeSpent[] = [
+export const seedDoneIssues: DoneIssue[] = [
   {
     changelog: {
       maxResults: 1,
@@ -417,6 +418,7 @@ export const seedDoneIssues: IssueWithTimeSpent[] = [
     },
     estimation: 8,
     timeSpent: 500000,
+    completedDate: new Date().toISOString(),
   },
   {
     changelog: {
@@ -456,6 +458,7 @@ export const seedDoneIssues: IssueWithTimeSpent[] = [
     },
     estimation: 8,
     timeSpent: 500000,
+    completedDate: new Date().toISOString(),
   },
   {
     changelog: {
@@ -495,6 +498,7 @@ export const seedDoneIssues: IssueWithTimeSpent[] = [
     },
     estimation: 8,
     timeSpent: 500000,
+    completedDate: new Date().toISOString(),
   },
 ];
 

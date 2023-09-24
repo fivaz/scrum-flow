@@ -1,13 +1,11 @@
-import React from 'react';
-
 interface ActiveIssueTableSkeletonProps {
-  label: string;
+  label?: string;
 }
 
 export default function ActiveIssueTableSkeleton({ label }: ActiveIssueTableSkeletonProps) {
   return (
     <div className="p-6 border border-gray-200 rounded-lg shadow bg-gray-100">
-      <h3 className="text-lg leading-6 font-medium text-gray-900 mb-2">{label}</h3>
+      {label && <h3 className="text-lg leading-6 font-medium text-gray-900 mb-2">{label}</h3>}
       <div className="flex flex-col">
         <div className="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
           <div className="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">

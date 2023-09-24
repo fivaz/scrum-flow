@@ -1,13 +1,10 @@
 'use client';
 import { useEffect, useState } from 'react';
 import Loading from '@/components/loading';
-import {
-  getIssuesFromBacklogWithPrediction,
-  sendIssues,
-} from '@/app/(dashboard)/prediction/prediction-client/service';
+import { getIssuesFromBacklogWithPrediction } from '@/app/(dashboard)/prediction/prediction-client/service';
 import { Board } from '@/lib/board.service';
-import ButtonWithLoading from '@/components/button-with-loading';
 import { IssueWithTimeSpent } from '@/lib/issue/issue.service';
+import IssueTable from '@/components/active-issue-table';
 
 interface PredictionClientProps {
   board: Board;
@@ -30,19 +27,8 @@ export default function PredictionClient({ board, accessToken, cloudId }: Predic
   return (
     <div className="text-2xl font-bold">
       PredictionClient
-      <ButtonWithLoading
-        onClick={async () => {
-          setLoading(true);
-          await sendIssues(board, accessToken, cloudId);
-          setLoading(false);
-        }}
-        isLoading={isLoading}>
-        Réévaluer les issues
-      </ButtonWithLoading>
       {isLoading && <Loading></Loading>}
-      {issues.map((issue) => (
-        <p key={issue.key}>{issue.key}</p>
-      ))}
+      <IssueTable issues={issues} />
     </div>
   );
 }

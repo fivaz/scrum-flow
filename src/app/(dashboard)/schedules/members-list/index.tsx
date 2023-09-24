@@ -1,4 +1,3 @@
-import React from 'react';
 import { Member } from '@/app/(dashboard)/schedules/calendar/member.service';
 import ButtonWithLoading from '@/components/button-with-loading';
 

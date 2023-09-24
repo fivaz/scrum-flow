@@ -1,16 +1,21 @@
 import { IssueWithTimeSpent } from '@/lib/issue/issue.service';
-import React from 'react';
+
 import { formatMilliseconds } from '@/lib/formatters';
 
 interface IssueTableProps {
-  label: string;
+  label?: string;
   issues: IssueWithTimeSpent[];
+  timeSpentLabel?: string;
 }
 
-export default function ActiveIssueTable({ issues, label }: IssueTableProps) {
+export default function IssueTable({
+  issues,
+  label,
+  timeSpentLabel = 'Temps passé',
+}: IssueTableProps) {
   return (
     <div className="p-6 border border-gray-200 rounded-lg shadow bg-gray-100">
-      <h3 className="text-lg leading-6 font-medium text-gray-900 mb-2">{label}</h3>
+      {label && <h3 className="text-lg leading-6 font-medium text-gray-900 mb-2">{label}</h3>}
       <div className="flex flex-col">
         <div className="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
           <div className="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">
@@ -31,7 +36,7 @@ export default function ActiveIssueTable({ issues, label }: IssueTableProps) {
                     <th
                       scope="col"
                       className="w-3/12 px-6 py-3 font-medium text-xs tracking-wider text-right">
-                      Temps passé
+                      {timeSpentLabel}
                     </th>
                   </tr>
                 </thead>
