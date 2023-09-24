@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import Loading from '@/components/loading';
 import {
-  getIssuesFromBacklog,
+  getIssuesFromBacklogWithPrediction,
   sendIssues,
 } from '@/app/(dashboard)/prediction/prediction-client/service';
 import { Board } from '@/lib/board.service';
@@ -21,8 +21,8 @@ export default function PredictionClient({ board, accessToken, cloudId }: Predic
 
   useEffect(() => {
     setLoading(true);
-    getIssuesFromBacklog(board.id, accessToken, cloudId).then((issues) => {
-      setIssues(issues);
+    getIssuesFromBacklogWithPrediction(board.id, accessToken, cloudId).then((issues) => {
+      // setIssues(issues);
       setLoading(false);
     });
   }, [accessToken, board.id, cloudId]);

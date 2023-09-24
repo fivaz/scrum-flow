@@ -3,6 +3,7 @@ import {
   addEstimationToIssuesWithChangeLog,
   getIssuesWithChangelog,
   getStatusHistory,
+  Issue,
   IssueWithChangeLog,
   IssueWithTimeSpent,
 } from '@/lib/issue/issue.service';
@@ -36,8 +37,6 @@ async function getIssuesWithTimeSpent(
 
 export type SimpleIssue = {
   id: string;
-  key: string;
-  summary: string;
   estimation: number | null;
   timeSpent: number;
   completedDate: string;
@@ -76,8 +75,6 @@ function simplifyIssue(issue: IssueWithTimeSpent): SimpleIssue | null {
 
   return {
     id: issue.id,
-    key: issue.key,
-    summary: issue.fields.summary,
     estimation: issue.estimation,
     timeSpent: issue.timeSpent,
     completedDate: completedDate,
@@ -101,21 +98,42 @@ const PATH = '/api/issues/';
 export async function sendIssues(board: Board, accessToken: string, cloudId: string) {
   const issues = await getIssuesWithTimeSpent(board, accessToken, cloudId);
 
-  console.log('first', issues[0].key);
-  console.log('last', issues[issues.length - 1].key);
-  console.log('issues.length', issues.length);
-
   const simpleIssues = convertIssuesToSimpleIssues(issues);
-
-  console.log('simpleIssues.length', simpleIssues.length);
 
   const response = await postBackEnd(PATH, simpleIssues, accessToken, cloudId);
 
   console.log(response);
 }
 
+function flattenIssues(issues: Issue[]): Pick<SimpleIssue, 'id' | 'estimation'>[] {
+  return issues.map((issue) => {
+    return {
+      id: issue.id,
+      estimation: issue.estimation,
+    };
+  });
+}
+
 // TODO check later if tickets that are in a sprint that wasn't started are returned as belonging to the backlog
-export async function getIssuesFromBacklog(boardId: number, accessToken: string, cloudId: string) {
+export async function getIssuesFromBacklogWithPrediction(
+  boardId: number,
+  accessToken: string,
+  cloudId: string
+) {
+  const issues = await getIssuesFromBacklog(boardId, accessToken, cloudId);
+  const flatIssues = flattenIssues(issues);
+
+  console.log('flatIssues', flatIssues);
+
+  const response = await postBackEnd(`${PATH}predict`, flatIssues, accessToken, cloudId);
+  console.log(response);
+}
+
+async function getIssuesFromBacklog(
+  boardId: number,
+  accessToken: string,
+  cloudId: string
+): Promise<Issue[]> {
   const issues = await callApi(
     `/rest/agile/1.0/board/${boardId}/backlog`,
     {
