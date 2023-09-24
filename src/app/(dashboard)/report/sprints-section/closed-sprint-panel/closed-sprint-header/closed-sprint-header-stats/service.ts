@@ -1,8 +1,8 @@
-import { Sprint } from '@/lib/sprint.service';
+import { ClosedSprint } from '@/lib/sprint.service';
 import { differenceInMilliseconds, intervalToDuration, parseISO } from 'date-fns';
 import { formatMilliseconds, myFormatDuration } from '@/lib/formatters';
 
-export function formatSprintDuration(sprint: Sprint): string {
+export function formatSprintDuration(sprint: ClosedSprint): string {
   const duration = intervalToDuration({
     start: parseISO(sprint.startDate),
     end: parseISO(sprint.endDate),
@@ -17,7 +17,7 @@ export function formatSprintDuration(sprint: Sprint): string {
   return myFormatDuration(duration);
 }
 
-export function getTimeByPoints(points: number, sprint: Sprint): string {
+export function getTimeByPoints(points: number, sprint: ClosedSprint): string {
   if (points === 0) {
     return '0 minutes';
   }

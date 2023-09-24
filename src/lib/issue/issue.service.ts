@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { MemberSchema } from '@/app/(dashboard)/schedules/calendar/member.service';
 import { callApi, validateData } from '@/lib/jira.service';
 import { getBoardConfiguration } from '@/lib/board.service';
-import { Sprint } from '@/lib/sprint.service';
+import { ActiveSprint, ClosedSprint } from '@/lib/sprint.service';
 import { isAfter, isBefore, parseISO } from 'date-fns';
 
 // // TODO add  pagination
@@ -146,7 +146,7 @@ export function getStatusHistory(
 }
 
 export function getHistoryFromSprint(
-  sprint: Sprint,
+  sprint: ClosedSprint | ActiveSprint,
   histories: IssueWithChangeLog['changelog']['histories']
 ): IssueWithChangeLog['changelog']['histories'] {
   const sprintStart = parseISO(sprint.startDate);

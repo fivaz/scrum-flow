@@ -1,11 +1,11 @@
 import { getIssuesFromSprintWithTimeSpent } from '@/lib/issue/issue-time-spent.service';
-import { Sprint } from '@/lib/sprint.service';
+import { ActiveSprint } from '@/lib/sprint.service';
 import { Board } from '@/lib/board.service';
 import IssueTable from '@/components/active-issue-table';
 
 interface CurrentIssueListProps {
   board: Board;
-  sprint: Sprint;
+  sprint: ActiveSprint;
   accessToken: string;
   cloudId: string;
 }

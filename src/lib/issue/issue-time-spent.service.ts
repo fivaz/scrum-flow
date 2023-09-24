@@ -14,7 +14,7 @@ import {
 } from '@/app/(dashboard)/schedules/calendar/schedule.service';
 import { differenceInMilliseconds, isAfter, isBefore, isEqual, max, min, parseISO } from 'date-fns';
 import { getInProgressStatuses } from '@/lib/project.service';
-import { Sprint } from '@/lib/sprint.service';
+import { ActiveSprint, ClosedSprint } from '@/lib/sprint.service';
 import { Board } from '@/lib/board.service';
 
 function hasMovedToInProgress(
@@ -42,7 +42,7 @@ function hasLeftInProgress(
 }
 
 export function getTimeInProgressInSprint(
-  sprint: Sprint,
+  sprint: ClosedSprint | ActiveSprint,
   issue: IssueWithChangeLog,
   workingSchedules: Schedule[],
   inProgressColumns: string[]
@@ -139,7 +139,7 @@ export function getTimeInProgress(
 
 export async function addTimeSpentInSprintToIssues(
   board: Board,
-  sprint: Sprint,
+  sprint: ClosedSprint | ActiveSprint,
   issues: IssueWithChangeLog[],
   accessToken: string,
   cloudId: string
@@ -160,7 +160,7 @@ export async function addTimeSpentInSprintToIssues(
 
 export async function getIssuesFromSprintWithTimeSpent(
   board: Board,
-  sprint: Sprint,
+  sprint: ClosedSprint | ActiveSprint,
   accessToken: string,
   cloudId: string
 ): Promise<IssueWithTimeSpent[]> {

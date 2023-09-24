@@ -1,23 +1,35 @@
 import { z } from 'zod';
 import { callApi, validateData } from '@/lib/jira.service';
 
-export const SprintSchema = z.object({
+const SprintSchema = z.object({
   id: z.number(),
   state: z.string(),
   name: z.string(),
-  startDate: z.string(),
-  endDate: z.string(),
+  startDate: z.string().optional(),
+  endDate: z.string().optional(),
   completeDate: z.string().optional(),
   originBoardId: z.number(),
 });
 
 export type Sprint = z.infer<typeof SprintSchema>;
 
-const ActiveSprintSchema = SprintSchema.omit({ completeDate: true });
+const ActiveSprintSchema = SprintSchema.merge(
+  z.object({
+    startDate: z.string(),
+    endDate: z.string(),
+    completeDate: z.undefined(),
+  })
+);
 
 export type ActiveSprint = z.infer<typeof ActiveSprintSchema>;
 
-export const ClosedSprintSchema = SprintSchema.merge(z.object({ completeDate: z.string() }));
+export const ClosedSprintSchema = SprintSchema.merge(
+  z.object({
+    startDate: z.string(),
+    endDate: z.string(),
+    completeDate: z.string(),
+  })
+);
 
 export type ClosedSprint = z.infer<typeof ClosedSprintSchema>;
 
@@ -110,40 +122,23 @@ export async function hasIssues(
 
   return validatedResponse.issues.length === 1;
 }
-//
-// async function getSprintFieldId(
-//   boardId: number,
-//   sprint: Sprint,
-//   accessToken: string,
-//   cloudId: string
-// ): Promise<string> {
-//   const [issue] = await getIssuesFromSprintWithChangelog(boardId, sprintId, { maxResults: '1' });
-//
-//   if (!issue) {
-//     throw 'Error this sprint has no issues yet';
-//   }
-//
-//   let foundItem = null;
-//
-//   for (const history of issue.changelog.histories) {
-//     const item = history.items.find((item) => item.field === 'Sprint' && item.to === `${sprintId}`);
-//     if (item) {
-//       foundItem = item;
-//       break;
-//     }
-//   }
-//
-//   if (!foundItem) {
-//     throw `There was an error, the issue of key: ${issue.key} doesn't appear in the sprint ${sprintId} in his changelog`;
-//   }
-//
-//   const sprintUnknown = issue.fields[foundItem.fieldId];
-//
-//   const sprint = validateData(z.object({ id: z.number() }), sprintUnknown);
-//
-//   if (sprint.id !== sprintId) {
-//     throw `There was an error, the issue of key: ${issue.key} isn't in the sprint ${sprintId} currently`;
-//   }
-//
-//   return foundItem.fieldId;
-// }
+
+export async function getFutureSprint(boardId: number, accessToken: string, cloudId: string) {
+  const response = await callApi(
+    `/rest/agile/1.0/board/${boardId}/sprint`,
+    { state: 'future' },
+    accessToken,
+    cloudId
+  );
+
+  const JiraResponseSchema = z.object({
+    maxResults: z.number(),
+    startAt: z.number(),
+    isLast: z.boolean(),
+    values: z.array(SprintSchema),
+  });
+
+  const validatedResponse = validateData(JiraResponseSchema, response);
+
+  return validatedResponse.values[0];
+}

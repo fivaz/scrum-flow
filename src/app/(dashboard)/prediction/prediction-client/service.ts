@@ -7,7 +7,25 @@ import {
 import { postBackEnd } from '@/lib/backend.service';
 import { callApi, validateData } from '@/lib/jira.service';
 import { z } from 'zod';
-import * as PATH from 'path';
+import { Board } from '@/lib/board.service';
+
+export async function getIssuesFromBacklog(
+  boardId: Board['id'],
+  accessToken: string,
+  cloudId: string
+): Promise<IssueWithChangeLog[]> {
+  const issues = await callApi(
+    `/rest/agile/1.0/board/${boardId}/backlog`,
+    {
+      expand: 'changelog',
+      jql: 'issuetype=Story',
+    },
+    accessToken,
+    cloudId
+  );
+
+  return await addEstimationToIssuesWithChangeLog(boardId, issues, accessToken, cloudId);
+}
 
 export type SimpleIssue = {
   id: string;
@@ -47,38 +65,36 @@ function addPredictedTimeSpentToIssues(
   });
 }
 
-// TODO check later if tickets that are in a sprint that wasn't started are returned as belonging to the backlog
-export async function getIssuesFromBacklogWithPrediction(
-  boardId: number,
+const PATH = '/api/issues/';
+export async function fetchPrediction(
+  issues: IssueWithChangeLog[],
   accessToken: string,
   cloudId: string
-): Promise<IssueWithTimeSpent[]> {
-  const issues = await getIssuesFromBacklog(boardId, accessToken, cloudId);
+): Promise<SimpleIssueIn[]> {
   const flatIssues = flattenIssues(issues);
-
-  console.log('flatIssues', flatIssues);
 
   const response = await postBackEnd(`${PATH}predict`, flatIssues, accessToken, cloudId);
 
-  const simpleIssuesIn = validateData(z.array(SimpleIssueInSchema), response);
-
-  return addPredictedTimeSpentToIssues(issues, simpleIssuesIn);
+  return validateData(z.array(SimpleIssueInSchema), response);
 }
 
-async function getIssuesFromBacklog(
-  boardId: number,
+export async function getIssuesWithPrediction(
+  backlogIssues: IssueWithChangeLog[],
+  futureSprintIssues: IssueWithChangeLog[],
   accessToken: string,
   cloudId: string
-): Promise<IssueWithChangeLog[]> {
-  const issues = await callApi(
-    `/rest/agile/1.0/board/${boardId}/backlog`,
-    {
-      expand: 'changelog',
-      jql: 'issuetype=Story',
-    },
+): Promise<IssueWithTimeSpent[][]> {
+  const simpleIssuesIn = await fetchPrediction(
+    [...backlogIssues, ...futureSprintIssues],
     accessToken,
     cloudId
   );
 
-  return await addEstimationToIssuesWithChangeLog(boardId, issues, accessToken, cloudId);
+  const backlogIssuesWithPrediction = addPredictedTimeSpentToIssues(backlogIssues, simpleIssuesIn);
+  const futureSprintIssuesWithPrediction = addPredictedTimeSpentToIssues(
+    futureSprintIssues,
+    simpleIssuesIn
+  );
+
+  return [backlogIssuesWithPrediction, futureSprintIssuesWithPrediction];
 }

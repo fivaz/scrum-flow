@@ -1,34 +1,28 @@
 'use client';
-import { useEffect, useState } from 'react';
-import Loading from '@/components/loading';
-import { getIssuesFromBacklogWithPrediction } from '@/app/(dashboard)/prediction/prediction-client/service';
-import { Board } from '@/lib/board.service';
+import { useState } from 'react';
 import { IssueWithTimeSpent } from '@/lib/issue/issue.service';
 import IssueTable from '@/components/active-issue-table';
 
 interface PredictionClientProps {
-  board: Board;
-  accessToken: string;
-  cloudId: string;
+  backlogIssuesWithPrediction: IssueWithTimeSpent[];
+  futureSprintIssuesWithPrediction: IssueWithTimeSpent[];
 }
 
-export default function PredictionClient({ board, accessToken, cloudId }: PredictionClientProps) {
-  const [isLoading, setLoading] = useState<boolean>(false);
-  const [issues, setIssues] = useState<IssueWithTimeSpent[]>([]);
-
-  useEffect(() => {
-    setLoading(true);
-    getIssuesFromBacklogWithPrediction(board.id, accessToken, cloudId).then((issues) => {
-      setIssues(issues);
-      setLoading(false);
-    });
-  }, [accessToken, board.id, cloudId]);
+export default function PredictionClient({
+  backlogIssuesWithPrediction,
+  futureSprintIssuesWithPrediction,
+}: PredictionClientProps) {
+  const [backlogIssues, setBacklogIssues] = useState<IssueWithTimeSpent[]>(
+    backlogIssuesWithPrediction
+  );
+  const [futureSprintIssues, setFutureSprintIssues] = useState<IssueWithTimeSpent[]>(
+    futureSprintIssuesWithPrediction
+  );
 
   return (
-    <div className="text-2xl font-bold">
-      PredictionClient
-      {isLoading && <Loading></Loading>}
-      <IssueTable issues={issues} />
+    <div className="flex flex-col gap-5">
+      <IssueTable issues={futureSprintIssues} label="Nouveau Sprint" timeSpentLabel="Temps prévu" />
+      <IssueTable issues={backlogIssues} label="Backlog" timeSpentLabel="Temps prévu" />
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { Sprint } from '@/lib/sprint.service';
+import { ClosedSprint } from '@/lib/sprint.service';
 
 import { isAfter, isBefore, parseISO } from 'date-fns';
 import {
@@ -17,14 +17,14 @@ function getSprintHistory(histories: IssueWithChangeLog['changelog']['histories'
   const remainingHistories = histories.map((history) => {
     return {
       ...history,
-      items: history.items.filter((item) => item.field === 'Sprint'),
+      items: history.items.filter((item) => item.field === 'ClosedSprint'),
     };
   });
 
   return remainingHistories.filter((history) => history.items.length > 0);
 }
 
-function wasNotAddedAfterSprintStart(issue: IssueWithChangeLog, sprint: Sprint): boolean {
+function wasNotAddedAfterSprintStart(issue: IssueWithChangeLog, sprint: ClosedSprint): boolean {
   const historiesOfSprint = getSprintHistory(issue.changelog.histories);
 
   const sprintStart = parseISO(sprint.startDate);
@@ -47,7 +47,7 @@ function wasNotAddedAfterSprintStart(issue: IssueWithChangeLog, sprint: Sprint):
 
 async function getIssuesWereNotAddedAfterSprintStart(
   boardId: number,
-  sprint: Sprint,
+  sprint: ClosedSprint,
   accessToken: string,
   cloudId: string
 ) {
@@ -61,7 +61,7 @@ async function getIssuesWereNotAddedAfterSprintStart(
   return issuesCurrentlyInSprint.filter((issue) => wasNotAddedAfterSprintStart(issue, sprint));
 }
 
-function wasAddedBeforeSprintStart(issue: IssueWithChangeLog, sprint: Sprint): boolean {
+function wasAddedBeforeSprintStart(issue: IssueWithChangeLog, sprint: ClosedSprint): boolean {
   const historiesOfSprint = getSprintHistory(issue.changelog.histories);
 
   const sprintStart = parseISO(sprint.startDate);
@@ -90,7 +90,7 @@ function wasAddedBeforeSprintStart(issue: IssueWithChangeLog, sprint: Sprint): b
 
 async function getIssuesAddedBeforeSprintStart(
   boardId: number,
-  sprint: Sprint,
+  sprint: ClosedSprint,
   accessToken: string,
   cloudId: string
 ): Promise<IssueWithChangeLog[]> {
@@ -100,7 +100,7 @@ async function getIssuesAddedBeforeSprintStart(
 
 export async function getIssuesFromBeforeSprintStart(
   boardId: number,
-  sprint: Sprint,
+  sprint: ClosedSprint,
   accessToken: string,
   cloudId: string
 ) {

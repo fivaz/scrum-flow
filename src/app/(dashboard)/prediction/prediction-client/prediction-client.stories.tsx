@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
 import PredictionClient from './index';
-import { seedBoards } from '@/seeds/board';
+import { seedDoingIssues, seedToDoIssues } from '@/seeds/issue';
 
 const meta = {
   component: PredictionClient,
@@ -17,8 +17,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = {
   args: {
-    board: seedBoards[0],
-    accessToken: '',
-    cloudId: '',
+    backlogIssuesWithPrediction: seedToDoIssues,
+    futureSprintIssuesWithPrediction: seedDoingIssues,
   },
 };
