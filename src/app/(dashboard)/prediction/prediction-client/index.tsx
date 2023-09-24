@@ -7,7 +7,7 @@ import {
 } from '@/app/(dashboard)/prediction/prediction-client/service';
 import { Board } from '@/lib/board.service';
 import ButtonWithLoading from '@/components/button-with-loading';
-import { Issue } from '@/lib/issue/issue.service';
+import { IssueWithTimeSpent } from '@/lib/issue/issue.service';
 
 interface PredictionClientProps {
   board: Board;
@@ -17,12 +17,12 @@ interface PredictionClientProps {
 
 export default function PredictionClient({ board, accessToken, cloudId }: PredictionClientProps) {
   const [isLoading, setLoading] = useState<boolean>(false);
-  const [issues, setIssues] = useState<Issue[]>([]);
+  const [issues, setIssues] = useState<IssueWithTimeSpent[]>([]);
 
   useEffect(() => {
     setLoading(true);
     getIssuesFromBacklogWithPrediction(board.id, accessToken, cloudId).then((issues) => {
-      // setIssues(issues);
+      setIssues(issues);
       setLoading(false);
     });
   }, [accessToken, board.id, cloudId]);

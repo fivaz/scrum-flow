@@ -12,7 +12,8 @@ import { getInProgressStatuses } from '@/lib/project.service';
 import { getTimeInProgress } from '@/lib/issue/issue-time-spent.service';
 import { postBackEnd } from '@/lib/backend.service';
 import { parseISO } from 'date-fns';
-import { callApi } from '@/lib/jira.service';
+import { callApi, validateData } from '@/lib/jira.service';
+import { z } from 'zod';
 
 async function getIssuesWithTimeSpent(
   board: Board,
@@ -110,6 +111,28 @@ function flattenIssues(issues: Issue[]): Pick<SimpleIssue, 'id' | 'estimation'>[
     return {
       id: issue.id,
       estimation: issue.estimation,
+      timeSpent: 0,
+    };
+  });
+}
+
+const SimpleIssueInSchema = z.object({
+  id: z.string(),
+  estimation: z.number(),
+  timeSpent: z.number(),
+});
+
+export type SimpleIssueIn = z.infer<typeof SimpleIssueInSchema>;
+
+function addPredictedTimeSpentToIssues(
+  issues: IssueWithChangeLog[],
+  simpleIssuesIn: SimpleIssueIn[]
+): IssueWithTimeSpent[] {
+  return issues.map((issue) => {
+    const simpleIssueIn = simpleIssuesIn.find((simpleIssueIn) => simpleIssueIn.id === issue.id);
+    return {
+      ...issue,
+      timeSpent: simpleIssueIn?.timeSpent || -1,
     };
   });
 }
@@ -119,21 +142,24 @@ export async function getIssuesFromBacklogWithPrediction(
   boardId: number,
   accessToken: string,
   cloudId: string
-) {
+): Promise<IssueWithTimeSpent[]> {
   const issues = await getIssuesFromBacklog(boardId, accessToken, cloudId);
   const flatIssues = flattenIssues(issues);
 
   console.log('flatIssues', flatIssues);
 
   const response = await postBackEnd(`${PATH}predict`, flatIssues, accessToken, cloudId);
-  console.log(response);
+
+  const simpleIssuesIn = validateData(z.array(SimpleIssueInSchema), response);
+
+  return addPredictedTimeSpentToIssues(issues, simpleIssuesIn);
 }
 
 async function getIssuesFromBacklog(
   boardId: number,
   accessToken: string,
   cloudId: string
-): Promise<Issue[]> {
+): Promise<IssueWithChangeLog[]> {
   const issues = await callApi(
     `/rest/agile/1.0/board/${boardId}/backlog`,
     {
