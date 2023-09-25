@@ -18,11 +18,13 @@ type Story = StoryObj<typeof meta>;
 export const Home: Story = {
   args: {
     pathname: navigation[0].href,
+    searchParams: '',
   },
 };
 
 export const Other: Story = {
   args: {
     pathname: navigation[1].href,
+    searchParams: null,
   },
 };

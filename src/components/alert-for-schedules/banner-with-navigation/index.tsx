@@ -1,10 +1,11 @@
 import { RocketLaunchIcon, XMarkIcon } from '@heroicons/react/24/outline';
 import Link from 'next/link';
 import { ReactNode } from 'react';
+import { UrlObject } from 'url';
 
 interface BannerProps {
   children: ReactNode;
-  path: string;
+  path: UrlObject;
   linkMessage: string;
 }
 

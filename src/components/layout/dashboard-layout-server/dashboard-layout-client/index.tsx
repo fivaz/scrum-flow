@@ -1,5 +1,5 @@
 'use client';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { ReactNode, useEffect } from 'react';
 import { signIn } from 'next-auth/react';
 import { Session } from 'next-auth';
@@ -19,15 +19,16 @@ export default function DashboardLayoutClient({ session, children }: DashboardLa
       signIn(); // Force sign in to hopefully resolve error
     }
   }, [session]);
-
   const pathname = usePathname();
+
+  const searchParams = useSearchParams();
 
   const pageTitle = getPrivateLinks().find((path) => path.href == pathname)?.name || 'Dashboard';
 
   return (
     <div className="min-h-full">
       <div className="bg-gray-800">
-        <NavBar session={session} pathname={pathname} />
+        <NavBar session={session} pathname={pathname} searchParams={searchParams.toString()} />
       </div>
       <Main pageTitle={pageTitle}>{children}</Main>
     </div>

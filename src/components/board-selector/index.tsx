@@ -15,7 +15,7 @@ interface BoardSelectorProps {
 export default function BoardSelector({ boards, currentBoard }: BoardSelectorProps) {
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams()!;
+  const searchParams = useSearchParams();
 
   const createQueryString = useCallback(
     (name: string, value: number) => {
@@ -30,7 +30,7 @@ export default function BoardSelector({ boards, currentBoard }: BoardSelectorPro
   return (
     <>
       <div className="flex justify-end -mx-5 sm:-mx-6">
-        <div className="flex items-center gap-2 absolute top-0 pt-8">
+        <div className="flex items-center gap-2 absolute top-0 z-10 pt-8">
           <Listbox
             value={currentBoard.id}
             onChange={(boardId) => {

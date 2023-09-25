@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import Banner from './index';
 import { navigation } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/nav-bar.service';
+import BannerWithNavigation from './index';
 
 const meta = {
-  component: Banner,
+  component: BannerWithNavigation,
   parameters: {
     layout: 'centered',
     nextjs: {
@@ -13,14 +13,17 @@ const meta = {
   },
   tags: ['autodocs'],
   argTypes: {},
-} satisfies Meta<typeof Banner>;
+} satisfies Meta<typeof BannerWithNavigation>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = {
   args: {
-    path: navigation[3].href,
+    path: {
+      pathname: navigation[3].href,
+      query: null,
+    },
     linkMessage: 'Go to Settings',
     children: <p>Test</p>,
   },

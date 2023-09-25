@@ -39,7 +39,11 @@ export default async function SprintReportPage({ searchParams }: PreviousSprintP
       </Suspense>
 
       <Suspense fallback={<></>}>
-        <AlertForSchedules accessToken={accessToken} cloudId={cloudId} />
+        <AlertForSchedules
+          accessToken={accessToken}
+          cloudId={cloudId}
+          searchParams={searchParams}
+        />
       </Suspense>
     </>
   );

@@ -4,15 +4,16 @@ import { getPrivateLinks } from '@/components/layout/dashboard-layout-server/das
 
 interface NavLinksProps {
   pathname: string | null;
+  searchParams: string | null;
 }
-export default function NavLinks({ pathname }: NavLinksProps) {
+export default function NavLinks({ pathname, searchParams }: NavLinksProps) {
   return (
     <div className="hidden md:block">
       <div className="ml-10 flex items-baseline space-x-4">
         {getPrivateLinks().map((item) => (
           <Link
-            key={item.name}
-            href={item.href}
+            key={item.href}
+            href={{ pathname: item.href, query: searchParams }}
             className={classNames(
               pathname === item.href
                 ? 'bg-gray-900 text-white'
