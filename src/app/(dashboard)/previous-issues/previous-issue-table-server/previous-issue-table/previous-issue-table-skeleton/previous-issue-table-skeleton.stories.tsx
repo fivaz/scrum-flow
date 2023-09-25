@@ -1,0 +1,19 @@
+import type { Meta, StoryObj } from '@storybook/react';
+
+import PreviousIssueTableSkeleton from './index';
+
+const meta = {
+  component: PreviousIssueTableSkeleton,
+  parameters: {
+    layout: 'centered',
+  },
+  tags: ['autodocs'],
+  argTypes: {},
+} satisfies Meta<typeof PreviousIssueTableSkeleton>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Primary: Story = {
+  args: {},
+};

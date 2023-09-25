@@ -29,12 +29,10 @@ export default async function SprintReportPage({ searchParams }: PreviousSprintP
   }
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex justify-end items-center">
-        <Suspense fallback={<></>}>
-          <BoardSelector currentBoard={board} boards={boards} />
-        </Suspense>
-      </div>
+    <>
+      <Suspense fallback={<></>}>
+        <BoardSelector currentBoard={board} boards={boards} />
+      </Suspense>
 
       <Suspense fallback={<SprintsSectionSkeleton />}>
         <SprintsSection board={board} accessToken={accessToken} cloudId={cloudId} />
@@ -43,6 +41,6 @@ export default async function SprintReportPage({ searchParams }: PreviousSprintP
       <Suspense fallback={<></>}>
         <AlertForSchedules accessToken={accessToken} cloudId={cloudId} />
       </Suspense>
-    </div>
+    </>
   );
 }

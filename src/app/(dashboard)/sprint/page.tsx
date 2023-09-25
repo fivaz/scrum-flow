@@ -28,34 +28,33 @@ export default async function ActiveSprintPage({ searchParams }: ActiveSprintPag
 
   const sprint = await getActiveSprint(board.id, accessToken, cloudId);
 
-  if (!sprint) {
-    return (
-      <EmptyState
-        title="Aucun sprint active trouvé"
-        description="Vous n'avez pas encore démarré votre sprint sur Jira"
-      />
-    );
-  }
-
   return (
     <>
-      <div className="flex justify-between items-center">
-        <SprintPanel sprint={sprint} />
-        <BoardSelector currentBoard={board} boards={boards} />
-      </div>
-
-      <Suspense fallback={<ActiveIssueTableListSkeleton />}>
-        <ActiveIssueTableList
-          board={board}
-          sprint={sprint}
-          accessToken={accessToken}
-          cloudId={cloudId}
-        />
-      </Suspense>
-
       <Suspense fallback={<></>}>
-        <AlertForSchedules accessToken={accessToken} cloudId={cloudId} />
+        <BoardSelector currentBoard={board} boards={boards} />
       </Suspense>
+
+      {sprint ? (
+        <>
+          <SprintPanel sprint={sprint} />
+          <Suspense fallback={<ActiveIssueTableListSkeleton />}>
+            <ActiveIssueTableList
+              board={board}
+              sprint={sprint}
+              accessToken={accessToken}
+              cloudId={cloudId}
+            />
+          </Suspense>
+          <Suspense fallback={<></>}>
+            <AlertForSchedules accessToken={accessToken} cloudId={cloudId} />
+          </Suspense>
+        </>
+      ) : (
+        <EmptyState
+          title="Aucun sprint active trouvé"
+          description="Vous n'avez pas encore démarré votre sprint sur Jira"
+        />
+      )}
     </>
   );
 }

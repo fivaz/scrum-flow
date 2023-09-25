@@ -21,12 +21,12 @@ export default async function SprintsSection({ board, accessToken, cloudId }: Sp
   );
 
   return (
-    <>
+    <div className="flex flex-col gap-5">
       <SprintAccuracyChart sprints={sprintsBreakThrough} />
 
       {sprintsBreakThrough.map((sprint) => (
         <ClosedSprintPanel key={sprint.id} sprint={sprint} />
       ))}
-    </>
+    </div>
   );
 }

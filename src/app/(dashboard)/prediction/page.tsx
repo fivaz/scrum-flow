@@ -45,12 +45,10 @@ export default async function Prediction({ searchParams }: PredictionProps) {
     await getIssuesWithPrediction(backlogIssues, futureSprintIssues, accessToken, cloudId);
 
   return (
-    <div className="flex flex-col gap-5">
-      <div className="flex justify-end items-center">
-        <Suspense fallback={<></>}>
-          <BoardSelector currentBoard={board} boards={boards} />
-        </Suspense>
-      </div>
+    <>
+      <Suspense fallback={<></>}>
+        <BoardSelector currentBoard={board} boards={boards} />
+      </Suspense>
 
       <PredictionClient
         sprint={sprint}
@@ -59,6 +57,6 @@ export default async function Prediction({ searchParams }: PredictionProps) {
         accessToken={accessToken}
         cloudId={cloudId}
       />
-    </div>
+    </>
   );
 }

@@ -9,6 +9,7 @@ import {
   moveIssueToSprint,
 } from '@/app/(dashboard)/prediction/prediction-client/service';
 import DraggableIssueTable from '@/app/(dashboard)/prediction/prediction-client/draggable-issue-table';
+import FutureSprintPanel from '@/app/(dashboard)/prediction/prediction-client/future-sprint-panel';
 
 interface PredictionClientProps {
   sprint: Sprint;
@@ -42,7 +43,7 @@ export default function PredictionClient({
           setFutureSprintIssues((prevState) =>
             prevState.filter((issue) => issue.id !== issueToMove.id)
           );
-          setBacklogIssues((prevState) => [...prevState, issueToMove]);
+          setBacklogIssues((prevState) => [issueToMove, ...prevState]);
         }
       } else {
         const issueToMove = backlogIssues.find((issue) => issue.id === id);
@@ -58,7 +59,7 @@ export default function PredictionClient({
 
   return (
     <div className="flex flex-col gap-5">
-      <div></div>
+      <FutureSprintPanel sprint={sprint} issues={futureSprintIssues} />
       <DndProvider backend={HTML5Backend}>
         <DraggableIssueTable
           issues={futureSprintIssues}

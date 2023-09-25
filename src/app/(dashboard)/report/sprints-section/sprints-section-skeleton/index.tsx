@@ -6,7 +6,7 @@ interface SprintsSectionSkeletonProps {}
 
 export default function SprintsSectionSkeleton({}: SprintsSectionSkeletonProps) {
   return (
-    <>
+    <div className="flex flex-col gap-5">
       <SprintAccuracyChartSkeleton />
       {[0, 1, 2].map((item) => (
         <div key={item}>
@@ -14,6 +14,6 @@ export default function SprintsSectionSkeleton({}: SprintsSectionSkeletonProps) 
           <ClosedIssueTableSkeleton />
         </div>
       ))}
-    </>
+    </div>
   );
 }

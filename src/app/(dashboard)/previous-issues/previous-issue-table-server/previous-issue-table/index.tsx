@@ -31,11 +31,9 @@ export default function PreviousIssueTable({
   return (
     <form
       onSubmit={handleSubmit(({ issues }) => saveIssues(issues, accessToken, cloudId, setLoading))}>
-      <div>
-        <ButtonWithLoading isLoading={isLoading} className="mt-1 absolute top-0" type="submit">
-          Réévaluer les précision
-        </ButtonWithLoading>
-      </div>
+      <ButtonWithLoading isLoading={isLoading} className="mb-4" type="submit">
+        Réévaluer les précision
+      </ButtonWithLoading>
       <div className="flex flex-col">
         <div className="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
           <div className="py-2 align-middle inline-block min-w-full sm:px-6 lg:px-8">

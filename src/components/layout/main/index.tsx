@@ -7,7 +7,7 @@ interface MainProps {
 
 export default function Main({ pageTitle, children }: MainProps) {
   return (
-    <>
+    <div className="relative">
       <div className="bg-gray-800 pb-32">
         <header className="py-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -21,6 +21,6 @@ export default function Main({ pageTitle, children }: MainProps) {
           <div className="bg-white rounded-lg shadow px-5 py-6 sm:px-6">{children}</div>
         </div>
       </main>
-    </>
+    </div>
   );
 }

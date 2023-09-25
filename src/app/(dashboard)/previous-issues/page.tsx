@@ -3,8 +3,8 @@ import BoardSelector from '@/components/board-selector';
 import { getAuthData } from '@/lib/jira.service';
 import { getBoards, getCurrentBoard } from '@/lib/board.service';
 import EmptyState from '@/components/empty-state';
-import ActiveIssueTableSkeleton from '@/components/active-issue-table/active-issue-table-skeleton';
 import PreviousIssueTableServer from '@/app/(dashboard)/previous-issues/previous-issue-table-server';
+import PreviousIssueTableSkeleton from '@/app/(dashboard)/previous-issues/previous-issue-table-server/previous-issue-table/previous-issue-table-skeleton';
 
 interface PreviousIssuesProps {
   searchParams: {
@@ -28,16 +28,14 @@ export default async function PreviousIssues({ searchParams }: PreviousIssuesPro
   }
 
   return (
-    <div className="flex flex-col gap-5 relative">
-      <div className="flex justify-end items-center">
-        <Suspense fallback={<></>}>
-          <BoardSelector currentBoard={board} boards={boards} />
-        </Suspense>
-      </div>
+    <>
+      <Suspense fallback={<></>}>
+        <BoardSelector currentBoard={board} boards={boards} />
+      </Suspense>
 
-      <Suspense fallback={<ActiveIssueTableSkeleton />}>
+      <Suspense fallback={<PreviousIssueTableSkeleton />}>
         <PreviousIssueTableServer board={board} accessToken={accessToken} cloudId={cloudId} />
       </Suspense>
-    </div>
+    </>
   );
 }

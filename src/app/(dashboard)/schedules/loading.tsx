@@ -8,7 +8,7 @@ import MembersList from '@/app/(dashboard)/schedules/members-list';
 
 export default function ScheduleSkeleton() {
   return (
-    <div className="flex">
+    <div className="flex gap-5">
       <div className="w-1/5">
         <MembersList
           members={[]}
