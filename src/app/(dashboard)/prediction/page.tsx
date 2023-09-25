@@ -34,6 +34,8 @@ export default async function Prediction({ searchParams }: PredictionProps) {
 
   const sprint = await getFutureSprint(board.id, accessToken, cloudId);
 
+  console.log(sprint);
+
   const [backlogIssues, futureSprintIssues] = await Promise.all([
     getIssuesFromBacklog(board.id, accessToken, cloudId),
     getIssuesFromSprintWithChangelog(board.id, sprint.id, accessToken, cloudId),
@@ -51,6 +53,7 @@ export default async function Prediction({ searchParams }: PredictionProps) {
       </div>
 
       <PredictionClient
+        sprint={sprint}
         backlogIssuesWithPrediction={backlogIssuesWithPrediction}
         futureSprintIssuesWithPrediction={futureSprintIssuesWithPrediction}
       />
