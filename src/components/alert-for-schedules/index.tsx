@@ -15,8 +15,8 @@ export default async function AlertForSchedules({ accessToken, cloudId }: AlertF
   if (schedules.length === 0) {
     return (
       <BannerWithNavigation path={link.href} linkMessage={link.name}>
-        Allez dans le plan d&apos;horaires et ajoutez les heures de travail d&apos;au moins un des
-        membres pour calculer le temps passé sur un ticket.
+        Allez dans le plan d&apos;horaires et ajoutez les heures de travail des membres de votre
+        équipe pour calculer le temps passé sur un ticket.
       </BannerWithNavigation>
     );
   }

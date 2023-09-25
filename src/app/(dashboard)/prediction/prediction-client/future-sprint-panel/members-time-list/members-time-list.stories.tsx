@@ -22,5 +22,7 @@ export const Primary: Story = {
     members: seedMembers,
     sprint: seedActiveSprint,
     schedules: seedSchedules,
+    selectedMemberIds: [],
+    handleMemberSelect: () => console.log('checked'),
   },
 };

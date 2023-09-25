@@ -19,7 +19,6 @@ export default function BannerWithNavigation({ children, path, linkMessage }: Ba
                 <RocketLaunchIcon className="h-6 w-6 text-white" aria-hidden="true" />
               </span>
               <p className="ml-3 font-medium text-white truncate">
-                <span className="md:hidden">We announced a new product!</span>
                 <span className="hidden md:inline">{children}</span>
               </p>
             </div>

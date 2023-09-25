@@ -1,29 +1,17 @@
-import { Schedule } from '@/app/(dashboard)/schedules/calendar/schedule.service';
 import { Member } from '@/app/(dashboard)/schedules/calendar/member.service';
 import Image from 'next/image';
-import { Sprint } from '@/lib/sprint.service';
-import { formatMilliseconds } from '@/lib/formatters';
-
-function getTimeForSprintFormatted(member: Member, sprint: Sprint, schedules: Schedule[]): string {
-  return formatMilliseconds(getTimeForSprint(member, sprint, schedules));
-}
-
-function getTimeForSprint(member: Member, sprint: Sprint, schedules: Schedule[]): number {
-  return 0;
-}
+import { formatTimeAvailable } from '@/app/(dashboard)/prediction/prediction-client/future-sprint-panel/members-time-list/service';
 
 interface MemberTimeRowProps {
   member: Member;
-  sprint: Sprint;
-  schedules: Schedule[];
+  timeAvailable: number;
   selectedMemberIds: string[];
   handleMemberSelect: (_memberId: string) => void;
 }
 
 export default function MemberTimeRow({
   member,
-  sprint,
-  schedules,
+  timeAvailable,
   selectedMemberIds,
   handleMemberSelect,
 }: MemberTimeRowProps) {
@@ -39,8 +27,8 @@ export default function MemberTimeRow({
             className="h-4 w-4 border-gray-300 rounded text-indigo-600 focus:ring-indigo-500"
           />
           <Image
-            className="h-10 w-10 rounded-full"
-            src={member?.avatarUrls['24x24'] || 'https://avatar.vercel.sh/leerob'}
+            className="h-8 w-8 rounded-full"
+            src={member?.avatarUrls['32x32'] || 'https://avatar.vercel.sh/leerob'}
             height={40}
             width={40}
             alt={`${member?.displayName} avatar`}
@@ -53,7 +41,7 @@ export default function MemberTimeRow({
           </label>
         </div>
       </div>
-      <div>{getTimeForSprintFormatted(member, sprint, schedules)}</div>
+      <div>{formatTimeAvailable(timeAvailable)}</div>
     </li>
   );
 }

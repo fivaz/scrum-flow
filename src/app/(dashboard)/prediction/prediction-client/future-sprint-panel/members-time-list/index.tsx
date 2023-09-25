@@ -4,29 +4,41 @@ import { Sprint } from '@/lib/sprint.service';
 import { Disclosure } from '@headlessui/react';
 import { ChevronUpIcon } from '@heroicons/react/20/solid';
 import MemberTimeRow from '@/app/(dashboard)/prediction/prediction-client/future-sprint-panel/members-time-list/member-time-row';
-import { useState } from 'react';
-import { handleMemberSelect } from '@/app/(dashboard)/schedules/calendar';
+import {
+  getTotalTimeAvailable,
+  getTimeAvailableByMember,
+  formatTimeAvailable,
+} from '@/app/(dashboard)/prediction/prediction-client/future-sprint-panel/members-time-list/service';
 
 interface MembersTimeListProps {
   members: Member[];
   sprint: Sprint;
   schedules: Schedule[];
+  selectedMemberIds: Member['accountId'][];
+  handleMemberSelect: (_memberId: string) => void;
 }
 
-export default function MembersTimeList({ members, sprint, schedules }: MembersTimeListProps) {
-  const [selectedMemberIds, setSelectedMemberIds] = useState<string[]>(
-    members.map((member) => member.accountId)
-  );
+export default function MembersTimeList({
+  members,
+  sprint,
+  schedules,
+  selectedMemberIds,
+  handleMemberSelect,
+}: MembersTimeListProps) {
+  const timeByMember = getTimeAvailableByMember(sprint, members, schedules);
 
+  const totalTimeAvailable = getTotalTimeAvailable(timeByMember, selectedMemberIds);
   return (
     <Disclosure>
       {({ open }) => (
         <>
           <Disclosure.Button className="flex w-full justify-between rounded-lg py-2 text-left text-sm font-medium focus:outline-none focus-visible:ring focus-visible:ring-opacity-75">
-            <div>Members</div>
+            <div>Équipe</div>
 
             <div className="flex gap-5">
-              <div>10</div>
+              <div>
+                temps disponible de l&apos;équipe: {formatTimeAvailable(totalTimeAvailable)}
+              </div>
               <ChevronUpIcon className={`${open ? 'rotate-180 transform' : ''} h-5 w-5`} />
             </div>
           </Disclosure.Button>
@@ -37,11 +49,8 @@ export default function MembersTimeList({ members, sprint, schedules }: MembersT
                   key={member.accountId}
                   selectedMemberIds={selectedMemberIds}
                   member={member}
-                  schedules={schedules}
-                  sprint={sprint}
-                  handleMemberSelect={(memberId) =>
-                    handleMemberSelect(memberId, selectedMemberIds, setSelectedMemberIds)
-                  }
+                  timeAvailable={timeByMember[member.accountId]}
+                  handleMemberSelect={handleMemberSelect}
                 />
               ))}
             </ul>
