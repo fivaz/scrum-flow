@@ -15,5 +15,5 @@ export default async function PreviousIssueTableServer({
 }: PreviousIssueTableProps) {
   const issues = await getPreviousIssues(board, accessToken, cloudId);
 
-  return <PreviousIssueTable issues={issues} />;
+  return <PreviousIssueTable issues={issues} accessToken={accessToken} cloudId={cloudId} />;
 }

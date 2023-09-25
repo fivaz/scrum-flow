@@ -28,7 +28,7 @@ export default async function PreviousIssues({ searchParams }: PreviousIssuesPro
   }
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5 relative">
       <div className="flex justify-end items-center">
         <Suspense fallback={<></>}>
           <BoardSelector currentBoard={board} boards={boards} />

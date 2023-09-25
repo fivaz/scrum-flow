@@ -381,6 +381,7 @@ export const seedDoingIssues: IssueWithTimeSpent[] = [
 
 export const seedDoneIssues: DoneIssue[] = [
   {
+    isUsed: false,
     changelog: {
       maxResults: 1,
       startAt: 1,
@@ -421,6 +422,7 @@ export const seedDoneIssues: DoneIssue[] = [
     completedDate: new Date().toISOString(),
   },
   {
+    isUsed: true,
     changelog: {
       maxResults: 1,
       startAt: 1,
@@ -461,6 +463,7 @@ export const seedDoneIssues: DoneIssue[] = [
     completedDate: new Date().toISOString(),
   },
   {
+    isUsed: false,
     changelog: {
       maxResults: 1,
       startAt: 1,

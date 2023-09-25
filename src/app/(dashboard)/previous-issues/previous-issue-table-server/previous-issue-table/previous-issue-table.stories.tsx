@@ -18,5 +18,7 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
   args: {
     issues: seedDoneIssues,
+    accessToken: '',
+    cloudId: '',
   },
 };

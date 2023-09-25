@@ -9,11 +9,12 @@ import { getSchedules } from '@/app/(dashboard)/schedules/calendar/schedule.serv
 import { getInProgressStatuses } from '@/lib/project.service';
 import { getTimeInProgress } from '@/lib/issue/issue-time-spent.service';
 import { parseISO } from 'date-fns';
+import { getBackEnd, postBackEnd } from '@/lib/backend.service';
+import { z } from 'zod';
+import { validateData } from '@/lib/jira.service';
+import { Dispatch, SetStateAction } from 'react';
 
-export type DoneIssue = IssueWithTimeSpent & { completedDate: string };
-
-const PATH = '/api/issues/';
-// const response = await postBackEnd(PATH, simpleIssues, accessToken, cloudId);
+export type DoneIssue = IssueWithTimeSpent & { completedDate: string; isUsed: boolean };
 
 export async function getIssuesWithTimeSpent(
   board: Board,
@@ -70,6 +71,7 @@ function convertToDoneIssue(issue: IssueWithTimeSpent): DoneIssue | null {
   return {
     ...issue,
     completedDate: completedDate,
+    isUsed: false,
   };
 }
 
@@ -79,8 +81,78 @@ function convertToDoneIssues(issues: IssueWithTimeSpent[]): DoneIssue[] {
     .filter((issue): issue is DoneIssue => issue !== null);
 }
 
-export async function getPreviousIssues(board: Board, accessToken: string, cloudId: string) {
-  const issues = await getIssuesWithTimeSpent(board, accessToken, cloudId);
+const SavedIssueSchema = z.object({
+  isUsed: z.boolean(),
+  id: z.string(),
+  estimation: z.number(),
+  timeSpent: z.number(),
+  completedDate: z.string(),
+});
 
-  return convertToDoneIssues(issues);
+export type SavedIssue = z.infer<typeof SavedIssueSchema>;
+
+const PATH = '/api/issues/';
+// const response = await postBackEnd(PATH, simpleIssues, accessToken, cloudId);
+
+async function getSavedIssues(accessToken: string, cloudId: string): Promise<SavedIssue[]> {
+  const response = await getBackEnd(PATH, accessToken, cloudId);
+
+  return validateData(z.array(SavedIssueSchema), response);
+}
+
+export async function getPreviousIssues(
+  board: Board,
+  accessToken: string,
+  cloudId: string
+): Promise<DoneIssue[]> {
+  const issues = await getIssuesWithTimeSpent(board, accessToken, cloudId);
+  const doneIssues = convertToDoneIssues(issues);
+
+  const savedIssues = await getSavedIssues(accessToken, cloudId);
+  const doneIssuesWithUsed = doneIssues.map((doneIssue) => {
+    const issue = savedIssues.find((savedIssue) => doneIssue.id === savedIssue.id);
+    return {
+      ...doneIssue,
+      isUsed: issue?.isUsed || false,
+    };
+  });
+
+  return doneIssuesWithUsed.sort(
+    (a, b) => parseISO(b.completedDate).valueOf() - parseISO(a.completedDate).valueOf()
+  );
+}
+
+export type SimpleIssue = {
+  id: string;
+  estimation: number | null;
+  timeSpent: number;
+  completedDate: string;
+  isUsed: boolean;
+};
+
+function simplifyIssues(issue: DoneIssue[]): SimpleIssue[] {
+  return issue.map((issue) => {
+    return {
+      id: issue.id,
+      estimation: issue.estimation,
+      timeSpent: issue.timeSpent,
+      completedDate: issue.completedDate,
+      isUsed: issue.isUsed,
+    };
+  });
+}
+
+export async function saveIssues(
+  issues: DoneIssue[],
+  accessToken: string,
+  cloudId: string,
+  setLoading: Dispatch<SetStateAction<boolean>>
+): Promise<void> {
+  setLoading(true);
+
+  const simpleIssues = simplifyIssues(issues);
+
+  await postBackEnd(PATH, simpleIssues, accessToken, cloudId);
+
+  setLoading(false);
 }

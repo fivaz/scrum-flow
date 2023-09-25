@@ -28,30 +28,21 @@ export async function getIssuesFromBacklog(
   return await addEstimationToIssuesWithChangeLog(boardId, issues, accessToken, cloudId);
 }
 
-export type SimpleIssue = {
-  id: string;
-  estimation: number | null;
-  timeSpent: number;
-  completedDate: string;
-};
-
-function flattenIssues(issues: Issue[]): Pick<SimpleIssue, 'id' | 'estimation'>[] {
-  return issues.map((issue) => {
-    return {
-      id: issue.id,
-      estimation: issue.estimation,
-      timeSpent: 0,
-    };
-  });
-}
-
 const SimpleIssueInSchema = z.object({
   id: z.string(),
-  estimation: z.number(),
+  estimation: z.number().nullable(),
   timeSpent: z.number(),
 });
 
 export type SimpleIssueIn = z.infer<typeof SimpleIssueInSchema>;
+
+function simplifyInIssues(issues: Issue[]): SimpleIssueIn[] {
+  return issues.map((issue) => ({
+    id: issue.id,
+    estimation: issue.estimation,
+    timeSpent: 0,
+  }));
+}
 
 function addPredictedTimeSpentToIssues(
   issues: IssueWithChangeLog[],
@@ -72,7 +63,7 @@ export async function fetchPrediction(
   accessToken: string,
   cloudId: string
 ): Promise<SimpleIssueIn[]> {
-  const flatIssues = flattenIssues(issues);
+  const flatIssues = simplifyInIssues(issues);
 
   const response = await postBackEnd(`${PATH}predict`, flatIssues, accessToken, cloudId);
 
