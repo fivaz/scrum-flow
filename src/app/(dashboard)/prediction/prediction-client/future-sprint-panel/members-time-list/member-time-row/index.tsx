@@ -1,6 +1,6 @@
 import { Member } from '@/app/(dashboard)/schedules/calendar/member.service';
 import Image from 'next/image';
-import { formatTimeAvailable } from '@/app/(dashboard)/prediction/prediction-client/future-sprint-panel/members-time-list/service';
+import { formatTimeAvailable } from '@/app/(dashboard)/prediction/prediction-client/future-sprint-panel/members-time-list';
 
 interface MemberTimeRowProps {
   member: Member;
@@ -16,7 +16,7 @@ export default function MemberTimeRow({
   handleMemberSelect,
 }: MemberTimeRowProps) {
   return (
-    <li className="flex justify-between w-full">
+    <li className="flex justify-between w-full items-center">
       <div className="flex">
         <div className="flex items-center gap-3">
           <input

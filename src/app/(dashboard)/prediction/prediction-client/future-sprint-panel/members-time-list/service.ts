@@ -56,19 +56,11 @@ export function getTimeAvailableByMember(
   return timeByMember;
 }
 
-export function getTotalTimeAvailable(
+export function getTotalAvailableTime(
   availableTimes: Record<Member['accountId'], number>,
   memberIds: Member['accountId'][]
 ): number {
   return memberIds.reduce((total, accountId) => {
     return total + (availableTimes[accountId] || 0);
   }, 0);
-}
-
-export function formatTimeAvailable(time: number): string {
-  if (time < 0) {
-    return 'non définie';
-  }
-
-  return formatMilliseconds(time);
 }

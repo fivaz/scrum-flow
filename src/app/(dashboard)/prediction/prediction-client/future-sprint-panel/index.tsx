@@ -3,18 +3,23 @@ import { IssueWithTimeSpent } from '@/lib/issue/issue.service';
 import { Schedule } from '@/app/(dashboard)/schedules/calendar/schedule.service';
 import { Member } from '@/app/(dashboard)/schedules/calendar/member.service';
 import MembersTimeList from '@/app/(dashboard)/prediction/prediction-client/future-sprint-panel/members-time-list';
-import { useState } from 'react';
+import { ReactNode, useState } from 'react';
 import { getSumOfEstimations } from '@/app/(dashboard)/report/sprint-effort';
 import { formatMilliseconds } from '@/lib/formatters';
 import { handleMemberSelect } from '@/app/(dashboard)/schedules/calendar';
-import { format, parseISO } from 'date-fns';
 import Notification from '@/components/notification';
+import { format, parseISO } from 'date-fns';
+import {
+  getTimeAvailableByMember,
+  getTotalAvailableTime,
+} from '@/app/(dashboard)/prediction/prediction-client/future-sprint-panel/members-time-list/service';
+import classNames from 'classnames';
 
-export function formatDate(dateISO?: string): string {
+function formatDate(dateISO?: string): ReactNode {
   if (!dateISO) {
-    return 'non définie';
+    return <span className="text-red-500">non définie</span>;
   }
-  return format(parseISO(dateISO), 'dd/MM/yyyy à HH:mm');
+  return <span>{format(parseISO(dateISO), 'dd/MM/yyyy à HH:mm')}</span>;
 }
 
 interface FutureSprintPanelProps {
@@ -40,8 +45,12 @@ export default function FutureSprintPanel({
     !sprint.startDate || !sprint.endDate
   );
 
+  const timeByMember = getTimeAvailableByMember(sprint, members, schedules);
+
+  const totalAvailableTime = getTotalAvailableTime(timeByMember, selectedMemberIds);
+
   return (
-    <div>
+    <>
       <Notification show={showNotification} setShow={setShowNotification}>
         Vous dévez saisir la date début et fin de votre sprint sur Jira pour pouvoir calculer le
         temps nécessaire estimé
@@ -60,18 +69,23 @@ export default function FutureSprintPanel({
           <div>
             Story points: <span className="font-bold">{getSumOfEstimations(issues)}</span>
           </div>
-          <div>Temps nécessaire estimé: {formatMilliseconds(necessaryTime)}</div>
+          <div>
+            Temps nécessaire estimé:{' '}
+            <span className={classNames({ 'text-red-500': necessaryTime > totalAvailableTime })}>
+              {formatMilliseconds(necessaryTime)}
+            </span>
+          </div>
         </div>
       </div>
       <MembersTimeList
         members={members}
-        sprint={sprint}
-        schedules={schedules}
+        timeByMember={timeByMember}
+        totalAvailableTime={totalAvailableTime}
         selectedMemberIds={selectedMemberIds}
         handleMemberSelect={(memberId) =>
           handleMemberSelect(memberId, selectedMemberIds, setSelectedMemberIds)
         }
       />
-    </div>
+    </>
   );
 }

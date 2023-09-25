@@ -1,49 +1,50 @@
 import { Member } from '@/app/(dashboard)/schedules/calendar/member.service';
-import { Schedule } from '@/app/(dashboard)/schedules/calendar/schedule.service';
-import { Sprint } from '@/lib/sprint.service';
 import { Disclosure } from '@headlessui/react';
 import { ChevronUpIcon } from '@heroicons/react/20/solid';
 import MemberTimeRow from '@/app/(dashboard)/prediction/prediction-client/future-sprint-panel/members-time-list/member-time-row';
-import {
-  getTotalTimeAvailable,
-  getTimeAvailableByMember,
-  formatTimeAvailable,
-} from '@/app/(dashboard)/prediction/prediction-client/future-sprint-panel/members-time-list/service';
+
+import { ReactNode } from 'react';
+import { formatMilliseconds } from '@/lib/formatters';
+
+export function formatTimeAvailable(time: number): ReactNode {
+  if (time < 0) {
+    return <span className="text-red-500">non définie</span>;
+  }
+
+  return formatMilliseconds(time);
+}
 
 interface MembersTimeListProps {
   members: Member[];
-  sprint: Sprint;
-  schedules: Schedule[];
   selectedMemberIds: Member['accountId'][];
   handleMemberSelect: (_memberId: string) => void;
+  timeByMember: Record<Member['accountId'], number>;
+  totalAvailableTime: number;
 }
 
 export default function MembersTimeList({
   members,
-  sprint,
-  schedules,
   selectedMemberIds,
   handleMemberSelect,
+  timeByMember,
+  totalAvailableTime,
 }: MembersTimeListProps) {
-  const timeByMember = getTimeAvailableByMember(sprint, members, schedules);
-
-  const totalTimeAvailable = getTotalTimeAvailable(timeByMember, selectedMemberIds);
   return (
     <Disclosure>
       {({ open }) => (
-        <>
-          <Disclosure.Button className="flex w-full justify-between rounded-lg py-2 text-left text-sm font-medium focus:outline-none focus-visible:ring focus-visible:ring-opacity-75">
-            <div>Équipe</div>
+        <div>
+          <Disclosure.Button className="flex w-full justify-between items-center rounded-lg bg-gray-100 px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-200 focus:outline-none focus-visible:ring focus-visible:ring-gray-500 focus-visible:ring-opacity-75">
+            <h3 className="text-lg leading-6 font-medium text-gray-700">Équipe</h3>
 
             <div className="flex gap-5">
               <div>
-                temps disponible de l&apos;équipe: {formatTimeAvailable(totalTimeAvailable)}
+                temps disponible de l&apos;équipe: {formatTimeAvailable(totalAvailableTime)}
               </div>
               <ChevronUpIcon className={`${open ? 'rotate-180 transform' : ''} h-5 w-5`} />
             </div>
           </Disclosure.Button>
-          <Disclosure.Panel className="text-sm text-gray-500">
-            <ul className="flex flex-col gap-5">
+          <Disclosure.Panel className="text-sm text-gray-500 px-4 py-2">
+            <ul className="flex flex-col gap-3">
               {members.map((member) => (
                 <MemberTimeRow
                   key={member.accountId}
@@ -55,7 +56,7 @@ export default function MembersTimeList({
               ))}
             </ul>
           </Disclosure.Panel>
-        </>
+        </div>
       )}
     </Disclosure>
   );
