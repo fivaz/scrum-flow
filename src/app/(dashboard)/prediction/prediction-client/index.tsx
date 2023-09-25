@@ -5,17 +5,25 @@ import { Sprint } from '@/lib/sprint.service';
 import DraggableIssueTable from '@/components/draggable-issue-table';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 import { DndProvider } from 'react-dnd';
+import {
+  moveIssueToBacklog,
+  moveIssueToSprint,
+} from '@/app/(dashboard)/prediction/prediction-client/service';
 
 interface PredictionClientProps {
   sprint: Sprint;
   backlogIssuesWithPrediction: IssueWithTimeSpent[];
   futureSprintIssuesWithPrediction: IssueWithTimeSpent[];
+  accessToken: string;
+  cloudId: string;
 }
 
 export default function PredictionClient({
   sprint,
   backlogIssuesWithPrediction,
   futureSprintIssuesWithPrediction,
+  accessToken,
+  cloudId,
 }: PredictionClientProps) {
   const [backlogIssues, setBacklogIssues] = useState<IssueWithTimeSpent[]>(
     backlogIssuesWithPrediction
@@ -25,11 +33,12 @@ export default function PredictionClient({
   );
 
   const moveIssue = useCallback(
-    (id: string, listName: string) => {
+    async (id: string, listName: string) => {
       if (listName === 'Backlog') {
         const issueToMove = futureSprintIssues.find((issue) => issue.id === id);
 
         if (issueToMove) {
+          await moveIssueToBacklog(issueToMove.id, accessToken, cloudId);
           setFutureSprintIssues((prevState) =>
             prevState.filter((issue) => issue.id !== issueToMove.id)
           );
@@ -38,12 +47,13 @@ export default function PredictionClient({
       } else {
         const issueToMove = backlogIssues.find((issue) => issue.id === id);
         if (issueToMove) {
+          await moveIssueToSprint(issueToMove.id, sprint.id, accessToken, cloudId);
           setBacklogIssues((prevState) => prevState.filter((issue) => issue.id !== issueToMove.id));
           setFutureSprintIssues((prevState) => [...prevState, issueToMove]);
         }
       }
     },
-    [backlogIssues, futureSprintIssues]
+    [accessToken, backlogIssues, cloudId, futureSprintIssues, sprint.id]
   );
 
   return (

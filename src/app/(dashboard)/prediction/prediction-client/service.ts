@@ -5,16 +5,17 @@ import {
   IssueWithTimeSpent,
 } from '@/lib/issue/issue.service';
 import { postBackEnd } from '@/lib/backend.service';
-import { callApi, validateData } from '@/lib/jira.service';
+import { getApi, postApi, validateData } from '@/lib/jira.service';
 import { z } from 'zod';
 import { Board } from '@/lib/board.service';
+import { Sprint } from '@/lib/sprint.service';
 
 export async function getIssuesFromBacklog(
   boardId: Board['id'],
   accessToken: string,
   cloudId: string
 ): Promise<IssueWithChangeLog[]> {
-  const issues = await callApi(
+  const issues = await getApi(
     `/rest/agile/1.0/board/${boardId}/backlog`,
     {
       expand: 'changelog',
@@ -97,4 +98,37 @@ export async function getIssuesWithPrediction(
   );
 
   return [backlogIssuesWithPrediction, futureSprintIssuesWithPrediction];
+}
+
+export async function moveIssueToBacklog(
+  issueId: Issue['id'],
+  accessToken: string,
+  cloudId: string
+) {
+  const response = await postApi(
+    `/rest/agile/1.0/backlog/issue`,
+    {},
+    { issues: [issueId] },
+    accessToken,
+    cloudId
+  );
+
+  console.log('response', response);
+}
+
+export async function moveIssueToSprint(
+  issueId: Issue['id'],
+  sprintId: Sprint['id'],
+  accessToken: string,
+  cloudId: string
+) {
+  const response = await postApi(
+    `/rest/agile/1.0/sprint/${sprintId}/issue`,
+    {},
+    { issues: [issueId] },
+    accessToken,
+    cloudId
+  );
+
+  console.log('response', response);
 }

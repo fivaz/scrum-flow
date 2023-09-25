@@ -68,23 +68,51 @@ export async function getAuthData() {
   return { accessToken, cloudId };
 }
 
-export async function callApi(
+export async function getApi(
   path: string,
   queryParams: Record<string, string>,
   accessToken: string,
   cloudId: string
 ) {
+  return callApi('GET', path, queryParams, null, accessToken, cloudId);
+}
+
+export async function postApi(
+  path: string,
+  queryParams: Record<string, string>,
+  data: unknown,
+  accessToken: string,
+  cloudId: string
+) {
+  return callApi('POST', path, queryParams, data, accessToken, cloudId);
+}
+
+export async function callApi(
+  method: 'GET' | 'POST',
+  path: string,
+  queryParams: Record<string, string>,
+  data: unknown,
+  accessToken: string,
+  cloudId: string
+) {
   const baseUrl = `https://api.atlassian.com/ex/jira/${cloudId}`;
 
-  const url = `${baseUrl}${path}`;
+  const url = `${baseUrl}${path}?${new URLSearchParams(queryParams)}`;
 
-  const res = await fetch(`${url}?${new URLSearchParams(queryParams)}`, {
+  const options: RequestInit = {
+    method,
     headers: {
       Accept: 'application/json',
       Authorization: `Bearer ${accessToken}`,
       'Content-Type': 'application/json',
     },
-  });
+  };
+
+  if (data) {
+    options.body = JSON.stringify(data);
+  }
+
+  const res = await fetch(url, options);
 
   if (!res.ok) {
     console.log('res.status', res.status);
@@ -93,5 +121,9 @@ export async function callApi(
     throw Error(`Failed to fetch from ${path}`);
   }
 
-  return await res.json();
+  try {
+    return await res.json();
+  } catch (error) {
+    return res.status;
+  }
 }

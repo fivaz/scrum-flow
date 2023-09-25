@@ -21,5 +21,7 @@ export const Primary: Story = {
     sprint: seedActiveSprint,
     backlogIssuesWithPrediction: seedToDoIssues,
     futureSprintIssuesWithPrediction: seedDoingIssues,
+    accessToken: '',
+    cloudId: '',
   },
 };

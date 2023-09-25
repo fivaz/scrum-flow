@@ -1,4 +1,4 @@
-import { callApi, validateData } from '@/lib/jira.service';
+import { getApi, validateData } from '@/lib/jira.service';
 import { z } from 'zod';
 
 export const MemberSchema = z.object({
@@ -16,7 +16,7 @@ export const MemberSchema = z.object({
 export type Member = z.infer<typeof MemberSchema>;
 
 export async function getMembers(accessToken: string, cloudId: string): Promise<Member[]> {
-  const response = await callApi(`/rest/api/2/users`, {}, accessToken, cloudId);
+  const response = await getApi(`/rest/api/2/users`, {}, accessToken, cloudId);
 
   const MemberAndAppSchema = MemberSchema.merge(
     z.object({

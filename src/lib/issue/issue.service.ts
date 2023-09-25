@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { MemberSchema } from '@/app/(dashboard)/schedules/calendar/member.service';
-import { callApi, validateData } from '@/lib/jira.service';
+import { getApi, validateData } from '@/lib/jira.service';
 import { getBoardConfiguration } from '@/lib/board.service';
 import { ActiveSprint, ClosedSprint } from '@/lib/sprint.service';
 import { isAfter, isBefore, parseISO } from 'date-fns';
@@ -99,7 +99,7 @@ export async function getIssuesWithChangelog(
   accessToken: string,
   cloudId: string
 ): Promise<IssueWithChangeLog[]> {
-  const issuesPaginated = await callApi(
+  const issuesPaginated = await getApi(
     `/rest/agile/1.0/board/${boardId}/issue`,
     {
       expand: 'changelog',
@@ -118,7 +118,7 @@ export async function getIssuesFromSprintWithChangelog(
   accessToken: string,
   cloudId: string
 ): Promise<IssueWithChangeLog[]> {
-  const issuesPaginated = await callApi(
+  const issuesPaginated = await getApi(
     `/rest/agile/1.0/board/${boardId}/sprint/${sprintId}/issue`,
     {
       expand: 'changelog',

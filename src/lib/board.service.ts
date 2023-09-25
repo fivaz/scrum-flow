@@ -1,5 +1,5 @@
 import { z, ZodError } from 'zod';
-import { callApi, validateData } from '@/lib/jira.service';
+import { getApi, validateData } from '@/lib/jira.service';
 
 const BoardSchema = z.object({
   id: z.number(),
@@ -52,7 +52,7 @@ async function isBoardScrum(
 }
 
 export async function getBoards(accessToken: string, cloudId: string): Promise<Board[]> {
-  const response = await callApi(`/rest/agile/1.0/board/`, {}, accessToken, cloudId);
+  const response = await getApi(`/rest/agile/1.0/board/`, {}, accessToken, cloudId);
 
   const { values } = validateData(BoardListSchema, response);
 
@@ -91,7 +91,7 @@ export async function getBoardConfiguration(
   accessToken: string,
   cloudId: string
 ): Promise<BoardConfiguration> {
-  const response = await callApi(
+  const response = await getApi(
     `/rest/agile/1.0/board/${boardId}/configuration`,
     {},
     accessToken,

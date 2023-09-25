@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { callApi, validateData } from '@/lib/jira.service';
+import { getApi, validateData } from '@/lib/jira.service';
 
 const SprintSchema = z.object({
   id: z.number(),
@@ -38,7 +38,7 @@ export async function getActiveSprint(
   accessToken: string,
   cloudId: string
 ): Promise<ActiveSprint | undefined> {
-  const response = await callApi(
+  const response = await getApi(
     `/rest/agile/1.0/board/${boardId}/sprint`,
     { state: 'active' },
     accessToken,
@@ -68,7 +68,7 @@ export async function getClosedSprints(
   cloudId: string,
   pagination?: Pagination
 ): Promise<ClosedSprint[]> {
-  const response = await callApi(
+  const response = await getApi(
     `/rest/agile/1.0/board/${boardId}/sprint`,
     { state: 'closed', ...pagination },
     accessToken,
@@ -102,7 +102,7 @@ export async function hasIssues(
   accessToken: string,
   cloudId: string
 ): Promise<boolean> {
-  const response = await callApi(
+  const response = await getApi(
     `/rest/agile/1.0/board/${boardId}/sprint/${sprintId}/issue`,
     {
       maxResults: '1',
@@ -124,7 +124,7 @@ export async function hasIssues(
 }
 
 export async function getFutureSprint(boardId: number, accessToken: string, cloudId: string) {
-  const response = await callApi(
+  const response = await getApi(
     `/rest/agile/1.0/board/${boardId}/sprint`,
     { state: 'future' },
     accessToken,

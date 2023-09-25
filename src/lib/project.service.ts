@@ -1,12 +1,12 @@
 import { z } from 'zod';
-import { callApi, validateData } from '@/lib/jira.service';
+import { getApi, validateData } from '@/lib/jira.service';
 
 export async function getInProgressStatuses(
   projectId: number,
   accessToken: string,
   cloudId: string
 ): Promise<string[]> {
-  const response = await callApi(
+  const response = await getApi(
     `/rest/api/2/project/${projectId}/statuses`,
     {},
     accessToken,

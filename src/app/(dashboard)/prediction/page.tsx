@@ -56,6 +56,8 @@ export default async function Prediction({ searchParams }: PredictionProps) {
         sprint={sprint}
         backlogIssuesWithPrediction={backlogIssuesWithPrediction}
         futureSprintIssuesWithPrediction={futureSprintIssuesWithPrediction}
+        accessToken={accessToken}
+        cloudId={cloudId}
       />
     </div>
   );
