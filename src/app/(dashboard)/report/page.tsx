@@ -22,7 +22,7 @@ export default async function SprintReportPage({ searchParams }: PreviousSprintP
   if (!board) {
     return (
       <EmptyState
-        title="Aucun board trouvé"
+        title="Aucun Board trouvé"
         description="Vous n'avez pas encore créé un board de type Scrum sur votre projet Jira"
       />
     );

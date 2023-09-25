@@ -1,19 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import PredictionClient from './index';
+import PredictionBoardClient from './index';
 import { seedDoingIssues, seedToDoIssues } from '@/seeds/issue';
 import { seedActiveSprint } from '@/seeds/sprint';
 import { seedSchedules } from '@/seeds/schedule';
 import { seedMembers } from '@/seeds/member';
 
 const meta = {
-  component: PredictionClient,
+  component: PredictionBoardClient,
   parameters: {
     layout: 'centered',
   },
   tags: ['autodocs'],
   argTypes: {},
-} satisfies Meta<typeof PredictionClient>;
+} satisfies Meta<typeof PredictionBoardClient>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

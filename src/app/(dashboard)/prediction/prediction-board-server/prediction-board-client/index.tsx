@@ -7,13 +7,13 @@ import { DndProvider } from 'react-dnd';
 import {
   moveIssueToBacklog,
   moveIssueToSprint,
-} from '@/app/(dashboard)/prediction/prediction-client/service';
-import DraggableIssueTable from '@/app/(dashboard)/prediction/prediction-client/draggable-issue-table';
-import FutureSprintPanel from '@/app/(dashboard)/prediction/prediction-client/future-sprint-panel';
+} from '@/app/(dashboard)/prediction/prediction-board-server/prediction-board-client/service';
+import DraggableIssueTable from '@/app/(dashboard)/prediction/prediction-board-server/prediction-board-client/draggable-issue-table';
+import FutureSprintPanel from '@/app/(dashboard)/prediction/prediction-board-server/prediction-board-client/future-sprint-panel';
 import { Schedule } from '@/app/(dashboard)/schedules/calendar/schedule.service';
 import { Member } from '@/app/(dashboard)/schedules/calendar/member.service';
 
-interface PredictionClientProps {
+interface PredictionBoardClientProps {
   sprint: Sprint;
   backlogIssuesWithPrediction: IssueWithTimeSpent[];
   futureSprintIssuesWithPrediction: IssueWithTimeSpent[];
@@ -23,7 +23,7 @@ interface PredictionClientProps {
   cloudId: string;
 }
 
-export default function PredictionClient({
+export default function PredictionBoardClient({
   sprint,
   backlogIssuesWithPrediction,
   futureSprintIssuesWithPrediction,
@@ -31,7 +31,7 @@ export default function PredictionClient({
   members,
   accessToken,
   cloudId,
-}: PredictionClientProps) {
+}: PredictionBoardClientProps) {
   const [backlogIssues, setBacklogIssues] = useState<IssueWithTimeSpent[]>(
     backlogIssuesWithPrediction
   );

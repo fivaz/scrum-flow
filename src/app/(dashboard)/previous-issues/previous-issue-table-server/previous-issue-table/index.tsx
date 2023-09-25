@@ -99,7 +99,7 @@ export default function PreviousIssueTable({
                       {issues.length === 0 && (
                         <div className="p-4">
                           <EmptyState
-                            title="Aucune issue trouvée"
+                            title="Aucune Issue trouvée"
                             description="Vous n'avez pas d'issues dans votre Board"
                           />
                         </div>

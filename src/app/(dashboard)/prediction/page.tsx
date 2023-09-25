@@ -1,13 +1,10 @@
-import PredictionClient from '@/app/(dashboard)/prediction/prediction-client';
 import { getAuthData } from '@/lib/jira.service';
 import { getBoards, getCurrentBoard } from '@/lib/board.service';
 import EmptyState from '@/components/empty-state';
 import { Suspense } from 'react';
 import BoardSelector from '@/components/board-selector';
-import { getIssuesWithPrediction } from '@/app/(dashboard)/prediction/service';
-import { getMembers } from '@/app/(dashboard)/schedules/calendar/member.service';
-import { getSchedules } from '@/app/(dashboard)/schedules/calendar/schedule.service';
-import { getFutureSprint } from '@/lib/sprint.service';
+import PredictionBoardServer from '@/app/(dashboard)/prediction/prediction-board-server';
+import PredictionBoardSkeleton from '@/app/(dashboard)/prediction/prediction-board-server/prediction-board-client/prediction-board-skeleton';
 
 interface PredictionPageProps {
   searchParams: {
@@ -24,28 +21,11 @@ export default async function PredictionPage({ searchParams }: PredictionPagePro
   if (!board) {
     return (
       <EmptyState
-        title="Aucun board trouvé"
+        title="Aucun Board trouvé"
         description="Vous n'avez pas encore créé un board de type Scrum sur votre projet Jira"
       />
     );
   }
-
-  const sprint = await getFutureSprint(board.id, accessToken, cloudId);
-
-  if (!sprint) {
-    return (
-      <EmptyState
-        title="Aucun future sprint trouvé"
-        description="Vous n'avez pas encore créé votre prochain Sprint sur Jira"
-      />
-    );
-  }
-
-  const [[backlogIssues, futureSprintIssues], members, schedules] = await Promise.all([
-    getIssuesWithPrediction(board.id, sprint.id, accessToken, cloudId),
-    getMembers(accessToken, cloudId),
-    getSchedules(accessToken, cloudId),
-  ]);
 
   return (
     <>
@@ -53,15 +33,9 @@ export default async function PredictionPage({ searchParams }: PredictionPagePro
         <BoardSelector currentBoard={board} boards={boards} />
       </Suspense>
 
-      <PredictionClient
-        sprint={sprint}
-        backlogIssuesWithPrediction={backlogIssues}
-        futureSprintIssuesWithPrediction={futureSprintIssues}
-        schedules={schedules}
-        members={members}
-        accessToken={accessToken}
-        cloudId={cloudId}
-      />
+      <Suspense fallback={<PredictionBoardSkeleton />}>
+        <PredictionBoardServer boardId={board.id} accessToken={accessToken} cloudId={cloudId} />
+      </Suspense>
     </>
   );
 }

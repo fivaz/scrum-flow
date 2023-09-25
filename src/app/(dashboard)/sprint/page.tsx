@@ -20,7 +20,7 @@ export default async function ActiveSprintPage({ searchParams }: ActiveSprintPag
   if (!board) {
     return (
       <EmptyState
-        title="Aucun board trouvé"
+        title="Aucun Board trouvé"
         description="Vous n'avez pas encore créé un board de type Scrum sur votre projet Jira"
       />
     );
@@ -55,8 +55,8 @@ export default async function ActiveSprintPage({ searchParams }: ActiveSprintPag
         </>
       ) : (
         <EmptyState
-          title="Aucun sprint active trouvé"
-          description="Vous n'avez pas encore démarré votre sprint sur Jira"
+          title="Aucun Sprint active trouvé"
+          description="Vous n'avez pas encore démarré votre Sprint sur Jira"
         />
       )}
     </>

@@ -2,7 +2,7 @@ import { Sprint } from '@/lib/sprint.service';
 import { IssueWithTimeSpent } from '@/lib/issue/issue.service';
 import { Schedule } from '@/app/(dashboard)/schedules/calendar/schedule.service';
 import { Member } from '@/app/(dashboard)/schedules/calendar/member.service';
-import MembersTimeList from '@/app/(dashboard)/prediction/prediction-client/future-sprint-panel/members-time-list';
+import MembersTimeList from '@/app/(dashboard)/prediction/prediction-board-server/prediction-board-client/future-sprint-panel/members-time-list';
 import { ReactNode, useState } from 'react';
 import { getSumOfEstimations } from '@/app/(dashboard)/report/sprint-effort';
 import { formatMilliseconds } from '@/lib/formatters';
@@ -12,7 +12,7 @@ import { format, parseISO } from 'date-fns';
 import {
   getTimeAvailableByMember,
   getTotalAvailableTime,
-} from '@/app/(dashboard)/prediction/prediction-client/future-sprint-panel/members-time-list/service';
+} from '@/app/(dashboard)/prediction/prediction-board-server/prediction-board-client/future-sprint-panel/members-time-list/service';
 import classNames from 'classnames';
 
 function formatDate(dateISO?: string): ReactNode {

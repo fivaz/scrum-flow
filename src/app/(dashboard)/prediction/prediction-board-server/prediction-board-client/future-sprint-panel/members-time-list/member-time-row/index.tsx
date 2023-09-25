@@ -1,6 +1,6 @@
 import { Member } from '@/app/(dashboard)/schedules/calendar/member.service';
 import Image from 'next/image';
-import { formatTimeAvailable } from '@/app/(dashboard)/prediction/prediction-client/future-sprint-panel/members-time-list';
+import { formatTimeAvailable } from '@/app/(dashboard)/prediction/prediction-board-server/prediction-board-client/future-sprint-panel/members-time-list';
 
 interface MemberTimeRowProps {
   member: Member;
