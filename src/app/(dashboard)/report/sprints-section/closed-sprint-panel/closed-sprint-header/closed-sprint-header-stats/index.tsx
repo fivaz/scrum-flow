@@ -1,6 +1,7 @@
 import { calculateAccuracy, getSumOfEstimations } from '@/app/(dashboard)/report/sprint-effort';
 import { SprintBreakThrough } from '@/app/(dashboard)/report/sprints-section/service';
 import { getTimeByPoints } from '@/app/(dashboard)/report/sprints-section/closed-sprint-panel/closed-sprint-header/closed-sprint-header-stats/service';
+import AccuracyIcon from '@/components/accuracy-icon';
 
 interface ClosedSprintHeaderStatsProps {
   sprint: SprintBreakThrough;
@@ -18,7 +19,10 @@ export default function ClosedSprintHeaderStats({ sprint }: ClosedSprintHeaderSt
           {actualEffort} / {estimatedEffort}
         </span>
       </div>
-      <div>précision: {calculateAccuracy(estimatedEffort, actualEffort)} %</div>
+      <div className="flex items-center justify-end gap-2">
+        <AccuracyIcon estimated={estimatedEffort} actual={actualEffort} id={sprint.id} />
+        <span>précision: {calculateAccuracy(estimatedEffort, actualEffort)} %</span>
+      </div>
       <div>temps par points {getTimeByPoints(actualEffort, sprint)}</div>
     </div>
   );
