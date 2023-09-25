@@ -83,11 +83,13 @@ export async function getIssuesWithPrediction(
     getIssuesFromSprintWithChangelog(boardId, sprintId, accessToken, cloudId),
   ]);
 
-  const simpleIssuesIn = await fetchPrediction(
-    [...backlogIssues, ...futureSprintIssues],
-    accessToken,
-    cloudId
-  );
+  const issues = [...backlogIssues, ...futureSprintIssues];
+
+  if (issues.length === 0) {
+    return [[], []];
+  }
+
+  const simpleIssuesIn = await fetchPrediction(issues, accessToken, cloudId);
 
   const backlogIssuesWithPrediction = addPredictedTimeSpentToIssues(backlogIssues, simpleIssuesIn);
   const futureSprintIssuesWithPrediction = addPredictedTimeSpentToIssues(

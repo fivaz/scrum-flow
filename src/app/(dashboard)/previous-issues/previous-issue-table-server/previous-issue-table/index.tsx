@@ -8,6 +8,7 @@ import { format, parseISO } from 'date-fns';
 import { useForm } from 'react-hook-form';
 import ButtonWithLoading from '@/components/button-with-loading';
 import { useState } from 'react';
+import EmptyState from '@/components/empty-state';
 
 interface PreviousIssueTableProps {
   issues: DoneIssue[];
@@ -93,6 +94,18 @@ export default function PreviousIssueTable({
                       </td>
                     </tr>
                   ))}
+                  <tr>
+                    <td colSpan={5}>
+                      {issues.length === 0 && (
+                        <div className="p-4">
+                          <EmptyState
+                            title="Aucune issue trouvée"
+                            description="Vous n'avez pas d'issues dans votre Board"
+                          />
+                        </div>
+                      )}
+                    </td>
+                  </tr>
                 </tbody>
               </table>
             </div>

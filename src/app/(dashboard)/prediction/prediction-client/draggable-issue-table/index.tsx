@@ -53,9 +53,13 @@ export default function DraggableIssueTable({
                     <DraggableIssueRow key={issue.id} issue={issue} />
                   ))}
                   {issues.length === 0 && (
-                    <tr className="h-14 m-1 w-full border-2 border-gray-300 border-dashed rounded-lg p-4 text-center hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                      <td colSpan={3} className="text-sm font-medium text-gray-900">
-                        Déposer une issue ici pour la déplacer
+                    <tr>
+                      <td colSpan={3}>
+                        <div className="m-1 border-2 border-gray-300 border-dashed rounded-lg p-4 text-center hover:border-gray-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                          <div className="text-sm font-medium text-gray-900">
+                            Déposer une issue ici pour la déplacer
+                          </div>
+                        </div>
                       </td>
                     </tr>
                   )}

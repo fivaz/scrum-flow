@@ -4,9 +4,10 @@ import { getBoards, getCurrentBoard } from '@/lib/board.service';
 import EmptyState from '@/components/empty-state';
 import { Suspense } from 'react';
 import BoardSelector from '@/components/board-selector';
-import { getFutureSprintAndIssues } from '@/app/(dashboard)/prediction/service';
+import { getIssuesWithPrediction } from '@/app/(dashboard)/prediction/service';
 import { getMembers } from '@/app/(dashboard)/schedules/calendar/member.service';
 import { getSchedules } from '@/app/(dashboard)/schedules/calendar/schedule.service';
+import { getFutureSprint } from '@/lib/sprint.service';
 
 interface PredictionPageProps {
   searchParams: {
@@ -29,8 +30,19 @@ export default async function PredictionPage({ searchParams }: PredictionPagePro
     );
   }
 
-  const [{ sprint, backlogIssues, futureSprintIssues }, members, schedules] = await Promise.all([
-    getFutureSprintAndIssues(board.id, accessToken, cloudId),
+  const sprint = await getFutureSprint(board.id, accessToken, cloudId);
+
+  if (!sprint) {
+    return (
+      <EmptyState
+        title="Aucun future sprint trouvé"
+        description="Vous n'avez pas encore créé votre prochain Sprint sur Jira"
+      />
+    );
+  }
+
+  const [[backlogIssues, futureSprintIssues], members, schedules] = await Promise.all([
+    getIssuesWithPrediction(board.id, sprint.id, accessToken, cloudId),
     getMembers(accessToken, cloudId),
     getSchedules(accessToken, cloudId),
   ]);

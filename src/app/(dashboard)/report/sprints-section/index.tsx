@@ -3,6 +3,7 @@ import { getClosedSprints } from '@/lib/sprint.service';
 import { getClosedSprintsBreakThrough } from '@/app/(dashboard)/report/sprints-section/service';
 import SprintAccuracyChart from '@/app/(dashboard)/report/sprints-section/sprint-accuracy-chart';
 import { Board } from '@/lib/board.service';
+import EmptyState from '@/components/empty-state';
 
 interface SprintsSectionProps {
   board: Board;
@@ -12,6 +13,12 @@ interface SprintsSectionProps {
 
 export default async function SprintsSection({ board, accessToken, cloudId }: SprintsSectionProps) {
   const sprints = await getClosedSprints(board.id, accessToken, cloudId);
+
+  if (sprints.length === 0) {
+    return (
+      <EmptyState title="Aucun sprint trouvé" description="Vous n'avez pas encore fini un Sprint" />
+    );
+  }
 
   const sprintsBreakThrough = await getClosedSprintsBreakThrough(
     sprints,
