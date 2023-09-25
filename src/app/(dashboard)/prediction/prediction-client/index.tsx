@@ -10,11 +10,15 @@ import {
 } from '@/app/(dashboard)/prediction/prediction-client/service';
 import DraggableIssueTable from '@/app/(dashboard)/prediction/prediction-client/draggable-issue-table';
 import FutureSprintPanel from '@/app/(dashboard)/prediction/prediction-client/future-sprint-panel';
+import { Schedule } from '@/app/(dashboard)/schedules/calendar/schedule.service';
+import { Member } from '@/app/(dashboard)/schedules/calendar/member.service';
 
 interface PredictionClientProps {
   sprint: Sprint;
   backlogIssuesWithPrediction: IssueWithTimeSpent[];
   futureSprintIssuesWithPrediction: IssueWithTimeSpent[];
+  schedules: Schedule[];
+  members: Member[];
   accessToken: string;
   cloudId: string;
 }
@@ -23,6 +27,8 @@ export default function PredictionClient({
   sprint,
   backlogIssuesWithPrediction,
   futureSprintIssuesWithPrediction,
+  schedules,
+  members,
   accessToken,
   cloudId,
 }: PredictionClientProps) {
@@ -59,7 +65,12 @@ export default function PredictionClient({
 
   return (
     <div className="flex flex-col gap-5">
-      <FutureSprintPanel sprint={sprint} issues={futureSprintIssues} />
+      <FutureSprintPanel
+        sprint={sprint}
+        issues={futureSprintIssues}
+        members={members}
+        schedules={schedules}
+      />
       <DndProvider backend={HTML5Backend}>
         <DraggableIssueTable
           issues={futureSprintIssues}

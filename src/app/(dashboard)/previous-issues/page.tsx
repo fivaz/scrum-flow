@@ -6,14 +6,14 @@ import EmptyState from '@/components/empty-state';
 import PreviousIssueTableServer from '@/app/(dashboard)/previous-issues/previous-issue-table-server';
 import PreviousIssueTableSkeleton from '@/app/(dashboard)/previous-issues/previous-issue-table-server/previous-issue-table/previous-issue-table-skeleton';
 
-interface PreviousIssuesProps {
+interface PreviousIssuesPageProps {
   searchParams: {
     [key: string]: string | string[] | undefined;
     boardId: string | undefined;
   };
 }
 
-export default async function PreviousIssues({ searchParams }: PreviousIssuesProps) {
+export default async function PreviousIssuesPage({ searchParams }: PreviousIssuesPageProps) {
   const { accessToken, cloudId } = await getAuthData();
   const boards = await getBoards(accessToken, cloudId);
   const board = getCurrentBoard(boards, searchParams.boardId);

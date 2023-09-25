@@ -3,6 +3,8 @@ import type { Meta, StoryObj } from '@storybook/react';
 import PredictionClient from './index';
 import { seedDoingIssues, seedToDoIssues } from '@/seeds/issue';
 import { seedActiveSprint } from '@/seeds/sprint';
+import { seedSchedules } from '@/seeds/schedule';
+import { seedMembers } from '@/seeds/member';
 
 const meta = {
   component: PredictionClient,
@@ -21,6 +23,8 @@ export const Primary: Story = {
     sprint: seedActiveSprint,
     backlogIssuesWithPrediction: seedToDoIssues,
     futureSprintIssuesWithPrediction: seedDoingIssues,
+    schedules: seedSchedules,
+    members: seedMembers,
     accessToken: '',
     cloudId: '',
   },

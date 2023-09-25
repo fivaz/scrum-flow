@@ -12,7 +12,7 @@ import { Member } from '@/app/(dashboard)/schedules/calendar/member.service';
 import CalendarCore from '@/app/(dashboard)/schedules/calendar/calendar-core';
 import ScheduleForm from '../schedule-form';
 
-function handleMemberSelect(
+export function handleMemberSelect(
   memberId: string,
   selectedMemberIds: string[],
   setSelectedMemberIds: Dispatch<SetStateAction<string[]>>

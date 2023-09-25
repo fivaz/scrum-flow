@@ -4,21 +4,18 @@ import { getBoards, getCurrentBoard } from '@/lib/board.service';
 import EmptyState from '@/components/empty-state';
 import { Suspense } from 'react';
 import BoardSelector from '@/components/board-selector';
-import { getFutureSprint } from '@/lib/sprint.service';
-import { getIssuesFromSprintWithChangelog } from '@/lib/issue/issue.service';
-import {
-  getIssuesFromBacklog,
-  getIssuesWithPrediction,
-} from '@/app/(dashboard)/prediction/prediction-client/service';
+import { getFutureSprintAndIssues } from '@/app/(dashboard)/prediction/service';
+import { getMembers } from '@/app/(dashboard)/schedules/calendar/member.service';
+import { getSchedules } from '@/app/(dashboard)/schedules/calendar/schedule.service';
 
-interface PredictionProps {
+interface PredictionPageProps {
   searchParams: {
     [key: string]: string | string[] | undefined;
     boardId: string | undefined;
   };
 }
 
-export default async function Prediction({ searchParams }: PredictionProps) {
+export default async function PredictionPage({ searchParams }: PredictionPageProps) {
   const { accessToken, cloudId } = await getAuthData();
   const boards = await getBoards(accessToken, cloudId);
   const board = getCurrentBoard(boards, searchParams.boardId);
@@ -32,17 +29,11 @@ export default async function Prediction({ searchParams }: PredictionProps) {
     );
   }
 
-  const sprint = await getFutureSprint(board.id, accessToken, cloudId);
-
-  console.log(sprint);
-
-  const [backlogIssues, futureSprintIssues] = await Promise.all([
-    getIssuesFromBacklog(board.id, accessToken, cloudId),
-    getIssuesFromSprintWithChangelog(board.id, sprint.id, accessToken, cloudId),
+  const [{ sprint, backlogIssues, futureSprintIssues }, members, schedules] = await Promise.all([
+    getFutureSprintAndIssues(board.id, accessToken, cloudId),
+    getMembers(accessToken, cloudId),
+    getSchedules(accessToken, cloudId),
   ]);
-
-  const [backlogIssuesWithPrediction, futureSprintIssuesWithPrediction] =
-    await getIssuesWithPrediction(backlogIssues, futureSprintIssues, accessToken, cloudId);
 
   return (
     <>
@@ -52,8 +43,10 @@ export default async function Prediction({ searchParams }: PredictionProps) {
 
       <PredictionClient
         sprint={sprint}
-        backlogIssuesWithPrediction={backlogIssuesWithPrediction}
-        futureSprintIssuesWithPrediction={futureSprintIssuesWithPrediction}
+        backlogIssuesWithPrediction={backlogIssues}
+        futureSprintIssuesWithPrediction={futureSprintIssues}
+        schedules={schedules}
+        members={members}
         accessToken={accessToken}
         cloudId={cloudId}
       />
