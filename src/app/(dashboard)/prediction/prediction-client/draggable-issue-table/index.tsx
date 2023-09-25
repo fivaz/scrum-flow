@@ -1,5 +1,5 @@
 import { IssueWithTimeSpent } from '@/lib/issue/issue.service';
-import DraggableIssueRow from '@/components/draggable-issue-table/draggable-issue-row';
+import DraggableIssueRow from '@/app/(dashboard)/prediction/prediction-client/draggable-issue-table/draggable-issue-row';
 import { useDrop } from 'react-dnd';
 
 interface DraggableIssueTableProps {

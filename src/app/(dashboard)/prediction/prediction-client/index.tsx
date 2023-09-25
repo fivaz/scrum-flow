@@ -2,13 +2,13 @@
 import { useCallback, useState } from 'react';
 import { IssueWithTimeSpent } from '@/lib/issue/issue.service';
 import { Sprint } from '@/lib/sprint.service';
-import DraggableIssueTable from '@/components/draggable-issue-table';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 import { DndProvider } from 'react-dnd';
 import {
   moveIssueToBacklog,
   moveIssueToSprint,
 } from '@/app/(dashboard)/prediction/prediction-client/service';
+import DraggableIssueTable from '@/app/(dashboard)/prediction/prediction-client/draggable-issue-table';
 
 interface PredictionClientProps {
   sprint: Sprint;

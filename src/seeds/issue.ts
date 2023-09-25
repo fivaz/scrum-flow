@@ -77,7 +77,7 @@ export const seedToDoIssues: IssueWithTimeSpent[] = [
         },
       ],
     },
-    id: '10055',
+    id: '100551',
     key: 'SCRUM-53',
     fields: {
       summary: 'séparer les tickets réalisés des non réalisées lors des sprints précedents',
@@ -240,7 +240,7 @@ export const seedDoingIssues: IssueWithTimeSpent[] = [
         },
       ],
     },
-    id: '10054',
+    id: '100541',
     key: 'SCRUM-52',
     fields: {
       summary: 'corriger le problème du SCRUM-15',
@@ -346,7 +346,7 @@ export const seedDoingIssues: IssueWithTimeSpent[] = [
         },
       ],
     },
-    id: '10040',
+    id: '100401',
     key: 'SCRUM-38',
     fields: {
       summary: 'Faire la comparaison entre S. P et temps',

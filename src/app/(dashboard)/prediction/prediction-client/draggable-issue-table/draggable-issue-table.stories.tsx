@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import DraggableIssueTable from '.';
+import DraggableIssueTable from './index';
 import { seedIssues } from '@/seeds/issue';
+import { DndProvider } from 'react-dnd';
+import { HTML5Backend } from 'react-dnd-html5-backend';
 
 const meta = {
   component: DraggableIssueTable,
@@ -10,6 +12,13 @@ const meta = {
   },
   tags: ['autodocs'],
   argTypes: {},
+  decorators: [
+    (Story) => (
+      <DndProvider backend={HTML5Backend}>
+        <Story></Story>
+      </DndProvider>
+    ),
+  ],
 } satisfies Meta<typeof DraggableIssueTable>;
 
 export default meta;
