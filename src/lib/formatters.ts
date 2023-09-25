@@ -15,6 +15,10 @@ export function myFormatDuration(duration: Duration) {
     formattedDuration += `${duration.minutes} min`;
   }
 
+  if (!formattedDuration) {
+    formattedDuration += '> 1 min';
+  }
+
   return formattedDuration.trim();
 }
 
