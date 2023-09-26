@@ -18,13 +18,20 @@ export function formatSprintDuration(sprint: ClosedSprint): string {
   return myFormatDuration(duration);
 }
 
-export function getTimeByStoryPoint(actualTimeSpent: number, actualEffort: number) {
+export function getTimeByPoint(actualTimeSpent: number, actualEffort: number) {
+  if (actualEffort === 0) {
+    return 0;
+  }
+
+  return actualTimeSpent / actualEffort;
+}
+
+export function getTimeByPointFormatted(actualTimeSpent: number, actualEffort: number) {
   if (actualEffort === 0) {
     return '0 min';
   }
-  const timeByStoryPoint = actualTimeSpent / actualEffort;
 
-  return formatMilliseconds(timeByStoryPoint);
+  return formatMilliseconds(getTimeByPoint(actualTimeSpent, actualEffort));
 }
 
 export function getSumOfTimeSpent(issues: IssueWithTimeSpent[]) {

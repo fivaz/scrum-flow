@@ -2,7 +2,7 @@ import { calculateAccuracy, getSumOfEstimations } from '@/app/(dashboard)/report
 import { SprintBreakThrough } from '@/app/(dashboard)/report/sprints-section/service';
 import {
   getSumOfTimeSpent,
-  getTimeByStoryPoint,
+  getTimeByPointFormatted,
 } from '@/app/(dashboard)/report/sprints-section/closed-sprint-panel/closed-sprint-header/closed-sprint-header-stats/service';
 import SprintAccuracyIcon from './sprint-accuracy-icon';
 import { formatMilliseconds } from '@/lib/formatters';
@@ -32,7 +32,7 @@ export default function ClosedSprintHeaderStats({ sprint }: ClosedSprintHeaderSt
         Temps total de travail de l&apos;équipe :{' '}
         {formatMilliseconds(getSumOfTimeSpent(sprint.actualIssues))}
       </div>
-      <div>temps par points : {getTimeByStoryPoint(actualTimeSpent, actualEffort)}</div>
+      <div>temps par points : {getTimeByPointFormatted(actualTimeSpent, actualEffort)}</div>
     </div>
   );
 }

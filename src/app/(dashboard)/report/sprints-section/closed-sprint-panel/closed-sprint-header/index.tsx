@@ -7,9 +7,7 @@ interface ClosedSprintHeaderProps {
   sprint: SprintBreakThrough;
 }
 
-// TODO tell how much a point represent for each sprint and right now
-
-export default async function ClosedSprintHeader({ sprint }: ClosedSprintHeaderProps) {
+export default function ClosedSprintHeader({ sprint }: ClosedSprintHeaderProps) {
   return (
     <div className="flex justify-between items-center mb-5">
       <div>

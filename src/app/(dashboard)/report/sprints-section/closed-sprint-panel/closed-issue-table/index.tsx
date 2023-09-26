@@ -22,7 +22,7 @@ export default function ClosedIssueTable({ sprint }: IssueTableProps) {
                     className="w-[5%] ps-2 pe-3 py-3 font-medium text-xs tracking-wider text-left"></th>
                   <th
                     scope="col"
-                    className="w-[60%] px-3 py-3 font-medium text-xs tracking-wider text-left">
+                    className="w-[45%] px-3 py-3 font-medium text-xs tracking-wider text-left">
                     Name
                   </th>
                   <th
@@ -32,8 +32,13 @@ export default function ClosedIssueTable({ sprint }: IssueTableProps) {
                   </th>
                   <th
                     scope="col"
-                    className="w-[15%] px-3 py-3 font-medium text-xs tracking-wider text-right">
+                    className="w-[15%] px-3 py-3 font-medium text-xs tracking-wider text-center">
                     Temps passé
+                  </th>
+                  <th
+                    scope="col"
+                    className="w-[15%] px-3 py-3 font-medium text-xs tracking-wider text-center">
+                    Temps / points
                   </th>
                 </tr>
               </thead>

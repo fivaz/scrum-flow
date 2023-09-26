@@ -2,6 +2,12 @@ import { SprintBreakThrough } from '@/app/(dashboard)/report/sprints-section/ser
 import { formatTimeSpent } from '@/lib/formatters';
 import EstimatedIcon from '@/app/(dashboard)/report/sprints-section/closed-sprint-panel/closed-issue-table/closed-issue-table-body/estimated-icon';
 import ActualIcon from '@/app/(dashboard)/report/sprints-section/closed-sprint-panel/closed-issue-table/closed-issue-table-body/actual-icon';
+import {
+  getSumOfTimeSpent,
+  getTimeByPoint,
+} from '@/app/(dashboard)/report/sprints-section/closed-sprint-panel/closed-sprint-header/closed-sprint-header-stats/service';
+import IssueTimeSpentByPoint from '@/app/(dashboard)/report/sprints-section/closed-sprint-panel/closed-issue-table/closed-issue-table-body/issue-time-spent-by-point';
+import { getSumOfEstimations } from '@/app/(dashboard)/report/sprint-effort';
 
 export type IssueBreakThrough = SprintBreakThrough['actualIssues'][number] & {
   isEstimated: boolean;
@@ -38,6 +44,9 @@ interface ClosedIssueTableBodyProps {
 
 export default function ClosedIssueTableBody({ sprint }: ClosedIssueTableBodyProps) {
   const issues = mixIssues(sprint.estimatedIssues, sprint.actualIssues);
+  const actualEffort = getSumOfEstimations(sprint.actualIssues);
+  const actualTimeSpent = getSumOfTimeSpent(sprint.actualIssues);
+  const sprintTimeByPoint = getTimeByPoint(actualTimeSpent, actualEffort);
 
   return (
     <tbody className="bg-white divide-y divide-gray-200">
@@ -49,14 +58,17 @@ export default function ClosedIssueTableBody({ sprint }: ClosedIssueTableBodyPro
           <td className="w-[5%] ps-2 pe-3 py-3 whitespace-nowrap text-sm text-gray-500 text-center">
             <ActualIcon issue={issue} />
           </td>
-          <td className="w-[60%] max-w-0 px-3 py-3 whitespace-nowrap text-sm font-medium text-gray-900 capitalize truncate">
+          <td className="w-[45%] max-w-0 px-3 py-3 whitespace-nowrap text-sm font-medium text-gray-900 capitalize truncate">
             {issue.key} - {issue.fields.summary}
           </td>
           <td className="w-[15%] px-3 py-3 whitespace-nowrap text-sm text-gray-500 text-center">
             {issue.estimation || <span className={'text-red-500'}>non estimé</span>}
           </td>
-          <td className="w-[15%] px-3 py-3 whitespace-nowrap text-sm text-gray-500 text-right">
+          <td className="w-[15%] px-3 py-3 whitespace-nowrap text-sm text-gray-500 text-center">
             {formatTimeSpent(issue.timeSpent)}
+          </td>
+          <td className="w-[15%] px-3 py-3 whitespace-nowrap text-sm text-gray-500 text-left">
+            <IssueTimeSpentByPoint issue={issue} sprintTimeByPoint={sprintTimeByPoint} />
           </td>
         </tr>
       ))}

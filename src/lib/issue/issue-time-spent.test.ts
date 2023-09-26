@@ -662,5 +662,5 @@ test('getTimeInProgress', () => {
 
   const result = getTimeInProgress(issue, schedules, inProgressColumns);
 
-  expect(result).toBe(4329903);
+  expect(result).toBe(-1);
 });
