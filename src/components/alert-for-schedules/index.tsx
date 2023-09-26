@@ -1,5 +1,5 @@
 import BannerWithNavigation from './banner-with-navigation';
-import { getSchedules } from '@/app/(dashboard)/schedules/calendar/schedule.service';
+import { getSchedules } from '@/lib/schedule.service';
 import { navigation } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/nav-bar.service';
 
 interface AlertForSchedulesProps {

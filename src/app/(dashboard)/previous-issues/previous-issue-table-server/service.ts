@@ -5,7 +5,7 @@ import {
   IssueWithChangeLog,
   IssueWithTimeSpent,
 } from '@/lib/issue/issue.service';
-import { getSchedules } from '@/app/(dashboard)/schedules/calendar/schedule.service';
+import { getSchedules } from '@/lib/schedule.service';
 import { getInProgressStatuses } from '@/lib/project.service';
 import { getTimeInProgress } from '@/lib/issue/issue-time-spent.service';
 import { parseISO } from 'date-fns';
@@ -59,11 +59,13 @@ function convertToDoneIssue(issue: IssueWithTimeSpent): DoneIssue | null {
   if (issue.fields.status.statusCategory.name !== 'Done') {
     return null;
   }
+
   if (!issue.estimation) {
     return null;
   }
 
   const completedDate = getCompletedDate(issue);
+
   if (!completedDate) {
     return null;
   }

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { MemberSchema } from '@/app/(dashboard)/schedules/calendar/member.service';
+import { MemberSchema } from '@/lib/member.service';
 import { getApi, validateData } from '@/lib/jira.service';
 import { getBoardConfiguration } from '@/lib/board.service';
 import { ActiveSprint, ClosedSprint } from '@/lib/sprint.service';

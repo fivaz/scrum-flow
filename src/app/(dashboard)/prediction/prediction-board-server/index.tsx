@@ -1,8 +1,8 @@
 import EmptyState from '@/components/empty-state';
 import { getFutureSprint } from '@/lib/sprint.service';
 import { getIssuesWithPrediction } from '@/app/(dashboard)/prediction/service';
-import { getMembers } from '@/app/(dashboard)/schedules/calendar/member.service';
-import { getSchedules } from '@/app/(dashboard)/schedules/calendar/schedule.service';
+import { getMembers } from '@/lib/member.service';
+import { getSchedules } from '@/lib/schedule.service';
 import { Board } from '@/lib/board.service';
 import PredictionBoardClient from '@/app/(dashboard)/prediction/prediction-board-server/prediction-board-client';
 

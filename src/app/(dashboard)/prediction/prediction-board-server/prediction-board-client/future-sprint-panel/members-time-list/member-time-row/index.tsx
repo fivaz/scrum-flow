@@ -1,4 +1,4 @@
-import { Member } from '@/app/(dashboard)/schedules/calendar/member.service';
+import { Member } from '@/lib/member.service';
 import Image from 'next/image';
 import { formatTimeAvailable } from '@/app/(dashboard)/prediction/prediction-board-server/prediction-board-client/future-sprint-panel/members-time-list';
 

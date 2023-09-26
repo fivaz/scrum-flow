@@ -1,9 +1,6 @@
-import { Member } from '@/app/(dashboard)/schedules/calendar/member.service';
+import { Member } from '@/lib/member.service';
 import { Sprint } from '@/lib/sprint.service';
-import {
-  expandRecurringEvents,
-  Schedule,
-} from '@/app/(dashboard)/schedules/calendar/schedule.service';
+import { expandRecurringEvents, Schedule } from '@/lib/schedule.service';
 import { formatMilliseconds } from '@/lib/formatters';
 import { calculateTotalMinutes } from '@/lib/issue/issue-time-spent.service';
 import { parseISO } from 'date-fns';

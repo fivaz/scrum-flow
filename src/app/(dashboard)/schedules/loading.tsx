@@ -5,6 +5,7 @@ import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
 
 import MembersList from '@/app/(dashboard)/schedules/members-list';
+import Loading from '@/components/loading';
 
 export default function ScheduleSkeleton() {
   return (
@@ -18,7 +19,7 @@ export default function ScheduleSkeleton() {
           loading={true}
         />
       </div>
-      <div className="w-4/5">
+      <div className="w-4/5 relative">
         <FullCalendar
           plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
           initialView="timeGridWeek"
@@ -29,6 +30,10 @@ export default function ScheduleSkeleton() {
           }}
           events={() => {}}
           eventClick={() => {}}
+        />
+        <Loading
+          className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
+          title="Chargement des plans de travail"
         />
       </div>
     </div>

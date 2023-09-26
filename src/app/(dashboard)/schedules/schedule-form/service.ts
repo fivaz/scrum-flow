@@ -9,11 +9,7 @@ import {
   parseISO,
   set,
 } from 'date-fns';
-import {
-  RecurringSchedule,
-  Schedule,
-  SingleSchedule,
-} from '@/app/(dashboard)/schedules/calendar/schedule.service';
+import { RecurringSchedule, Schedule, SingleSchedule } from '@/lib/schedule.service';
 import { z } from 'zod';
 
 const dateRegex = /^\d{4}-\d{2}-\d{2}$/;

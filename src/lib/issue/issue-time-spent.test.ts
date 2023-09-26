@@ -6,10 +6,7 @@ import {
   getTimeInProgressInSprint,
 } from '@/lib/issue/issue-time-spent.service';
 
-import {
-  expandRecurringEvents,
-  Schedule,
-} from '@/app/(dashboard)/schedules/calendar/schedule.service';
+import { expandRecurringEvents, Schedule } from '@/lib/schedule.service';
 import { seedMembers } from '@/seeds/member';
 import { parseISO } from 'date-fns';
 import { formatMilliseconds } from '@/lib/formatters';

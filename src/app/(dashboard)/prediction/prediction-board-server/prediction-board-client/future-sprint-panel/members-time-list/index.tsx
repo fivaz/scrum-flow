@@ -1,4 +1,4 @@
-import { Member } from '@/app/(dashboard)/schedules/calendar/member.service';
+import { Member } from '@/lib/member.service';
 import { Disclosure } from '@headlessui/react';
 import { ChevronUpIcon } from '@heroicons/react/20/solid';
 import MemberTimeRow from '@/app/(dashboard)/prediction/prediction-board-server/prediction-board-client/future-sprint-panel/members-time-list/member-time-row';

@@ -4,9 +4,9 @@ import interactionPlugin from '@fullcalendar/interaction';
 import rrulePlugin from '@fullcalendar/rrule';
 import FullCalendar from '@fullcalendar/react';
 import React, { Dispatch, SetStateAction } from 'react';
-import { Schedule } from '@/app/(dashboard)/schedules/calendar/schedule.service';
+import { Schedule } from '@/lib/schedule.service';
 import { EventClickArg } from '@fullcalendar/core';
-import { Member } from '@/app/(dashboard)/schedules/calendar/member.service';
+import { Member } from '@/lib/member.service';
 
 export type SingleEvent = {
   id: string;

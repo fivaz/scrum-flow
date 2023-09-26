@@ -11,7 +11,7 @@ import {
   getSchedules,
   Schedule,
   SingleSchedule,
-} from '@/app/(dashboard)/schedules/calendar/schedule.service';
+} from '@/lib/schedule.service';
 import { differenceInMilliseconds, isAfter, isBefore, isEqual, max, min, parseISO } from 'date-fns';
 import { getInProgressStatuses } from '@/lib/project.service';
 import { ActiveSprint, ClosedSprint } from '@/lib/sprint.service';
@@ -52,9 +52,9 @@ export function getTimeInProgressInSprint(
     return -1;
   }
 
-  const memberSchedule = getMemberSchedule(issue, workingSchedules);
+  const memberSchedules = getMemberSchedule(issue, workingSchedules);
 
-  const workingShifts = expandRecurringEvents(memberSchedule);
+  const workingShifts = expandRecurringEvents(memberSchedules);
 
   const sprintHistories = getHistoryFromSprint(sprint, issue.changelog.histories);
 

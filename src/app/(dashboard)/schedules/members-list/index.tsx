@@ -1,4 +1,4 @@
-import { Member } from '@/app/(dashboard)/schedules/calendar/member.service';
+import { Member } from '@/lib/member.service';
 import ButtonWithLoading from '@/components/button-with-loading';
 import Image from 'next/image';
 
@@ -22,7 +22,7 @@ export default function MembersList({
       <ButtonWithLoading onClick={openForm} disabled={loading}>
         Ajouter plan de travail
       </ButtonWithLoading>
-      <h2 className="text-lg font-medium text-gray-900">Membres</h2>
+      <h2 className="text-lg font-medium text-gray-900">Membres de l&apos;équipe</h2>
       {members.map((member) => (
         <div key={member.accountId} className="relative flex items-start">
           <div className="flex items-center gap-3">

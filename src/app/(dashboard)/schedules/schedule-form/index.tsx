@@ -1,11 +1,11 @@
-import { Member } from '@/app/(dashboard)/schedules/calendar/member.service';
+import { Member } from '@/lib/member.service';
 import { Controller, useForm } from 'react-hook-form';
 import { format } from 'date-fns';
 import classNames from 'classnames';
 import Select from '@/components/select';
 import SelectItem from '../../../../components/select/select-item';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Schedule } from '@/app/(dashboard)/schedules/calendar/schedule.service';
+import { Schedule } from '@/lib/schedule.service';
 import {
   convertScheduleInToSchedule,
   convertScheduleToScheduleIn,

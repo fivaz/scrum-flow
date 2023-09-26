@@ -1,4 +1,4 @@
-import { Schedule } from '@/app/(dashboard)/schedules/calendar/schedule.service';
+import { Schedule } from '@/lib/schedule.service';
 
 export const seedSchedules: Schedule[] = [
   {

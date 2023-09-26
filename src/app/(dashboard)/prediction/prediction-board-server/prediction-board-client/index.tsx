@@ -10,8 +10,8 @@ import {
 } from '@/app/(dashboard)/prediction/prediction-board-server/prediction-board-client/service';
 import DraggableIssueTable from '@/app/(dashboard)/prediction/prediction-board-server/prediction-board-client/draggable-issue-table';
 import FutureSprintPanel from '@/app/(dashboard)/prediction/prediction-board-server/prediction-board-client/future-sprint-panel';
-import { Schedule } from '@/app/(dashboard)/schedules/calendar/schedule.service';
-import { Member } from '@/app/(dashboard)/schedules/calendar/member.service';
+import { Schedule } from '@/lib/schedule.service';
+import { Member } from '@/lib/member.service';
 
 interface PredictionBoardClientProps {
   sprint: Sprint;
