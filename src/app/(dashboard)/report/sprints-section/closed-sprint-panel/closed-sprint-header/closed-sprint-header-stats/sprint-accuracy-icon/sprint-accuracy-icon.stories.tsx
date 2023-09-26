@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import AccuracyIcon from '.';
+import AccuracyIcon from './index';
 
 const meta = {
   component: AccuracyIcon,

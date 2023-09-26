@@ -4,7 +4,7 @@ import {
   getSumOfTimeSpent,
   getTimeByStoryPoint,
 } from '@/app/(dashboard)/report/sprints-section/closed-sprint-panel/closed-sprint-header/closed-sprint-header-stats/service';
-import AccuracyIcon from '@/components/accuracy-icon';
+import SprintAccuracyIcon from './sprint-accuracy-icon';
 import { formatMilliseconds } from '@/lib/formatters';
 
 interface ClosedSprintHeaderStatsProps {
@@ -29,16 +29,14 @@ export default function ClosedSprintHeaderStats({ sprint }: ClosedSprintHeaderSt
         </span>
       </div>
       <div className="flex items-center justify-end gap-2">
-        <AccuracyIcon estimated={estimatedEffort} actual={actualEffort} id={sprint.id} />
+        <SprintAccuracyIcon estimated={estimatedEffort} actual={actualEffort} id={sprint.id} />
         <span>précision : {calculateAccuracy(estimatedEffort, actualEffort)} %</span>
       </div>
       <div>
         Temps total de travail de l&apos;équipe :{' '}
         {formatMilliseconds(getSumOfTimeSpent(sprint.actualIssues))}
       </div>
-      <div>
-        temps par points : {getTimeByStoryPoint(actualTimeSpent, actualEffort, sprint.id === 17)}
-      </div>
+      <div>temps par points : {getTimeByStoryPoint(actualTimeSpent, actualEffort)}</div>
     </div>
   );
 }

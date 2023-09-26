@@ -17,7 +17,7 @@ export default function ActiveIssueTableSkeleton({ label }: ActiveIssueTableSkel
                       Name
                     </th>
                     <th scope="col" className="w-2/12 px-6 py-3 text-center">
-                      Estimation (s. points)
+                      Estimation
                     </th>
                     <th scope="col" className="px-6 py-3 text-right">
                       Temps passé

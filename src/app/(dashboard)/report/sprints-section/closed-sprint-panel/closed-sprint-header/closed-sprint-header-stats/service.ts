@@ -18,11 +18,7 @@ export function formatSprintDuration(sprint: ClosedSprint): string {
   return myFormatDuration(duration);
 }
 
-export function getTimeByStoryPoint(actualTimeSpent: number, actualEffort: number, debug = false) {
-  if (debug) {
-    console.log('actualTimeSpent', actualTimeSpent);
-    console.log('actualEffort', actualEffort);
-  }
+export function getTimeByStoryPoint(actualTimeSpent: number, actualEffort: number) {
   if (actualEffort === 0) {
     return '0 min';
   }

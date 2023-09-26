@@ -12,14 +12,14 @@ interface AccuracyIconProps {
   id: string | number;
 }
 
-export default function AccuracyIcon({ estimated, actual, id }: AccuracyIconProps) {
+export default function SprintAccuracyIcon({ estimated, actual, id }: AccuracyIconProps) {
   if (estimated > actual) {
     return (
       <>
         <ArrowDownCircleIcon
           className="h-5 w-5 text-red-500"
           data-tooltip-id={`${id}`}
-          data-tooltip-content="Vous avez sous-estimé"
+          data-tooltip-content="Sprint sous-estimé"
         />
         <Tooltip id={`${id}`} />
       </>
@@ -31,7 +31,7 @@ export default function AccuracyIcon({ estimated, actual, id }: AccuracyIconProp
         <ArrowUpCircleIcon
           className="h-5 w-5 text-yellow-500"
           data-tooltip-id={`${id}`}
-          data-tooltip-content="Vous avez surestimé"
+          data-tooltip-content="Sprint surestimé"
         />
         <Tooltip id={`${id}`} />
       </>
@@ -42,7 +42,7 @@ export default function AccuracyIcon({ estimated, actual, id }: AccuracyIconProp
       <CheckCircleIcon
         className="h-5 w-5 text-green-500"
         data-tooltip-id={`${id}`}
-        data-tooltip-content="Vous avez estimé correctement"
+        data-tooltip-content="Sprint estimé correctement"
       />
       <Tooltip id={`${id}`} />
     </>

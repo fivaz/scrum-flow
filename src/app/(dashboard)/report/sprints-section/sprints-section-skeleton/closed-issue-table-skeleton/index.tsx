@@ -25,7 +25,7 @@ export default function ClosedIssueTableSkeleton({}: ClosedIssueTableSkeletonPro
                   <th
                     scope="col"
                     className="w-[10%] px-3 py-3 font-medium text-xs tracking-wider text-center">
-                    Estimation (s. points)
+                    Estimation
                   </th>
                   <th
                     scope="col"

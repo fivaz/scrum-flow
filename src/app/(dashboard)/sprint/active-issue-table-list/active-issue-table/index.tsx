@@ -31,7 +31,7 @@ export default function IssueTable({
                     <th
                       scope="col"
                       className="w-3/12 px-6 py-3 font-medium text-xs tracking-wider text-center">
-                      Estimation (s. points)
+                      Estimation
                     </th>
                     <th
                       scope="col"
