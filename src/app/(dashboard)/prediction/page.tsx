@@ -27,7 +27,7 @@ export default async function Prediction({ searchParams }: PredictionProps) {
   }
 
   return (
-    <div className="">
+    <div>
       <div className="flex justify-end items-center">
         <Suspense fallback={<></>}>
           <BoardSelector currentBoard={board} boards={boards} />
