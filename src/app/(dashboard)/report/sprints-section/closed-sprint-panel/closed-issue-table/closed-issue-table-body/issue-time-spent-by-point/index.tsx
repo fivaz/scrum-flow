@@ -26,7 +26,7 @@ function getAccuracyIcon(
         <CheckCircleIcon
           className="h-5 w-5 text-green-500"
           data-tooltip-id={`${id}`}
-          data-tooltip-content="Estimation proche à moyenne"
+          data-tooltip-content="Estimation proche de la moyenne"
         />
         <Tooltip id={`${id}`} />
       </>
@@ -38,7 +38,7 @@ function getAccuracyIcon(
           <ChevronUpIcon
             className="h-5 w-5 text-yellow-500"
             data-tooltip-id={`${id}`}
-            data-tooltip-content="Estimation supérieure à moyenne"
+            data-tooltip-content="Estimation supérieure à la moyenne"
           />
           <Tooltip id={`${id}`} />
         </>
@@ -49,7 +49,7 @@ function getAccuracyIcon(
           <ChevronDownIcon
             className="h-5 w-5 text-yellow-500"
             data-tooltip-id={`${id}`}
-            data-tooltip-content="Estimation inférieure à moyenne"
+            data-tooltip-content="Estimation inférieure à la moyenne"
           />
           <Tooltip id={`${id}`} />
         </>
@@ -62,7 +62,7 @@ function getAccuracyIcon(
           <ChevronDoubleUpIcon
             className="h-5 w-5 text-red-500"
             data-tooltip-id={`${id}`}
-            data-tooltip-content="Estimation très supérieure à moyenne"
+            data-tooltip-content="Estimation très supérieure à la moyenne"
           />
           <Tooltip id={`${id}`} />
         </>
@@ -73,7 +73,7 @@ function getAccuracyIcon(
           <ChevronDoubleDownIcon
             className="h-5 w-5 text-red-500"
             data-tooltip-id={`${id}`}
-            data-tooltip-content="Estimation très inférieure à moyenne"
+            data-tooltip-content="Estimation très inférieure à la moyenne"
           />
           <Tooltip id={`${id}`} />
         </>
