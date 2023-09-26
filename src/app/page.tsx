@@ -60,8 +60,9 @@ export default function LandingPage() {
                   <span className="block text-indigo-600 xl:inline">Jira Software</span>
                 </h1>
                 <p className="mt-3 text-base text-gray-500 sm:mt-5 sm:text-lg sm:max-w-xl sm:mx-auto md:mt-5 md:text-xl lg:mx-0">
-                  Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat
-                  commodo. Elit sunt amet fugiat veniam occaecat fugiat aliqua1.
+                  En utilisant vos données de Sprint, nous améliorons la maturité de votre équipe
+                  Scrum et affinons vos estimations. Découvrez comment Scrum Flow optimise vos
+                  performances
                 </p>
                 <div className="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
                   <div className="rounded-md shadow">
@@ -91,8 +92,9 @@ export default function LandingPage() {
             Une meilleure façon d&apos;utiliser Jira
           </h2>
           <p className="mt-4 max-w-3xl mx-auto text-center text-xl text-gray-500">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Possimus magnam voluptatum
-            cupiditate veritatis in, accusamus quisquam.
+            Découvrez une nouvelle perspective de votre travail d’équipe avec Jira. Scrum Flow vous
+            offre une vision plus claire et plus précise de vos projets avec ces fonctionnalités
+            exclusives
           </p>
         </div>
       </section>
