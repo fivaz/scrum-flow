@@ -3,6 +3,7 @@ import LogoType from '@/components/logo-mark';
 import StartButton from '@/app/start-button';
 import { Suspense } from 'react';
 import LoginButton from '@/app/start-button/login-button';
+import Image from 'next/image';
 
 const features = [
   {
@@ -74,10 +75,12 @@ export default function LandingPage() {
           </div>
         </div>
         <div className="lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
-          <img
+          <Image
             className="h-56 w-full object-cover sm:h-72 md:h-96 lg:w-full lg:h-full"
-            src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=2850&q=80"
-            alt=""
+            src="/dev-photo.webp"
+            width={1000}
+            height={700}
+            alt="developpers coding"
           />
         </div>
       </section>
