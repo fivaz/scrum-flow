@@ -17,7 +17,7 @@ function getSprintHistory(histories: IssueWithChangeLog['changelog']['histories'
   const remainingHistories = histories.map((history) => {
     return {
       ...history,
-      items: history.items.filter((item) => item.field === 'ClosedSprint'),
+      items: history.items.filter((item) => item.field === 'Sprint'),
     };
   });
 
