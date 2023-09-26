@@ -4,6 +4,7 @@ import Select from '.';
 import { seedBoards } from '@/seeds/board';
 
 import SelectItem from '@/components/select/select-item';
+import Image from 'next/image';
 
 const meta = {
   component: Select,
@@ -29,10 +30,12 @@ export const Primary: Story = {
         {seedBoards.map((board) => (
           <SelectItem key={board.id} value={board.id}>
             <div className="flex items-center">
-              <img
+              <Image
                 src={board.location.avatarURI}
                 alt="member"
                 className="flex-shrink-0 h-6 w-6 rounded-full"
+                width={24}
+                height={24}
               />
               <span className={'font-normal ml-3 block truncate'}>{board.name}</span>
             </div>

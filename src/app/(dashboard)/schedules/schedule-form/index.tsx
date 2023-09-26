@@ -14,6 +14,7 @@ import {
   weekDays,
 } from '@/app/(dashboard)/schedules/schedule-form/service';
 import ButtonWithLoading from '../../../../components/button-with-loading';
+import Image from 'next/image';
 
 interface ScheduleFormProps {
   members: Member[];
@@ -67,10 +68,12 @@ export default function ScheduleForm({
               {members.map(({ accountId, displayName, avatarUrls }) => (
                 <SelectItem key={accountId} value={accountId}>
                   <div className="flex items-center">
-                    <img
+                    <Image
                       src={avatarUrls['16x16']}
                       alt="member"
                       className="flex-shrink-0 h-6 w-6 rounded-full"
+                      width={24}
+                      height={24}
                     />
                     <span className={'font-normal ml-3 block truncate'}>{displayName}</span>
                   </div>

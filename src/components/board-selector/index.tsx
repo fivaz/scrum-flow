@@ -6,6 +6,7 @@ import { Fragment, useCallback } from 'react';
 import classNames from 'classnames';
 import { Listbox, Transition } from '@headlessui/react';
 import { CheckIcon, ChevronDownIcon } from '@heroicons/react/24/solid';
+import Image from 'next/image';
 
 interface BoardSelectorProps {
   currentBoard: Board;
@@ -44,10 +45,12 @@ export default function BoardSelector({ boards, currentBoard }: BoardSelectorPro
                 <div className="mt-1 relative">
                   <Listbox.Button className="relative w-full bg-white border border-gray-300 rounded-md shadow-sm pl-3 pr-10 py-2 text-left cursor-default focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
                     <span className="flex items-center">
-                      <img
+                      <Image
                         src={currentBoard.location.avatarURI}
                         alt="board logo"
                         className="flex-shrink-0 h-6 w-6 rounded-full"
+                        width={24}
+                        height={24}
                       />
                       <span className="ml-3 block truncate">{currentBoard.name}</span>
                     </span>
@@ -76,10 +79,12 @@ export default function BoardSelector({ boards, currentBoard }: BoardSelectorPro
                           {({ selected, active }) => (
                             <>
                               <div className="flex items-center">
-                                <img
+                                <Image
                                   src={board.location.avatarURI}
                                   alt="board logo"
                                   className="flex-shrink-0 h-6 w-6 rounded-full"
+                                  width={24}
+                                  height={24}
                                 />
                                 <span
                                   className={classNames(
