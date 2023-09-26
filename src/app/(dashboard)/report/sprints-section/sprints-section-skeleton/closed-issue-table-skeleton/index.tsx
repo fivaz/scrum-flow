@@ -19,28 +19,18 @@ export default function ClosedIssueTableSkeleton({}: ClosedIssueTableSkeletonPro
                     className="w-[5%] ps-2 pe-3 py-3 font-medium text-xs tracking-wider text-left"></th>
                   <th
                     scope="col"
-                    className="w-[45%] px-3 py-3 font-medium text-xs tracking-wider text-left">
+                    className="w-[60%] px-3 py-3 font-medium text-xs tracking-wider text-left">
                     Name
                   </th>
                   <th
                     scope="col"
-                    className="w-[10%] px-3 py-3 font-medium text-xs tracking-wider text-center">
+                    className="w-[15%] px-3 py-3 font-medium text-xs tracking-wider text-center">
                     Estimation
                   </th>
                   <th
                     scope="col"
-                    className="w-[15%] px-3 py-3 font-medium text-xs tracking-wider text-center">
-                    Estimation (temps)
-                  </th>
-                  <th
-                    scope="col"
-                    className="w-[15%] px-3 py-3 font-medium text-xs tracking-wider text-center">
+                    className="w-[15%] px-3 py-3 font-medium text-xs tracking-wider text-right">
                     Temps passé
-                  </th>
-                  <th
-                    scope="col"
-                    className="w-[5%] px-3 py-3 font-medium text-xs tracking-wider text-right">
-                    Précision individuel
                   </th>
                 </tr>
               </thead>

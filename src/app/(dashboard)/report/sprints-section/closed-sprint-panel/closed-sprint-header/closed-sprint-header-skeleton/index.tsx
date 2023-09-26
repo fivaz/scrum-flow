@@ -24,9 +24,10 @@ export default function ClosedSprintHeaderSkeleton({}: ClosedSprintHeaderSkeleto
         </div>
       </div>
       <div role="status" className="max-w-sm animate-pulse w-48 flex flex-col items-end">
-        <div className="h-2 bg-gray-200 rounded-full dark:bg-gray-700 w-[230px] mb-2.5" />
         <div className="h-2 bg-gray-200 rounded-full dark:bg-gray-700 w-[200px] mb-2.5" />
-        <div className="h-2 bg-gray-200 rounded-full dark:bg-gray-700 w-[250px]" />
+        <div className="h-2 bg-gray-200 rounded-full dark:bg-gray-700 w-[150px] mb-2.5" />
+        <div className="h-2 bg-gray-200 rounded-full dark:bg-gray-700 w-[230px] mb-2.5" />
+        <div className="h-2 bg-gray-200 rounded-full dark:bg-gray-700 w-[100px]" />
         <span className="sr-only">Loading...</span>
       </div>
     </div>

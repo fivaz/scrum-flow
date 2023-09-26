@@ -16,10 +16,6 @@ export default function ClosedSprintHeaderStats({ sprint }: ClosedSprintHeaderSt
   const actualEffort = getSumOfEstimations(sprint.actualIssues);
   const actualTimeSpent = getSumOfTimeSpent(sprint.actualIssues);
 
-  if (sprint.id === 17) {
-    console.log('actualTimeSpent', actualTimeSpent);
-  }
-
   return (
     <div className="text-right text-sm text-gray-500">
       <div>
