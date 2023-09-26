@@ -6,7 +6,7 @@ import { SprintBreakThrough } from '@/app/(dashboard)/report/sprints-section/ser
 import { CalendarIcon } from '@heroicons/react/24/outline';
 import classNames from 'classnames';
 import { CheckIcon } from '@heroicons/react/24/solid';
-import { formatMilliseconds } from '@/lib/formatters';
+import { formatTimeSpent } from '@/lib/formatters';
 
 type IssueBreakThrough = SprintBreakThrough['actualIssues'][number] & {
   isEstimated: boolean;
@@ -76,7 +76,7 @@ export default function ClosedIssueTableBody({ sprint }: ClosedIssueTableBodyPro
             {getEstimationInTimeFormatted(issues, issue.estimation, sprint)}
           </td>
           <td className="w-[15%] px-3 py-3 whitespace-nowrap text-sm text-gray-500 text-center">
-            {formatMilliseconds(issue.timeSpent)}
+            {formatTimeSpent(issue.timeSpent)}
           </td>
           <td className="w-[5%] px-3 py-3 whitespace-nowrap text-sm text-gray-500 text-right">
             {getIssueAccuracy(issues, issue, sprint)}

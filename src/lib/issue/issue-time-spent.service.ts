@@ -47,12 +47,10 @@ export function getTimeInProgressInSprint(
   workingSchedules: Schedule[],
   inProgressColumns: string[]
 ) {
-  if (workingSchedules.length === 0) {
-    // TODO handle this use case in the front
+  const memberSchedules = getMemberSchedule(issue, workingSchedules);
+  if (memberSchedules.length === 0) {
     return -1;
   }
-
-  const memberSchedules = getMemberSchedule(issue, workingSchedules);
 
   const workingShifts = expandRecurringEvents(memberSchedules);
 
@@ -114,14 +112,13 @@ export function getTimeInProgress(
   workingSchedules: Schedule[],
   inProgressColumns: string[]
 ): number {
-  if (workingSchedules.length === 0) {
-    // TODO handle this use case in the front
+  const memberSchedules = getMemberSchedule(issue, workingSchedules);
+
+  if (memberSchedules.length === 0) {
     return -1;
   }
 
-  const memberSchedule = getMemberSchedule(issue, workingSchedules);
-
-  const workingShifts = expandRecurringEvents(memberSchedule);
+  const workingShifts = expandRecurringEvents(memberSchedules);
 
   const historiesOfStatus = getStatusHistory(issue.changelog.histories);
 

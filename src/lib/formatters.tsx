@@ -1,4 +1,5 @@
 import { Duration, intervalToDuration } from 'date-fns';
+import { ReactNode } from 'react';
 
 export function myFormatDuration(duration: Duration) {
   let formattedDuration = '';
@@ -30,4 +31,12 @@ export function formatMilliseconds(milliseconds: number): string {
   const duration = intervalToDuration({ start: 0, end: milliseconds });
 
   return myFormatDuration(duration);
+}
+
+export function formatTimeSpent(timeSpent: number): ReactNode {
+  if (timeSpent === -1) {
+    return <span className="text-red-500">non attribué</span>;
+  }
+
+  return formatMilliseconds(timeSpent);
 }

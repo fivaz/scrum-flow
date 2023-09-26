@@ -1,5 +1,5 @@
 'use client';
-import { formatMilliseconds } from '@/lib/formatters';
+import { formatTimeSpent } from '@/lib/formatters';
 import {
   DoneIssue,
   saveIssues,
@@ -90,7 +90,7 @@ export default function PreviousIssueTable({
                         {issue.estimation || <span className={'text-red-500'}>non estimé</span>}
                       </td>
                       <td className="w-2/12 px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-right">
-                        {formatMilliseconds(issue.timeSpent)}
+                        {formatTimeSpent(issue.timeSpent)}
                       </td>
                     </tr>
                   ))}

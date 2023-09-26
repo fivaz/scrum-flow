@@ -80,7 +80,11 @@ export async function deleteSchedule(
 }
 
 export function getMemberSchedule(issue: Issue, schedules: Schedule[]): Schedule[] {
-  const memberId = issue.fields.assignee?.accountId || schedules[0].memberId;
+  if (!issue.fields.assignee) {
+    return [];
+  }
+
+  const memberId = issue.fields.assignee.accountId;
 
   return schedules.filter((schedule) => schedule.memberId === memberId);
 }
