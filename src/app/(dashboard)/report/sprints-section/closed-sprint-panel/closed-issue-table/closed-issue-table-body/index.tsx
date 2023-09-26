@@ -3,12 +3,11 @@ import {
   getIssueAccuracy,
 } from '@/app/(dashboard)/report/sprints-section/closed-sprint-panel/closed-issue-table/service';
 import { SprintBreakThrough } from '@/app/(dashboard)/report/sprints-section/service';
-import { CalendarIcon } from '@heroicons/react/24/outline';
-import classNames from 'classnames';
-import { CheckIcon } from '@heroicons/react/24/solid';
 import { formatTimeSpent } from '@/lib/formatters';
+import EstimatedIcon from '@/app/(dashboard)/report/sprints-section/closed-sprint-panel/closed-issue-table/closed-issue-table-body/estimated-icon';
+import ActualIcon from '@/app/(dashboard)/report/sprints-section/closed-sprint-panel/closed-issue-table/closed-issue-table-body/actual-icon';
 
-type IssueBreakThrough = SprintBreakThrough['actualIssues'][number] & {
+export type IssueBreakThrough = SprintBreakThrough['actualIssues'][number] & {
   isEstimated: boolean;
   isActual: boolean;
 };
@@ -49,22 +48,10 @@ export default function ClosedIssueTableBody({ sprint }: ClosedIssueTableBodyPro
       {issues.map((issue) => (
         <tr key={issue.id}>
           <td className="w-[5%] ps-3 pe-2 py-3 whitespace-nowrap text-sm text-gray-500 text-center">
-            <div
-              className={classNames(
-                issue.isEstimated ? 'bg-indigo-500' : 'bg-gray-500',
-                'h-8 w-8 rounded-full flex items-center justify-center ring-8 ring-white'
-              )}>
-              <CalendarIcon className="text-white h-5 w-5" />
-            </div>
+            <EstimatedIcon issue={issue} />
           </td>
           <td className="w-[5%] ps-2 pe-3 py-3 whitespace-nowrap text-sm text-gray-500 text-center">
-            <div
-              className={classNames(
-                issue.isActual ? 'bg-indigo-500' : 'bg-gray-500',
-                'h-8 w-8 rounded-full flex items-center justify-center ring-8 ring-white'
-              )}>
-              <CheckIcon className="text-white h-5 w-5" />
-            </div>
+            <ActualIcon issue={issue} />
           </td>
           <td className="w-[45%] max-w-0 px-3 py-3 whitespace-nowrap text-sm font-medium text-gray-900 capitalize truncate">
             {issue.key} - {issue.fields.summary}
