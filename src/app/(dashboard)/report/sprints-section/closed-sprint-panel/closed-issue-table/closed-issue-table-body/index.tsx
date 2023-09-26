@@ -1,7 +1,3 @@
-import {
-  getEstimationInTimeFormatted,
-  getIssueAccuracy,
-} from '@/app/(dashboard)/report/sprints-section/closed-sprint-panel/closed-issue-table/service';
 import { SprintBreakThrough } from '@/app/(dashboard)/report/sprints-section/service';
 import { formatTimeSpent } from '@/lib/formatters';
 import EstimatedIcon from '@/app/(dashboard)/report/sprints-section/closed-sprint-panel/closed-issue-table/closed-issue-table-body/estimated-icon';
@@ -53,20 +49,14 @@ export default function ClosedIssueTableBody({ sprint }: ClosedIssueTableBodyPro
           <td className="w-[5%] ps-2 pe-3 py-3 whitespace-nowrap text-sm text-gray-500 text-center">
             <ActualIcon issue={issue} />
           </td>
-          <td className="w-[45%] max-w-0 px-3 py-3 whitespace-nowrap text-sm font-medium text-gray-900 capitalize truncate">
+          <td className="w-[60%] max-w-0 px-3 py-3 whitespace-nowrap text-sm font-medium text-gray-900 capitalize truncate">
             {issue.key} - {issue.fields.summary}
           </td>
-          <td className="w-[10%] px-3 py-3 whitespace-nowrap text-sm text-gray-500 text-center">
+          <td className="w-[15%] px-3 py-3 whitespace-nowrap text-sm text-gray-500 text-center">
             {issue.estimation || <span className={'text-red-500'}>non estimé</span>}
           </td>
-          <td className="w-[15%] px-3 py-3 whitespace-nowrap text-sm text-gray-500 text-center">
-            {getEstimationInTimeFormatted(issues, issue.estimation, sprint)}
-          </td>
-          <td className="w-[15%] px-3 py-3 whitespace-nowrap text-sm text-gray-500 text-center">
+          <td className="w-[15%] px-3 py-3 whitespace-nowrap text-sm text-gray-500 text-right">
             {formatTimeSpent(issue.timeSpent)}
-          </td>
-          <td className="w-[5%] px-3 py-3 whitespace-nowrap text-sm text-gray-500 text-right">
-            {getIssueAccuracy(issues, issue, sprint)}
           </td>
         </tr>
       ))}

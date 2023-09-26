@@ -1,6 +1,7 @@
 import { ClosedSprint } from '@/lib/sprint.service';
-import { differenceInMilliseconds, intervalToDuration, parseISO } from 'date-fns';
+import { intervalToDuration, parseISO } from 'date-fns';
 import { formatMilliseconds, myFormatDuration } from '@/lib/formatters';
+import { IssueWithTimeSpent } from '@/lib/issue/issue.service';
 
 export function formatSprintDuration(sprint: ClosedSprint): string {
   const duration = intervalToDuration({
@@ -17,17 +18,19 @@ export function formatSprintDuration(sprint: ClosedSprint): string {
   return myFormatDuration(duration);
 }
 
-export function getTimeByPoints(points: number, sprint: ClosedSprint): string {
-  if (points === 0) {
-    return '0 minutes';
+export function getTimeByStoryPoint(actualTimeSpent: number, actualEffort: number, debug = false) {
+  if (debug) {
+    console.log('actualTimeSpent', actualTimeSpent);
+    console.log('actualEffort', actualEffort);
   }
+  if (actualEffort === 0) {
+    return '0 min';
+  }
+  const timeByStoryPoint = actualTimeSpent / actualEffort;
 
-  const sprintDurationInMilliseconds = differenceInMilliseconds(
-    parseISO(sprint.endDate),
-    parseISO(sprint.startDate)
-  );
+  return formatMilliseconds(timeByStoryPoint);
+}
 
-  const pointDurationInMilliseconds = sprintDurationInMilliseconds / points;
-
-  return formatMilliseconds(pointDurationInMilliseconds);
+export function getSumOfTimeSpent(issues: IssueWithTimeSpent[]) {
+  return issues.reduce((total, issue) => total + (issue.timeSpent || 0), 0);
 }
