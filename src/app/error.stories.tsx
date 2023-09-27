@@ -17,6 +17,5 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
   args: {
     error: new Error('Test'),
-    reset: () => console.log('reset'),
   },
 };

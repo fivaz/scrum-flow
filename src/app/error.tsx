@@ -4,9 +4,8 @@ import Link from 'next/link';
 
 interface ErrorPageProps {
   error: Error;
-  reset: () => void;
 }
-export default function ErrorPage({ error, reset }: ErrorPageProps) {
+export default function ErrorPage({ error }: ErrorPageProps) {
   useEffect(() => {
     // Log the error to an error reporting service
     console.error(error);
@@ -30,7 +29,7 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
             </div>
             <div className="mt-10 flex space-x-3 sm:border-l sm:border-transparent sm:pl-6">
               <button
-                onClick={() => reset()}
+                onClick={() => window.location.reload()}
                 className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
                 Réssayer
               </button>
