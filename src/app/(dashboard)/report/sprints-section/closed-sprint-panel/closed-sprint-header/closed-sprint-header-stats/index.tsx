@@ -26,7 +26,7 @@ export default function ClosedSprintHeaderStats({ sprint }: ClosedSprintHeaderSt
       </div>
       <div className="flex items-center justify-end gap-2">
         <SprintAccuracyIcon estimated={estimatedEffort} actual={actualEffort} id={sprint.id} />
-        <span>précision : {calculateAccuracy(estimatedEffort, actualEffort)} %</span>
+        <span>exactitude : {calculateAccuracy(estimatedEffort, actualEffort)} %</span>
       </div>
       <div>
         Temps total de travail de l&apos;équipe :{' '}
