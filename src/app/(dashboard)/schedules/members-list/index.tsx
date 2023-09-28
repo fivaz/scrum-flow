@@ -20,7 +20,7 @@ export default function MembersList({
   return (
     <div className="flex flex-col gap-3">
       <ButtonWithLoading onClick={openForm} disabled={loading}>
-        Ajouter plan de travail
+        Ajouter programme de travail
       </ButtonWithLoading>
       <h2 className="text-lg font-medium text-gray-900">Membres de l&apos;équipe</h2>
       {members.map((member) => (

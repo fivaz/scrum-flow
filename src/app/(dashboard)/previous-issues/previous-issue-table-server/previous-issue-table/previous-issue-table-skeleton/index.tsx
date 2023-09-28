@@ -6,7 +6,7 @@ export default function PreviousIssueTableSkeleton({}: PreviousIssueTableSkeleto
   return (
     <form>
       <ButtonWithLoading isLoading={true} className="mb-4" type="submit">
-        Réévaluer les précision
+        Réévaluer les précisions
       </ButtonWithLoading>
       <div className="flex flex-col">
         <div className="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">

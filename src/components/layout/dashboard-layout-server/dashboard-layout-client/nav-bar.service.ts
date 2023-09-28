@@ -4,7 +4,7 @@ export const navigation: Link[] = [
   { name: 'Accueil', href: '/', isPublic: true },
   { name: 'Sprint actuel', href: '/sprint' },
   { name: 'Rapport des sprints', href: '/report' },
-  { name: 'Plan de travail', href: '/schedules' },
+  { name: 'Programme de travail', href: '/schedules' },
   { name: 'Prédiction des sprints', href: '/prediction' },
   { name: 'Issues précédentes', href: '/previous-issues' },
 ];

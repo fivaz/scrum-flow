@@ -59,7 +59,7 @@ export default function ScheduleForm({
       onSubmit={handleSubmit((scheduleIn) => onSubmit(convertScheduleInToSchedule(scheduleIn)))}
       className="w-[336px] shadow sm:rounded-md sm:overflow-hidden">
       <div className="flex flex-col gap-3 px-4 py-5 bg-white sm:p-6">
-        <h2 className="text-lg font-medium text-gray-900">Ajouter un plan de travail</h2>
+        <h2 className="text-lg font-medium text-gray-900">Ajouter un programme de travail</h2>
         <Controller
           control={control}
           name="memberId"

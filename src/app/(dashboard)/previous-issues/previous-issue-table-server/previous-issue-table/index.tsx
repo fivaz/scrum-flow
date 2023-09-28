@@ -33,7 +33,7 @@ export default function PreviousIssueTable({
     <form
       onSubmit={handleSubmit(({ issues }) => saveIssues(issues, accessToken, cloudId, setLoading))}>
       <ButtonWithLoading isLoading={isLoading} className="mb-4" type="submit">
-        Réévaluer les précision
+        Réévaluer les précisions
       </ButtonWithLoading>
       <div className="flex flex-col">
         <div className="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">
