@@ -105,7 +105,11 @@ export async function getClosedSprintsBreakThrough(
     sprints.map((sprint) => getClosedSprintBreakThrough(sprint, board, accessToken, cloudId))
   );
 
-  return sprintsBreakThrough.filter(
+  const sprintsWithIssues = sprintsBreakThrough.filter(
     (sprint) => sprint.actualIssues.length || sprint.estimatedIssues.length
+  );
+
+  return sprintsWithIssues.sort(
+    (a, b) => parseISO(b.startDate).valueOf() - parseISO(a.startDate).valueOf()
   );
 }

@@ -137,9 +137,17 @@ function getSprintAccuracy(sprint: SprintBreakThrough): number {
 }
 
 export function getDataForLineChart(sprints: SprintBreakThrough[]): SprintAccuracyChartData {
-  return sprints.map((sprint) => {
-    return { accuracy: getSprintAccuracy(sprint), sprintName: sprint.name };
+  const sprintsData = sprints.map((sprint) => {
+    return {
+      accuracy: getSprintAccuracy(sprint),
+      sprintName: sprint.name,
+      startDate: sprint.startDate,
+    };
   });
+
+  return sprintsData.sort(
+    (a, b) => parseISO(a.startDate).valueOf() - parseISO(b.startDate).valueOf()
+  );
 }
 
 // A function that takes the estimated effort and the actual effort as parameters and returns the percentage of accuracy
