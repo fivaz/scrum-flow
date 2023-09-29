@@ -101,7 +101,11 @@ export async function getClosedSprintsBreakThrough(
   accessToken: string,
   cloudId: string
 ): Promise<SprintBreakThrough[]> {
-  return Promise.all(
+  const sprintsBreakThrough = await Promise.all(
     sprints.map((sprint) => getClosedSprintBreakThrough(sprint, board, accessToken, cloudId))
+  );
+
+  return sprintsBreakThrough.filter(
+    (sprint) => sprint.actualIssues.length || sprint.estimatedIssues.length
   );
 }

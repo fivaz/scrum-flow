@@ -23,7 +23,7 @@ export default function ButtonWithLoading({
       : 'bg-red-500 outline-none ring-2 ring-offset-2';
 
   const isColorEnabled =
-    color === 'indigo' ? 'bg-indigo-600 hover:bg-indigo-700' : `bg-red-600 hover:bg-red-700`;
+    color === 'indigo' ? 'bg-indigo-600 hover:bg-indigo-700' : 'bg-red-600 hover:bg-red-700';
 
   const isColorAlways = color === 'indigo' ? 'focus:ring-indigo-500' : 'focus:ring-red-500';
 

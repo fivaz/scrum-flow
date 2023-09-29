@@ -84,16 +84,18 @@ export async function getClosedSprints(
 
   const { values: sprints } = validateData(JiraResponseSchema, response);
 
-  const sprintsWithIssuesOrNull: Array<ClosedSprint | null> = await Promise.all(
-    sprints.map(async (sprint) => {
-      if (await hasIssues(boardId, sprint.id, accessToken, cloudId)) {
-        return sprint;
-      }
-      return null;
-    })
-  );
+  return sprints;
 
-  return sprintsWithIssuesOrNull.filter((sprint): sprint is ClosedSprint => sprint !== null);
+  // const sprintsWithIssuesOrNull: Array<ClosedSprint | null> = await Promise.all(
+  //   sprints.map(async (sprint) => {
+  //     if (await hasIssues(boardId, sprint.id, accessToken, cloudId)) {
+  //       return sprint;
+  //     }
+  //     return null;
+  //   })
+  // );
+
+  // return sprintsWithIssuesOrNull.filter((sprint): sprint is ClosedSprint => sprint !== null);
 }
 
 export async function hasIssues(
