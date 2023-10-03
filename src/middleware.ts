@@ -98,7 +98,6 @@ function addTokenToCookie(newSessionToken: string) {
 }
 
 export async function middleware(request: NextRequest) {
-  console.log('middleware');
   
   const token = await getToken({ req: request });
 
@@ -107,6 +106,7 @@ export async function middleware(request: NextRequest) {
   }
 
   if (shouldUpdateToken(token)) {
+    console.log('middleware');
     const newToken = await refreshAccessToken(token);
 
     const newSessionToken = await encode({
