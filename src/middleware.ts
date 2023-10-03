@@ -98,6 +98,8 @@ function addTokenToCookie(newSessionToken: string) {
 }
 
 export async function middleware(request: NextRequest) {
+  console.log('middleware');
+  
   const token = await getToken({ req: request });
 
   if (!token) {
