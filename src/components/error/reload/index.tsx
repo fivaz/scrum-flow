@@ -1,5 +1,5 @@
 'use client';
-import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import Loading from '@/components/loading';
 import { useEffect } from 'react';
 import UnexpectedError from '@/components/error/unexpected-error';
@@ -9,21 +9,21 @@ interface ReloadProps {
 }
 
 export default function Reload({ attempt = 1 }: ReloadProps) {
-  const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const canRetry = attempt < 3;
 
   useEffect(() => {
     if (canRetry) {
+      console.log('attempt', attempt);
       console.log(`Reload Component: trying ${attempt} attempt`);
       const params = new URLSearchParams(Array.from(searchParams.entries()));
       params.set('attempt', `${attempt + 1}`);
-      router.push(`${pathname}?${params.toString()}`);
+      window.location.href = `${pathname}?${params.toString()}`;
     } else {
       console.log('Reload Component: 3 attempts reached');
     }
-  }, [attempt, canRetry, pathname, router, searchParams]);
+  }, [attempt, canRetry, pathname, searchParams]);
 
   return canRetry ? <Loading /> : <UnexpectedError />;
 }

@@ -66,9 +66,7 @@ function shouldUpdateToken(expires_at: number): boolean {
   // const tokenCurrentExpiration = new Date(token.expires_at * 1000);
   // tokenCurrentExpiration.setMinutes(tokenCurrentExpiration.getMinutes() - 59);
   // const tokenNewExpirationTimeStamps = tokenCurrentExpiration.getTime();
-  // console.log(
-  //   `token is still valid for:${(tokenNewExpirationTimeStamps - Date.now()) / (60 * 1000)} minutes`
-  // );
+  // console.log(`token is still valid for:${(expires_at * 1000 - Date.now()) / (60 * 1000)} minutes`);
   // Calculate the current time in milliseconds
   const currentTime = Date.now();
 
