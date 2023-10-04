@@ -12,6 +12,7 @@ import DraggableIssueTable from '@/app/(dashboard)/prediction/prediction-board-s
 import FutureSprintPanel from '@/app/(dashboard)/prediction/prediction-board-server/prediction-board-client/future-sprint-panel';
 import { Schedule } from '@/lib/schedule.service';
 import { Member } from '@/lib/member.service';
+import { useSession } from 'next-auth/react';
 
 interface PredictionBoardClientProps {
   sprint: Sprint;
@@ -19,7 +20,6 @@ interface PredictionBoardClientProps {
   futureSprintIssuesWithPrediction: IssueWithTimeSpent[];
   schedules: Schedule[];
   members: Member[];
-  accessToken: string;
   cloudId: string;
 }
 
@@ -29,9 +29,10 @@ export default function PredictionBoardClient({
   futureSprintIssuesWithPrediction,
   schedules,
   members,
-  accessToken,
   cloudId,
 }: PredictionBoardClientProps) {
+  const { data: session } = useSession();
+
   const [backlogIssues, setBacklogIssues] = useState<IssueWithTimeSpent[]>(
     backlogIssuesWithPrediction
   );
@@ -41,11 +42,15 @@ export default function PredictionBoardClient({
 
   const moveIssue = useCallback(
     async (id: string, listName: string) => {
+      if (!session?.access_token) {
+        return;
+      }
+
       if (listName === 'Backlog') {
         const issueToMove = futureSprintIssues.find((issue) => issue.id === id);
 
         if (issueToMove) {
-          await moveIssueToBacklog(issueToMove.id, accessToken, cloudId);
+          await moveIssueToBacklog(issueToMove.id, session.access_token, cloudId);
           setFutureSprintIssues((prevState) =>
             prevState.filter((issue) => issue.id !== issueToMove.id)
           );
@@ -54,13 +59,13 @@ export default function PredictionBoardClient({
       } else {
         const issueToMove = backlogIssues.find((issue) => issue.id === id);
         if (issueToMove) {
-          await moveIssueToSprint(issueToMove.id, sprint.id, accessToken, cloudId);
+          await moveIssueToSprint(issueToMove.id, sprint.id, session.access_token, cloudId);
           setBacklogIssues((prevState) => prevState.filter((issue) => issue.id !== issueToMove.id));
           setFutureSprintIssues((prevState) => [...prevState, issueToMove]);
         }
       }
     },
-    [accessToken, backlogIssues, cloudId, futureSprintIssues, sprint.id]
+    [backlogIssues, cloudId, futureSprintIssues, session?.access_token, sprint.id]
   );
 
   return (

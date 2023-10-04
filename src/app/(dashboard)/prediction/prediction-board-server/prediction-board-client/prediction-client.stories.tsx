@@ -25,7 +25,6 @@ export const Primary: Story = {
     futureSprintIssuesWithPrediction: seedDoingIssues,
     schedules: seedSchedules,
     members: seedMembers,
-    accessToken: '',
     cloudId: '',
   },
 };

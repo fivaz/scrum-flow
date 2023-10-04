@@ -62,10 +62,7 @@ function signOut(request: NextRequest) {
   return response;
 }
 
-function shouldUpdateToken(token: Pick<JWT, 'expires_at'>): boolean {
-  if (!token.expires_at) {
-    return true;
-  }
+function shouldUpdateToken(expires_at: number): boolean {
   // const tokenCurrentExpiration = new Date(token.expires_at * 1000);
   // tokenCurrentExpiration.setMinutes(tokenCurrentExpiration.getMinutes() - 59);
   // const tokenNewExpirationTimeStamps = tokenCurrentExpiration.getTime();
@@ -78,7 +75,7 @@ function shouldUpdateToken(token: Pick<JWT, 'expires_at'>): boolean {
   // Calculate the expiration time 5 minutes before the token expires
   const margin = 5 * 60 * 1000;
 
-  const expirationTime = token.expires_at * 1000;
+  const expirationTime = expires_at * 1000;
 
   // Return true if the current time is greater than or equal to the calculated expiration time
   return currentTime >= expirationTime - margin;
@@ -109,12 +106,12 @@ function addTokenToCookie(newSessionToken: string) {
 export async function middleware(request: NextRequest) {
   const token = await getToken({ req: request });
 
-  if (!token) {
+  if (!token?.expires_at) {
     return signOut(request);
   }
 
-  if (shouldUpdateToken(token)) {
-    console.log('middleware');
+  if (shouldUpdateToken(token.expires_at)) {
+    console.log('shouldUpdateToken');
     const newToken = await refreshAccessToken(token);
 
     const newSessionToken = await encode({

@@ -41,7 +41,6 @@ export default async function PredictionBoardServer({
       futureSprintIssuesWithPrediction={futureSprintIssues}
       schedules={schedules}
       members={members}
-      accessToken={accessToken}
       cloudId={cloudId}
     />
   );

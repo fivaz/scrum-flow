@@ -23,7 +23,6 @@ export const Primary: Story = {
   args: {
     members: seedMembers,
     currentSchedules: seedSchedules,
-    accessToken: '',
     cloudId: '',
   },
 };

@@ -9,18 +9,16 @@ import { useForm } from 'react-hook-form';
 import ButtonWithLoading from '@/components/button-with-loading';
 import { useState } from 'react';
 import EmptyState from '@/components/empty-state';
+import { useSession } from 'next-auth/react';
 
 interface PreviousIssueTableProps {
   issues: DoneIssue[];
-  accessToken: string;
   cloudId: string;
 }
 
-export default function PreviousIssueTable({
-  issues,
-  accessToken,
-  cloudId,
-}: PreviousIssueTableProps) {
+export default function PreviousIssueTable({ issues, cloudId }: PreviousIssueTableProps) {
+  const { data: session } = useSession();
+
   const [isLoading, setLoading] = useState<boolean>(false);
 
   const { handleSubmit, register } = useForm<{ issues: DoneIssue[] }>({
@@ -29,9 +27,14 @@ export default function PreviousIssueTable({
     },
   });
 
+  async function submit(doneIssues: DoneIssue[]) {
+    if (session?.access_token) {
+      await saveIssues(doneIssues, session.access_token, cloudId, setLoading);
+    }
+  }
+
   return (
-    <form
-      onSubmit={handleSubmit(({ issues }) => saveIssues(issues, accessToken, cloudId, setLoading))}>
+    <form onSubmit={handleSubmit(({ issues }) => submit(issues))}>
       <ButtonWithLoading isLoading={isLoading} className="mb-4" type="submit">
         Réévaluer les précisions
       </ButtonWithLoading>

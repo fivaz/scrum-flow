@@ -1,5 +1,6 @@
 import { Dispatch, SetStateAction } from 'react';
 import { addSchedule, deleteSchedule, editSchedule, Schedule } from '@/lib/schedule.service';
+import { Session } from 'next-auth';
 
 export function handleMemberSelect(
   memberId: string,
@@ -20,14 +21,23 @@ export async function handleAddOrEditSchedule(
   setSchedules: Dispatch<SetStateAction<Schedule[]>>,
   setShowDialog: Dispatch<SetStateAction<boolean>>,
   setFormLoading: Dispatch<SetStateAction<'delete' | 'save' | null>>,
-  accessToken: string,
+  session: Session | null,
   cloudId: string
 ) {
+  if (!session?.access_token) {
+    return;
+  }
   setFormLoading('save');
   if (selectedScheduleId) {
-    await handleEditSchedule(schedule, selectedScheduleId, accessToken, cloudId, setSchedules);
+    await handleEditSchedule(
+      schedule,
+      selectedScheduleId,
+      session.access_token,
+      cloudId,
+      setSchedules
+    );
   } else {
-    await handleAddSchedule(schedule, accessToken, cloudId, setSchedules);
+    await handleAddSchedule(schedule, session.access_token, cloudId, setSchedules);
   }
   setSelectedSchedule(null);
   setShowDialog(false);
@@ -63,12 +73,15 @@ export async function handleDeleteSchedule(
   setSchedules: Dispatch<SetStateAction<Schedule[]>>,
   setShowDialog: Dispatch<SetStateAction<boolean>>,
   setFormLoading: Dispatch<SetStateAction<'delete' | 'save' | null>>,
-  accessToken: string,
+  session: Session | null,
   cloudId: string
 ) {
+  if (!session?.access_token) {
+    return;
+  }
   setFormLoading('delete');
   if (selectedScheduleId) {
-    await deleteSchedule(selectedScheduleId, accessToken, cloudId);
+    await deleteSchedule(selectedScheduleId, session.access_token, cloudId);
     setSchedules((schedules) => schedules.filter((schedule) => schedule.id !== selectedScheduleId));
     setShowDialog(false);
     setSelectedSchedule(null);

@@ -12,12 +12,5 @@ export default async function SchedulesPage({}: ActiveSprintPageProps) {
     getSchedules(accessToken, cloudId),
   ]);
 
-  return (
-    <Calendar
-      members={members}
-      currentSchedules={currentSchedules}
-      accessToken={accessToken}
-      cloudId={cloudId}
-    />
-  );
+  return <Calendar members={members} currentSchedules={currentSchedules} cloudId={cloudId} />;
 }

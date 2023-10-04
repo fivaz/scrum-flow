@@ -11,20 +11,17 @@ import {
   handleDeleteSchedule,
   handleMemberSelect,
 } from '@/app/(dashboard)/schedules/calendar/service';
+import { useSession } from 'next-auth/react';
 
 interface CalendarProps {
   members: Member[];
   currentSchedules: Schedule[];
-  accessToken: string;
   cloudId: string;
 }
 
-export default function Calendar({
-  members,
-  currentSchedules,
-  accessToken,
-  cloudId,
-}: CalendarProps) {
+export default function Calendar({ members, currentSchedules, cloudId }: CalendarProps) {
+  const { data: session, status } = useSession();
+
   const [isFormLoading, setFormLoading] = useState<'delete' | 'save' | null>(null);
   const [schedules, setSchedules] = useState<Schedule[]>(currentSchedules);
 
@@ -73,7 +70,7 @@ export default function Calendar({
               setSchedules,
               setShowDialog,
               setFormLoading,
-              accessToken,
+              session,
               cloudId
             )
           }
@@ -84,7 +81,7 @@ export default function Calendar({
               setSchedules,
               setShowDialog,
               setFormLoading,
-              accessToken,
+              session,
               cloudId
             )
           }
