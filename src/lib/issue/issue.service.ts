@@ -103,7 +103,7 @@ export async function getIssuesWithChangelog(
     `/rest/agile/1.0/board/${boardId}/issue`,
     {
       expand: 'changelog',
-      jql: 'issuetype=Story',
+      jql: 'issuetype=Story OR issuetype=Task',
     },
     accessToken,
     cloudId
@@ -122,7 +122,7 @@ export async function getIssuesFromSprintWithChangelog(
     `/rest/agile/1.0/board/${boardId}/sprint/${sprintId}/issue`,
     {
       expand: 'changelog',
-      jql: 'issuetype=Story',
+      jql: 'issuetype=Story OR issuetype=Task',
     },
     accessToken,
     cloudId

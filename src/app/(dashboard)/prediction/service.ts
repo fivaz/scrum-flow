@@ -20,7 +20,7 @@ export async function getIssuesFromBacklog(
     `/rest/agile/1.0/board/${boardId}/backlog`,
     {
       expand: 'changelog',
-      jql: 'issuetype=Story',
+      jql: 'issuetype=Story OR issuetype=Task',
     },
     accessToken,
     cloudId
