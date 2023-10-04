@@ -21,3 +21,16 @@ export const Primary: Story = {
     setShow: () => console.log('closed'),
   },
 };
+
+export const WithLink: Story = {
+  args: {
+    children: (
+      <>
+        Allez dans le plan d&apos;horaires et ajoutez les heures de travail des membres de votre
+        équipe pour calculer le temps passé sur un ticket.
+      </>
+    ),
+    show: true,
+    setShow: () => console.log('closed'),
+  },
+};

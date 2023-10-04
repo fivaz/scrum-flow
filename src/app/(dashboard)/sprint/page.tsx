@@ -46,11 +46,7 @@ export default async function ActiveSprintPage({ searchParams }: ActiveSprintPag
             />
           </Suspense>
           <Suspense fallback={<></>}>
-            <AlertForSchedules
-              accessToken={accessToken}
-              cloudId={cloudId}
-              searchParams={searchParams}
-            />
+            <AlertForSchedules cloudId={cloudId} />
           </Suspense>
         </>
       ) : (
