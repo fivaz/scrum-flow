@@ -20,7 +20,7 @@ interface CalendarProps {
 }
 
 export default function Calendar({ members, currentSchedules, cloudId }: CalendarProps) {
-  const { data: session, status } = useSession();
+  const { data: session } = useSession();
 
   const [isFormLoading, setFormLoading] = useState<'delete' | 'save' | null>(null);
   const [schedules, setSchedules] = useState<Schedule[]>(currentSchedules);

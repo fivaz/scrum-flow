@@ -14,20 +14,16 @@ export default function Reload({ attempt = 1 }: ReloadProps) {
   const searchParams = useSearchParams();
   const canRetry = attempt < 3;
 
-  function refreshWithRetry() {
-    const params = new URLSearchParams(Array.from(searchParams.entries()));
-    params.set('attempt', `${attempt + 1}`);
-    router.push(`${pathname}?${params.toString()}`);
-  }
-
   useEffect(() => {
     if (canRetry) {
       console.log(`Reload Component: trying ${attempt} attempt`);
-      refreshWithRetry();
+      const params = new URLSearchParams(Array.from(searchParams.entries()));
+      params.set('attempt', `${attempt + 1}`);
+      router.push(`${pathname}?${params.toString()}`);
     } else {
       console.log('Reload Component: 3 attempts reached');
     }
-  }, []);
+  }, [attempt, canRetry, pathname, router, searchParams]);
 
   return canRetry ? <Loading /> : <UnexpectedError />;
 }
