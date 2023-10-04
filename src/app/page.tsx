@@ -4,6 +4,7 @@ import StartButton from '@/app/start-button';
 import { Suspense } from 'react';
 import LoginButton from '@/app/start-button/login-button';
 import Image from 'next/image';
+import UserInfoServer from '@/components/user-info-server';
 
 const features = [
   {
@@ -30,7 +31,12 @@ export default function LandingPage() {
   return (
     <>
       <section className="relative bg-white overflow-hidden">
-        <div className="max-w-7xl mx-auto">
+        <div className="relative max-w-7xl mx-auto">
+          <div className="absolute pt-6 px-4 top-0 right-0 z-10">
+            <Suspense fallback={<></>}>
+              <UserInfoServer />
+            </Suspense>
+          </div>
           <div className="relative z-10 pb-8 bg-white sm:pb-16 md:pb-20 lg:max-w-2xl lg:w-full lg:pb-28 xl:pb-32">
             <div>
               <svg
@@ -45,9 +51,9 @@ export default function LandingPage() {
 
             <div className="relative pt-6 px-4 sm:px-6 lg:px-8">
               <nav
-                className="relative flex items-center justify-between sm:h-10 lg:justify-start"
+                className="relative flex items-center sm:h-10 lg:justify-start"
                 aria-label="Global">
-                <div className="flex items-center flex-grow flex-shrink-0 lg:flex-grow-0">
+                <div className="flex items-center justify-between flex-grow flex-shrink-0 lg:flex-grow-0">
                   <LogoType className="text-3xl sm:h-10" />
                 </div>
               </nav>
