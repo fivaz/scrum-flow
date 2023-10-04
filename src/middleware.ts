@@ -72,7 +72,16 @@ function shouldUpdateToken(token: JWT): boolean {
   // console.log(
   //   `token is still valid for:${(tokenNewExpirationTimeStamps - Date.now()) / (60 * 1000)} minutes`
   // );
-  return Date.now() > token.expires_at * 1000;
+  // Calculate the current time in milliseconds
+  const currentTime = Date.now();
+
+  // Calculate the expiration time 5 minutes before the token expires
+  const margin = 5 * 60 * 1000;
+
+  const expirationTime = token.expires_at * 1000;
+
+  // Return true if the current time is greater than or equal to the calculated expiration time
+  return currentTime >= expirationTime - margin;
 }
 
 function addTokenToCookie(newSessionToken: string) {
@@ -98,7 +107,6 @@ function addTokenToCookie(newSessionToken: string) {
 }
 
 export async function middleware(request: NextRequest) {
-  
   const token = await getToken({ req: request });
 
   if (!token) {
