@@ -100,6 +100,7 @@ function addTokenToCookie(newSessionToken: string) {
     });
   }
 
+  console.log('token refreshed');
   return response;
 }
 
