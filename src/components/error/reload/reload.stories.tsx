@@ -1,21 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import ErrorPage from './error';
+import Reload from './index';
 
 const meta = {
-  component: ErrorPage,
+  component: Reload,
   parameters: {
-    layout: 'fullscreen',
+    layout: 'centered',
+    nextjs: {
+      appDirectory: true,
+    },
   },
   tags: ['autodocs'],
   argTypes: {},
-} satisfies Meta<typeof ErrorPage>;
+} satisfies Meta<typeof Reload>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = {
-  args: {
-    error: new Error('Test'),
-  },
+  args: {},
 };

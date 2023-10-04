@@ -62,9 +62,9 @@ function signOut(request: NextRequest) {
   return response;
 }
 
-function shouldUpdateToken(token: JWT): boolean {
+function shouldUpdateToken(token: Pick<JWT, 'expires_at'>): boolean {
   if (!token.expires_at) {
-    return false;
+    return true;
   }
   // const tokenCurrentExpiration = new Date(token.expires_at * 1000);
   // tokenCurrentExpiration.setMinutes(tokenCurrentExpiration.getMinutes() - 59);
