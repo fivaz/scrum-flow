@@ -2,6 +2,7 @@ import { getServerSession } from 'next-auth/next';
 import authOptions from '@/app/api/auth/[...nextauth]/auth-options';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
+import { UnauthorizedError } from '@/lib/UnauthorizedError';
 // This type can be anything except a Promise or a Function
 type NotPromiseOrFunction<T extends unknown> = T extends Promise<unknown> | Function ? never : T;
 
@@ -103,7 +104,9 @@ export async function callApi(
 
   if (!res.ok) {
     if (res.status === 401) {
-      throw Error('invalid token');
+      throw new UnauthorizedError(
+        "You don't have permission to access this resource, your token is probably invalid"
+      );
     }
     console.log('res.status', res.status);
     console.log('res.statusText', res.statusText);

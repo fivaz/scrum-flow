@@ -5,37 +5,46 @@ import { getBoards, getCurrentBoard } from '@/lib/board.service';
 import EmptyState from '@/components/empty-state';
 import PreviousIssueTableServer from '@/app/(dashboard)/previous-issues/previous-issue-table-server';
 import PreviousIssueTableSkeleton from '@/app/(dashboard)/previous-issues/previous-issue-table-server/previous-issue-table/previous-issue-table-skeleton';
+import { UnauthorizedError } from '@/lib/UnauthorizedError';
+import Reload from '@/components/error/reload';
 
 interface PreviousIssuesPageProps {
   searchParams: {
     [key: string]: string | string[] | undefined;
     boardId: string | undefined;
+    attempt: string | undefined;
   };
 }
 
 export default async function PreviousIssuesPage({ searchParams }: PreviousIssuesPageProps) {
-  const { accessToken, cloudId } = await getAuthData();
-  const boards = await getBoards(accessToken, cloudId);
-  const board = getCurrentBoard(boards, searchParams.boardId);
+  try {
+    const { accessToken, cloudId } = await getAuthData();
+    const boards = await getBoards(accessToken, cloudId);
+    const board = getCurrentBoard(boards, searchParams.boardId);
 
-  if (!board) {
+    if (!board) {
+      return (
+        <EmptyState
+          title="Aucun Board trouvé"
+          description="Vous n'avez pas encore créé un board de type Scrum sur votre projet Jira"
+        />
+      );
+    }
+
     return (
-      <EmptyState
-        title="Aucun Board trouvé"
-        description="Vous n'avez pas encore créé un board de type Scrum sur votre projet Jira"
-      />
+      <>
+        <Suspense fallback={<></>}>
+          <BoardSelector currentBoard={board} boards={boards} />
+        </Suspense>
+
+        <Suspense fallback={<PreviousIssueTableSkeleton />}>
+          <PreviousIssueTableServer board={board} accessToken={accessToken} cloudId={cloudId} />
+        </Suspense>
+      </>
     );
+  } catch (error) {
+    if (error instanceof UnauthorizedError) {
+      return <Reload attempt={searchParams.attempt} />;
+    }
   }
-
-  return (
-    <>
-      <Suspense fallback={<></>}>
-        <BoardSelector currentBoard={board} boards={boards} />
-      </Suspense>
-
-      <Suspense fallback={<PreviousIssueTableSkeleton />}>
-        <PreviousIssueTableServer board={board} accessToken={accessToken} cloudId={cloudId} />
-      </Suspense>
-    </>
-  );
 }

@@ -6,41 +6,50 @@ import EmptyState from '@/components/empty-state';
 import AlertForSchedules from '../../../components/alert-for-schedules';
 import SprintsSection from '@/app/(dashboard)/report/sprints-section';
 import SprintsSectionSkeleton from '@/app/(dashboard)/report/sprints-section/sprints-section-skeleton';
+import { UnauthorizedError } from '@/lib/UnauthorizedError';
+import Reload from '@/components/error/reload';
 
 interface PreviousSprintPageProps {
   searchParams: {
     [key: string]: string | string[] | undefined;
     boardId: string | undefined;
+    attempt: string | undefined;
   };
 }
 
 export default async function SprintReportPage({ searchParams }: PreviousSprintPageProps) {
-  const { accessToken, cloudId } = await getAuthData();
-  const boards = await getBoards(accessToken, cloudId);
-  const board = getCurrentBoard(boards, searchParams.boardId);
+  try {
+    const { accessToken, cloudId } = await getAuthData();
+    const boards = await getBoards(accessToken, cloudId);
+    const board = getCurrentBoard(boards, searchParams.boardId);
 
-  if (!board) {
+    if (!board) {
+      return (
+        <EmptyState
+          title="Aucun Board trouvé"
+          description="Vous n'avez pas encore créé un board de type Scrum sur votre projet Jira"
+        />
+      );
+    }
+
     return (
-      <EmptyState
-        title="Aucun Board trouvé"
-        description="Vous n'avez pas encore créé un board de type Scrum sur votre projet Jira"
-      />
+      <>
+        <Suspense fallback={<></>}>
+          <BoardSelector currentBoard={board} boards={boards} />
+        </Suspense>
+
+        <Suspense fallback={<SprintsSectionSkeleton />}>
+          <SprintsSection board={board} accessToken={accessToken} cloudId={cloudId} />
+        </Suspense>
+
+        <Suspense fallback={<></>}>
+          <AlertForSchedules cloudId={cloudId} />
+        </Suspense>
+      </>
     );
+  } catch (error) {
+    if (error instanceof UnauthorizedError) {
+      return <Reload attempt={searchParams.attempt} />;
+    }
   }
-
-  return (
-    <>
-      <Suspense fallback={<></>}>
-        <BoardSelector currentBoard={board} boards={boards} />
-      </Suspense>
-
-      <Suspense fallback={<SprintsSectionSkeleton />}>
-        <SprintsSection board={board} accessToken={accessToken} cloudId={cloudId} />
-      </Suspense>
-
-      <Suspense fallback={<></>}>
-        <AlertForSchedules cloudId={cloudId} />
-      </Suspense>
-    </>
-  );
 }

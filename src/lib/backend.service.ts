@@ -1,3 +1,5 @@
+import { UnauthorizedError } from '@/lib/UnauthorizedError';
+
 export async function requestBackEnd(
   method: 'GET' | 'POST' | 'PUT' | 'DELETE',
   path: string,
@@ -22,6 +24,11 @@ export async function requestBackEnd(
   const res = await fetch(url, options);
 
   if (!res.ok) {
+    if (res.status === 401) {
+      throw new UnauthorizedError(
+        "You don't have permission to access this resource, your token is probably invalid"
+      );
+    }
     throw Error(`An error occurred while accessing ${url} : ${await res.text()}`);
   }
 
