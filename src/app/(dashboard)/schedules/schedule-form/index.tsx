@@ -162,13 +162,13 @@ export default function ScheduleForm({
           <div>
             <h5 className="text-sm font-medium text-gray-700 mb-1">Répète</h5>
             <div className="grid grid-cols-3 gap-1">
-              {weekDays.map(({ label, value }) => (
+              {weekDays.map(({ label, value }, index) => (
                 <div key={value} className="relative flex items-start">
                   <div className="flex items-center h-5">
                     <input
                       id={value}
                       type="checkbox"
-                      {...register('byweekday.'+value)}
+                      {...register(`byweekday.${index}`)}
                       value={value}
                       className="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded"
                     />
