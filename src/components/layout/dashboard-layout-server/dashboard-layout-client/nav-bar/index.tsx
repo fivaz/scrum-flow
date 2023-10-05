@@ -24,7 +24,11 @@ export default function NavBar({ session, pathname, searchParams }: NavBarCorePr
                   <NavBarLogo />
                   <NavLinks pathname={pathname} searchParams={searchParams} />
                 </div>
-                <UserInfo session={session} />
+
+                <div className="hidden md:block">
+                  <UserInfo session={session} />
+                </div>
+
                 <div className="-mr-2 flex md:hidden">
                   <Disclosure.Button className="bg-gray-800 inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800 focus:ring-white">
                     <MobileMenuButton open={open} />
