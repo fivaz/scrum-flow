@@ -7,5 +7,5 @@ interface UserInfoServerProps {}
 export default async function UserInfoServer({}: UserInfoServerProps) {
   const session = await getServerSession(authOptions);
 
-  return <UserInfo session={session} />;
+  return session && <UserInfo session={session} />;
 }
