@@ -3,11 +3,11 @@ import { Suspense } from 'react';
 import BoardSelector from '../../../components/board-selector';
 import { getAuthData } from '@/lib/jira.service';
 import EmptyState from '@/components/empty-state';
-import AlertForSchedules from '../../../components/alert-for-schedules';
 import SprintsSection from '@/app/(dashboard)/report/sprints-section';
 import SprintsSectionSkeleton from '@/app/(dashboard)/report/sprints-section/sprints-section-skeleton';
 import { UnauthorizedError } from '@/lib/UnauthorizedError';
 import Reload from '@/components/error/reload';
+import AlertForSchedulesServer from '@/components/alert-for-schedules-server';
 
 interface PreviousSprintPageProps {
   searchParams: {
@@ -43,7 +43,7 @@ export default async function SprintReportPage({ searchParams }: PreviousSprintP
         </Suspense>
 
         <Suspense fallback={<></>}>
-          <AlertForSchedules cloudId={cloudId} />
+          <AlertForSchedulesServer accessToken={accessToken} cloudId={cloudId} />
         </Suspense>
       </>
     );

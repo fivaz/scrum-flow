@@ -1,6 +1,5 @@
 import { getBoards, getCurrentBoard } from '@/lib/board.service';
 import { Suspense } from 'react';
-import AlertForSchedules from '../../../components/alert-for-schedules';
 import { getAuthData } from '@/lib/jira.service';
 import EmptyState from '@/components/empty-state';
 import { getActiveSprint } from '@/lib/sprint.service';
@@ -10,6 +9,7 @@ import ActiveIssueTableListSkeleton from '@/app/(dashboard)/sprint/active-issue-
 import ActiveIssueTableList from '@/app/(dashboard)/sprint/active-issue-table-list';
 import { UnauthorizedError } from '@/lib/UnauthorizedError';
 import Reload from '@/components/error/reload';
+import AlertForSchedulesServer from '@/components/alert-for-schedules-server';
 
 interface ActiveSprintPageProps {
   searchParams: {
@@ -53,7 +53,7 @@ export default async function ActiveSprintPage({ searchParams }: ActiveSprintPag
               />
             </Suspense>
             <Suspense fallback={<></>}>
-              <AlertForSchedules cloudId={cloudId} />
+              <AlertForSchedulesServer accessToken={accessToken} cloudId={cloudId} />
             </Suspense>
           </>
         ) : (

@@ -1,0 +1,19 @@
+'use client';
+import { Schedule } from '@/lib/schedule.service';
+import Notification from '@/components/notification';
+import { useState } from 'react';
+
+interface AlertForSchedulesProps {
+  schedules: Schedule[];
+}
+
+export default function AlertForSchedules({ schedules }: AlertForSchedulesProps) {
+  const [show, setShow] = useState<boolean>(schedules.length === 0);
+
+  return (
+    <Notification show={show} setShow={setShow}>
+      Vous devez aller dans le plan d&apos;horaires et ajouter les heures de travail des membres de
+      votre équipe pour calculer le temps passé sur un ticket.
+    </Notification>
+  );
+}
