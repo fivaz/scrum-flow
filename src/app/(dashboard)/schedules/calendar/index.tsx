@@ -2,10 +2,10 @@
 import { useState } from 'react';
 import { Schedule } from '@/lib/schedule.service';
 import Modal from '../../../../components/modal';
-import MembersList from '../members-list';
+import MembersList from './members-list';
 import { Member } from '@/lib/member.service';
 import CalendarCore from '@/app/(dashboard)/schedules/calendar/calendar-core';
-import ScheduleForm from '../schedule-form';
+import ScheduleForm from './schedule-form';
 import {
   handleAddOrEditSchedule,
   handleDeleteSchedule,

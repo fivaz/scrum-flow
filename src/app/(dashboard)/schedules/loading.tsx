@@ -4,8 +4,8 @@ import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
 
-import MembersList from '@/app/(dashboard)/schedules/members-list';
 import Loading from '@/components/loading';
+import MembersList from '@/app/(dashboard)/schedules/calendar/members-list';
 
 export default function ScheduleSkeleton() {
   return (

@@ -32,7 +32,9 @@ async function getCloudIdClient(accessToken: string): Promise<string> {
 
   if (!res.ok) {
     console.error('failed fetch resources', await res.text());
-    throw Error(`Failed to fetch Resources`);
+    throw new UnauthorizedError(
+      "You don't have permission to access this resource, your token is probably invalid"
+    );
   }
 
   const response = await res.json();

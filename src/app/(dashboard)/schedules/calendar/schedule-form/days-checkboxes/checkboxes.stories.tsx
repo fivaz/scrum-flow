@@ -1,0 +1,22 @@
+import type { Meta, StoryObj } from '@storybook/react';
+
+import Checkboxes from './index';
+
+const meta = {
+  component: Checkboxes,
+  parameters: {
+    layout: 'centered',
+  },
+  tags: ['autodocs'],
+  argTypes: {},
+} satisfies Meta<typeof Checkboxes>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Primary: Story = {
+  args: {
+    value: ['mo'],
+    onChange: (value) => console.log(value),
+  },
+};

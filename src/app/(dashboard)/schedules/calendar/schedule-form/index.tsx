@@ -3,7 +3,7 @@ import { Controller, useForm } from 'react-hook-form';
 import { format } from 'date-fns';
 import classNames from 'classnames';
 import Select from '@/components/select';
-import SelectItem from '../../../../components/select/select-item';
+import SelectItem from '../../../../../components/select/select-item';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Schedule } from '@/lib/schedule.service';
 import {
@@ -11,10 +11,10 @@ import {
   convertScheduleToScheduleIn,
   ScheduleIn,
   ScheduleInSchema,
-  weekDays,
-} from '@/app/(dashboard)/schedules/schedule-form/service';
-import ButtonWithLoading from '../../../../components/button-with-loading';
+} from '@/app/(dashboard)/schedules/calendar/schedule-form/service';
+import ButtonWithLoading from '../../../../../components/button-with-loading';
 import Image from 'next/image';
+import DaysCheckboxes from './days-checkboxes';
 
 interface ScheduleFormProps {
   members: Member[];
@@ -162,24 +162,13 @@ export default function ScheduleForm({
           <div>
             <h5 className="text-sm font-medium text-gray-700 mb-1">Répète</h5>
             <div className="grid grid-cols-3 gap-1">
-              {weekDays.map(({ label, value }, index) => (
-                <div key={value} className="relative flex items-start">
-                  <div className="flex items-center h-5">
-                    <input
-                      id={value}
-                      type="checkbox"
-                      {...register(`byweekday.${index}`)}
-                      value={value}
-                      className="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded"
-                    />
-                    <div className="ml-3 text-sm">
-                      <label htmlFor={value} className="font-medium text-gray-700">
-                        {label}
-                      </label>
-                    </div>
-                  </div>
-                </div>
-              ))}
+              <Controller
+                control={control}
+                name="byweekday"
+                render={({ field: { onChange, value } }) => (
+                  <DaysCheckboxes value={value} onChange={onChange} />
+                )}
+              />
             </div>
             {errors.byweekday && <p className="text-sm text-red-600">{errors.byweekday.message}</p>}
           </div>
