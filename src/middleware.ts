@@ -110,19 +110,23 @@ export async function middleware(request: NextRequest) {
   }
 
   if (shouldUpdateToken(token.expires_at)) {
-    console.log('shouldUpdateToken');
-    const newToken = await refreshAccessToken(token);
+    try {
+      console.log('shouldUpdateToken');
+      const newToken = await refreshAccessToken(token);
 
-    const newSessionToken = await encode({
-      secret: process.env.NEXTAUTH_SECRET as string,
-      token: {
-        ...token,
-        ...newToken,
-      },
-      maxAge: 30 * 24 * 60 * 60,
-    });
+      const newSessionToken = await encode({
+        secret: process.env.NEXTAUTH_SECRET as string,
+        token: {
+          ...token,
+          ...newToken,
+        },
+        maxAge: 30 * 24 * 60 * 60,
+      });
 
-    return addTokenToCookie(newSessionToken);
+      return addTokenToCookie(newSessionToken);
+    } catch (error) {
+      return signOut(request);
+    }
   }
 
   return NextResponse.next();

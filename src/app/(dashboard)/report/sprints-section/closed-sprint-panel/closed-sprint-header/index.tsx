@@ -14,7 +14,7 @@ export default function ClosedSprintHeader({ sprint }: ClosedSprintHeaderProps) 
         <h3 className="text-lg leading-6 font-medium text-gray-700 mb-2">Sprint: {sprint.name}</h3>
         <div className="text-sm text-gray-500">
           <div>Début : {format(parseISO(sprint.startDate), 'dd/MM/yyyy à HH:mm')}</div>
-          <div>Fin :{format(parseISO(sprint.endDate), 'dd/MM/yyyy à HH:mm')}</div>
+          <div>Fin : {format(parseISO(sprint.endDate), 'dd/MM/yyyy à HH:mm')}</div>
           <div>Duration: {formatSprintDuration(sprint)}</div>
         </div>
       </div>
