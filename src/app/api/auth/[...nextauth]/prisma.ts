@@ -4,7 +4,8 @@ import { Session } from 'next-auth';
 import { z } from 'zod';
 
 export async function getAccessToken(session: Session | null) {
-  if (session) {
+  'use server'
+if (session) {
     const account = await getValidAccount(session.user.id);
     if (account) {
       return account.access_token;
@@ -13,7 +14,7 @@ export async function getAccessToken(session: Session | null) {
 }
 
 export async function getAccount(userId: string) {
-  return prisma.account.findFirst({
+return prisma.account.findFirst({
     where: {
       userId,
     },
