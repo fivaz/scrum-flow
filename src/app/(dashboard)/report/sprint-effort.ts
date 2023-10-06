@@ -136,8 +136,6 @@ function getSprintAccuracy(sprint: SprintBreakThrough): number {
   return calculateAccuracy(estimatedEffort, actualEffort);
 }
 
-// TODO add title and logo for all page tabs on browser
-
 export function getDataForLineChart(sprints: SprintBreakThrough[]): SprintAccuracyChartData {
   const sprintsData = sprints.map((sprint) => {
     return {

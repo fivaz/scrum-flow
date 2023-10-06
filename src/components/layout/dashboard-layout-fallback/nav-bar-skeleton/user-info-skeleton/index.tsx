@@ -12,7 +12,7 @@ export default function UserInfoSkeleton({}: UserInfoSkeletonProps) {
               <span className="sr-only">Open user menu</span>
               <Image
                 className="h-8 w-8 rounded-full"
-                src="/default-picture.png"
+                src="/default-user-picture.png"
                 alt="placeholder avatar"
                 height={32}
                 width={32}
