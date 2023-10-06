@@ -8,6 +8,7 @@ import {
   formatISO,
   parseISO,
   set,
+  subDays,
 } from 'date-fns';
 import { RecurringSchedule, Schedule, SingleSchedule } from '@/lib/schedule.service';
 import { z } from 'zod';
@@ -134,7 +135,7 @@ function convertScheduleInToRecurringSchedule(data: ScheduleIn): Omit<RecurringS
     rrule: {
       freq: 'weekly',
       dtstart: convertToISOString(data.startDate, data.startTime),
-      until: data.until,
+      until: getDayAfter(data.until),
       byweekday: data.byweekday,
     },
   };
@@ -183,10 +184,29 @@ export function convertSingleScheduleToScheduleIn(schedule: SingleSchedule): Sch
     until: '',
   };
 }
+
+function getDayAfter(dateString: string): string {
+  try {
+    const date = parseISO(dateString);
+    return format(addDays(date, 1), 'yyyy-MM-dd');
+  } catch (error) {
+    return '';
+  }
+}
+
+function getDayBefore(dateString: string): string {
+  try {
+    const date = parseISO(dateString);
+    return format(subDays(date, 1), 'yyyy-MM-dd');
+  } catch (error) {
+    return '';
+  }
+}
 export function convertRecurringScheduleToScheduleIn(schedule: RecurringSchedule): ScheduleIn {
   const [startDate, startTime] = convertFromISO(schedule.rrule.dtstart);
   const [endDate, endTime] = getFromDuration(schedule.rrule.dtstart, schedule.duration);
   const endDistance = getDistance(startDate, endDate);
+  const until = getDayBefore(schedule.rrule.until);
   return {
     memberId: schedule.memberId,
     startDate,
@@ -195,7 +215,7 @@ export function convertRecurringScheduleToScheduleIn(schedule: RecurringSchedule
     endTime,
     isRecurring: true,
     byweekday: schedule.rrule.byweekday,
-    until: schedule.rrule.until,
+    until,
   };
 }
 
