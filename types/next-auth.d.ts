@@ -1,4 +1,4 @@
-import NextAuth from 'next-auth';
+import NextAuth, { User } from 'next-auth';
 import { JWT } from 'next-auth/jwt';
 
 declare module 'next-auth' {
@@ -6,23 +6,12 @@ declare module 'next-auth' {
    * Returned by `useSession`, `getSession` and received as a prop on the `SessionProvider` React Context
    */
   interface Session {
-    access_token?: string;
-    error?: 'RefreshAccessTokenError';
+    user: User;
   }
 
   interface Account {
     access_token: string;
     expires_at: number;
     refresh_token: string;
-  }
-}
-
-declare module 'next-auth/jwt' {
-  /** Returned by the `jwt` callback and `getToken`, when using JWT sessions */
-  interface JWT {
-    access_token: string;
-    expires_at?: number;
-    refresh_token: string;
-    error?: 'RefreshAccessTokenError';
   }
 }

@@ -13,6 +13,7 @@ import FutureSprintPanel from '@/app/(dashboard)/prediction/prediction-board-ser
 import { Schedule } from '@/lib/schedule.service';
 import { Member } from '@/lib/member.service';
 import { useSession } from 'next-auth/react';
+import { getAccessToken } from '@/app/api/auth/[...nextauth]/prisma';
 
 interface PredictionBoardClientProps {
   sprint: Sprint;
@@ -42,7 +43,12 @@ export default function PredictionBoardClient({
 
   const moveIssue = useCallback(
     async (id: string, listName: string) => {
-      if (!session?.access_token) {
+      if (!session) {
+        return;
+      }
+
+      const accessToken = await getAccessToken(session);
+      if (!accessToken) {
         return;
       }
 
@@ -50,7 +56,7 @@ export default function PredictionBoardClient({
         const issueToMove = futureSprintIssues.find((issue) => issue.id === id);
 
         if (issueToMove) {
-          await moveIssueToBacklog(issueToMove.id, session.access_token, cloudId);
+          await moveIssueToBacklog(issueToMove.id, accessToken, cloudId);
           setFutureSprintIssues((prevState) =>
             prevState.filter((issue) => issue.id !== issueToMove.id)
           );
@@ -59,13 +65,13 @@ export default function PredictionBoardClient({
       } else {
         const issueToMove = backlogIssues.find((issue) => issue.id === id);
         if (issueToMove) {
-          await moveIssueToSprint(issueToMove.id, sprint.id, session.access_token, cloudId);
+          await moveIssueToSprint(issueToMove.id, sprint.id, accessToken, cloudId);
           setBacklogIssues((prevState) => prevState.filter((issue) => issue.id !== issueToMove.id));
           setFutureSprintIssues((prevState) => [...prevState, issueToMove]);
         }
       }
     },
-    [backlogIssues, cloudId, futureSprintIssues, session?.access_token, sprint.id]
+    [session, futureSprintIssues, cloudId, backlogIssues, sprint.id]
   );
 
   return (

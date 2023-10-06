@@ -1,6 +1,7 @@
 import { Dispatch, SetStateAction } from 'react';
 import { addSchedule, deleteSchedule, editSchedule, Schedule } from '@/lib/schedule.service';
 import { Session } from 'next-auth';
+import { getAccessToken } from '@/app/api/auth/[...nextauth]/prisma';
 
 export function handleMemberSelect(
   memberId: string,
@@ -24,20 +25,19 @@ export async function handleAddOrEditSchedule(
   session: Session | null,
   cloudId: string
 ) {
-  if (!session?.access_token) {
+  if (!session) {
     return;
   }
+  const accessToken = await getAccessToken(session);
+  if (!accessToken) {
+    return;
+  }
+
   setFormLoading('save');
   if (selectedScheduleId) {
-    await handleEditSchedule(
-      schedule,
-      selectedScheduleId,
-      session.access_token,
-      cloudId,
-      setSchedules
-    );
+    await handleEditSchedule(schedule, selectedScheduleId, accessToken, cloudId, setSchedules);
   } else {
-    await handleAddSchedule(schedule, session.access_token, cloudId, setSchedules);
+    await handleAddSchedule(schedule, accessToken, cloudId, setSchedules);
   }
   setSelectedSchedule(null);
   setShowDialog(false);
@@ -76,12 +76,16 @@ export async function handleDeleteSchedule(
   session: Session | null,
   cloudId: string
 ) {
-  if (!session?.access_token) {
+  if (!session) {
+    return;
+  }
+  const accessToken = await getAccessToken(session);
+  if (!accessToken) {
     return;
   }
   setFormLoading('delete');
   if (selectedScheduleId) {
-    await deleteSchedule(selectedScheduleId, session.access_token, cloudId);
+    await deleteSchedule(selectedScheduleId, accessToken, cloudId);
     setSchedules((schedules) => schedules.filter((schedule) => schedule.id !== selectedScheduleId));
     setShowDialog(false);
     setSelectedSchedule(null);

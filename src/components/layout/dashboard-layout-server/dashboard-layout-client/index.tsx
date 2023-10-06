@@ -1,7 +1,6 @@
 'use client';
 import { usePathname, useSearchParams } from 'next/navigation';
-import { ReactNode, useEffect } from 'react';
-import { signIn } from 'next-auth/react';
+import { ReactNode } from 'react';
 import { Session } from 'next-auth';
 import Main from '../../main';
 import { getPrivateLinks } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/nav-bar.service';
@@ -13,12 +12,12 @@ interface DashboardLayoutClientProps {
 }
 // Navbar component
 export default function DashboardLayoutClient({ session, children }: DashboardLayoutClientProps) {
-  useEffect(() => {
-    if (session?.error === 'RefreshAccessTokenError') {
-      // noinspection JSIgnoredPromiseFromCall
-      signIn(); // Force sign in to hopefully resolve error
-    }
-  }, [session]);
+  // useEffect(() => {
+  //   if (session?.error === 'RefreshAccessTokenError') {
+  //     // noinspection JSIgnoredPromiseFromCall
+  //     signIn(); // Force sign in to hopefully resolve error
+  //   }
+  // }, [session]);
   const pathname = usePathname();
 
   const searchParams = useSearchParams();

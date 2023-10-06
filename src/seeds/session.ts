@@ -1,5 +1,6 @@
 export const seedSession = {
   user: {
+    id: '123',
     name: 'Stefane Fivaz',
     email: 'stefan@fivaz.com',
     image:
