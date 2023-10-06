@@ -7,6 +7,8 @@ import PreviousIssueTableServer from '@/app/(dashboard)/previous-issues/previous
 import PreviousIssueTableSkeleton from '@/app/(dashboard)/previous-issues/previous-issue-table-server/previous-issue-table/previous-issue-table-skeleton';
 import { UnauthorizedError } from '@/lib/UnauthorizedError';
 import Reload from '@/components/error/reload';
+import { getServerSession } from 'next-auth/next';
+import authOptions from '@/app/api/auth/[...nextauth]/auth-options';
 
 interface PreviousIssuesPageProps {
   searchParams: {
@@ -18,7 +20,11 @@ interface PreviousIssuesPageProps {
 
 export default async function PreviousIssuesPage({ searchParams }: PreviousIssuesPageProps) {
   try {
-    const { accessToken, cloudId } = await getAuthData();
+    const session = await getServerSession(authOptions);
+    if (!session) {
+      return;
+    }
+    const { accessToken, cloudId } = await getAuthData(session);
     const boards = await getBoards(accessToken, cloudId);
     const board = getCurrentBoard(boards, searchParams.boardId);
 
@@ -38,7 +44,12 @@ export default async function PreviousIssuesPage({ searchParams }: PreviousIssue
         </Suspense>
 
         <Suspense fallback={<PreviousIssueTableSkeleton />}>
-          <PreviousIssueTableServer board={board} accessToken={accessToken} cloudId={cloudId} />
+          <PreviousIssueTableServer
+            board={board}
+            accessToken={accessToken}
+            cloudId={cloudId}
+            session={session}
+          />
         </Suspense>
       </>
     );

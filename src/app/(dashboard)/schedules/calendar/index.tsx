@@ -11,17 +11,16 @@ import {
   handleDeleteSchedule,
   handleMemberSelect,
 } from '@/app/(dashboard)/schedules/calendar/service';
-import { useSession } from 'next-auth/react';
+import { Session } from 'next-auth';
 
 interface CalendarProps {
   members: Member[];
   currentSchedules: Schedule[];
   cloudId: string;
+  session: Session;
 }
 
-export default function Calendar({ members, currentSchedules, cloudId }: CalendarProps) {
-  const { data: session } = useSession();
-
+export default function Calendar({ members, currentSchedules, cloudId, session }: CalendarProps) {
   const [isFormLoading, setFormLoading] = useState<'delete' | 'save' | null>(null);
   const [schedules, setSchedules] = useState<Schedule[]>(currentSchedules);
 

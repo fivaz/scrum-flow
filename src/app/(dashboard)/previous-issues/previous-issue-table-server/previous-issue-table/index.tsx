@@ -9,17 +9,16 @@ import { useForm } from 'react-hook-form';
 import ButtonWithLoading from '@/components/button-with-loading';
 import { useState } from 'react';
 import EmptyState from '@/components/empty-state';
-import { useSession } from 'next-auth/react';
 import { getAccessToken } from '@/app/api/auth/[...nextauth]/prisma';
+import { Session } from 'next-auth';
 
 interface PreviousIssueTableProps {
   issues: DoneIssue[];
   cloudId: string;
+  session: Session;
 }
 
-export default function PreviousIssueTable({ issues, cloudId }: PreviousIssueTableProps) {
-  const { data: session } = useSession();
-
+export default function PreviousIssueTable({ issues, cloudId, session }: PreviousIssueTableProps) {
   const [isLoading, setLoading] = useState<boolean>(false);
 
   const { handleSubmit, register } = useForm<{ issues: DoneIssue[] }>({

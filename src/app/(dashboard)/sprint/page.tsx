@@ -1,6 +1,6 @@
 import { getBoards, getCurrentBoard } from '@/lib/board.service';
 import { Suspense } from 'react';
-import { getAuthData } from '@/lib/jira.service';
+import { getAuthDataServer } from '@/lib/jira.service';
 import EmptyState from '@/components/empty-state';
 import { getActiveSprint } from '@/lib/sprint.service';
 import SprintPanel from '@/app/(dashboard)/sprint/active-issue-table-list/sprint-panel';
@@ -20,7 +20,7 @@ interface ActiveSprintPageProps {
 }
 export default async function ActiveSprintPage({ searchParams }: ActiveSprintPageProps) {
   try {
-    const { accessToken, cloudId } = await getAuthData();
+    const { accessToken, cloudId } = await getAuthDataServer();
     const boards = await getBoards(accessToken, cloudId);
     const board = getCurrentBoard(boards, searchParams.boardId);
 

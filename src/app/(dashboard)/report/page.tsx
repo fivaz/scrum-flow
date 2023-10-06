@@ -1,7 +1,7 @@
 import { getBoards, getCurrentBoard } from '@/lib/board.service';
 import { Suspense } from 'react';
 import BoardSelector from '../../../components/board-selector';
-import { getAuthData } from '@/lib/jira.service';
+import { getAuthDataServer } from '@/lib/jira.service';
 import EmptyState from '@/components/empty-state';
 import SprintsSection from '@/app/(dashboard)/report/sprints-section';
 import SprintsSectionSkeleton from '@/app/(dashboard)/report/sprints-section/sprints-section-skeleton';
@@ -19,7 +19,7 @@ interface PreviousSprintPageProps {
 
 export default async function SprintReportPage({ searchParams }: PreviousSprintPageProps) {
   try {
-    const { accessToken, cloudId } = await getAuthData();
+    const { accessToken, cloudId } = await getAuthDataServer();
     const boards = await getBoards(accessToken, cloudId);
     const board = getCurrentBoard(boards, searchParams.boardId);
 

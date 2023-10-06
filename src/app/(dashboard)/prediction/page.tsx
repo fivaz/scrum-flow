@@ -7,6 +7,8 @@ import PredictionBoardServer from '@/app/(dashboard)/prediction/prediction-board
 import PredictionBoardSkeleton from '@/app/(dashboard)/prediction/prediction-board-server/prediction-board-client/prediction-board-skeleton';
 import { UnauthorizedError } from '@/lib/UnauthorizedError';
 import Reload from '@/components/error/reload';
+import { getServerSession } from 'next-auth/next';
+import authOptions from '@/app/api/auth/[...nextauth]/auth-options';
 
 interface PredictionPageProps {
   searchParams: {
@@ -18,7 +20,11 @@ interface PredictionPageProps {
 
 export default async function PredictionPage({ searchParams }: PredictionPageProps) {
   try {
-    const { accessToken, cloudId } = await getAuthData();
+    const session = await getServerSession(authOptions);
+    if (!session) {
+      return;
+    }
+    const { accessToken, cloudId } = await getAuthData(session);
     const boards = await getBoards(accessToken, cloudId);
     const board = getCurrentBoard(boards, searchParams.boardId);
 
@@ -38,7 +44,12 @@ export default async function PredictionPage({ searchParams }: PredictionPagePro
         </Suspense>
 
         <Suspense fallback={<PredictionBoardSkeleton />}>
-          <PredictionBoardServer boardId={board.id} accessToken={accessToken} cloudId={cloudId} />
+          <PredictionBoardServer
+            boardId={board.id}
+            accessToken={accessToken}
+            cloudId={cloudId}
+            session={session}
+          />
         </Suspense>
       </>
     );

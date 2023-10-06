@@ -1,7 +1,10 @@
 import { z } from 'zod';
 import { UnauthorizedError } from '@/lib/UnauthorizedError';
 import { redirect } from 'next/navigation';
-import { getAccessTokenServer } from '@/app/api/auth/[...nextauth]/prisma';
+import { getAccessToken } from '@/app/api/auth/[...nextauth]/prisma';
+import { Session } from 'next-auth';
+import { getServerSession } from 'next-auth/next';
+import authOptions from '@/app/api/auth/[...nextauth]/auth-options';
 // This type can be anything except a Promise or a Function
 type NotPromiseOrFunction<T extends unknown> = T extends Promise<unknown> | Function ? never : T;
 
@@ -42,14 +45,19 @@ async function getCloudIdClient(accessToken: string): Promise<string> {
   return validatedData.id;
 }
 
-export async function getAuthData() {
-  const accessToken = await getAccessTokenServer();
+export async function getAuthData(session: Session | null) {
+  const accessToken = await getAccessToken(session);
   if (!accessToken) {
     console.error("Unauthorized access detected, you don't have an access token");
     redirect('/api/auth/signin');
   }
   const cloudId = await getCloudIdClient(accessToken);
   return { accessToken, cloudId };
+}
+
+export async function getAuthDataServer() {
+  const session = await getServerSession(authOptions);
+  return getAuthData(session);
 }
 
 export async function getApi(
