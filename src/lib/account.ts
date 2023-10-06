@@ -25,11 +25,11 @@ function isTokenExpired(expires_at: number) {
   const tokenCurrentExpiration = new Date(expires_at);
   // tokenCurrentExpiration.setMinutes(tokenCurrentExpiration.getMinutes() - 59);
   const tokenNewExpirationTimeInMilliseconds = tokenCurrentExpiration.getTime();
-  console.log(
-    `token is still valid for:${
-      (tokenNewExpirationTimeInMilliseconds - Date.now()) / (60 * 1000)
-    } minutes`
-  );
+  // console.log(
+  //   `token is still valid for:${
+  //     (tokenNewExpirationTimeInMilliseconds - Date.now()) / (60 * 1000)
+  //   } minutes`
+  // );
   return Date.now() >= tokenNewExpirationTimeInMilliseconds;
 }
 
