@@ -12,8 +12,8 @@ import DraggableIssueTable from '@/app/(dashboard)/prediction/prediction-board-s
 import FutureSprintPanel from '@/app/(dashboard)/prediction/prediction-board-server/prediction-board-client/future-sprint-panel';
 import { Schedule } from '@/lib/schedule.service';
 import { Member } from '@/lib/member.service';
-import { getAccessToken } from '@/app/api/auth/[...nextauth]/prisma';
 import { Session } from 'next-auth';
+import { getAccessTokenClient } from '@/lib/account';
 
 interface PredictionBoardClientProps {
   sprint: Sprint;
@@ -43,7 +43,7 @@ export default function PredictionBoardClient({
 
   const moveIssue = useCallback(
     async (id: string, listName: string) => {
-      const accessToken = await getAccessToken(session);
+      const accessToken = await getAccessTokenClient(session);
       if (!accessToken) {
         return;
       }

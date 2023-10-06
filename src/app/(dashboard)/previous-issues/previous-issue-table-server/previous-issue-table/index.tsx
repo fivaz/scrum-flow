@@ -9,7 +9,6 @@ import { useForm } from 'react-hook-form';
 import ButtonWithLoading from '@/components/button-with-loading';
 import { useState } from 'react';
 import EmptyState from '@/components/empty-state';
-import { getAccessToken } from '@/app/api/auth/[...nextauth]/prisma';
 import { Session } from 'next-auth';
 
 interface PreviousIssueTableProps {
@@ -28,12 +27,7 @@ export default function PreviousIssueTable({ issues, cloudId, session }: Previou
   });
 
   async function submit(doneIssues: DoneIssue[]) {
-    if (session) {
-      const accessToken = await getAccessToken(session);
-      if (accessToken) {
-        await saveIssues(doneIssues, accessToken, cloudId, setLoading);
-      }
-    }
+    await saveIssues(doneIssues, session, cloudId, setLoading);
   }
 
   return (

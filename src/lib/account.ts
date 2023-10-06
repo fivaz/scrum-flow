@@ -1,11 +1,11 @@
-import { prisma } from '../../../../../prisma/client';
 import { Account } from '.prisma/client';
 import { Session } from 'next-auth';
 import { z } from 'zod';
+import prisma from '../../prisma/db';
+import { validateData } from '@/lib/jira.service';
 
 export async function getAccessToken(session: Session | null) {
-  'use server'
-if (session) {
+  if (session) {
     const account = await getValidAccount(session.user.id);
     if (account) {
       return account.access_token;
@@ -14,7 +14,7 @@ if (session) {
 }
 
 export async function getAccount(userId: string) {
-return prisma.account.findFirst({
+  return prisma.account.findFirst({
     where: {
       userId,
     },
@@ -25,11 +25,11 @@ function isTokenExpired(expires_at: number) {
   const tokenCurrentExpiration = new Date(expires_at);
   // tokenCurrentExpiration.setMinutes(tokenCurrentExpiration.getMinutes() - 59);
   const tokenNewExpirationTimeInMilliseconds = tokenCurrentExpiration.getTime();
-  // console.log(
-  //   `token is still valid for:${
-  //     (tokenNewExpirationTimeInMilliseconds - Date.now()) / (60 * 1000)
-  //   } minutes`
-  // );
+  console.log(
+    `token is still valid for:${
+      (tokenNewExpirationTimeInMilliseconds - Date.now()) / (60 * 1000)
+    } minutes`
+  );
   return Date.now() >= tokenNewExpirationTimeInMilliseconds;
 }
 
@@ -95,4 +95,15 @@ export async function getValidAccount(userId: string): Promise<Account | undefin
       return account;
     }
   }
+}
+
+export async function getAccessTokenClient(session: Session) {
+  try {
+    const response = await fetch(`/api/account?userId=${session.user.id}`);
+    if (response.ok) {
+      const data = await response.json();
+      const { accessToken } = validateData(z.object({ accessToken: z.string() }), data);
+      return accessToken;
+    }
+  } catch (error) {}
 }

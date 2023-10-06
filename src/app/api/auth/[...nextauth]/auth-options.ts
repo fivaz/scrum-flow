@@ -2,7 +2,7 @@ import { AuthOptions } from 'next-auth';
 import { atlassianProvider } from '@/app/api/auth/[...nextauth]/atlassian-provider';
 
 import { PrismaAdapter } from '@auth/prisma-adapter';
-import { prisma } from '../../../../../prisma/client';
+import prisma from '../../../../../prisma/db';
 import { Adapter } from 'next-auth/adapters';
 export default {
   secret: process.env.NEXTAUTH_SECRET,
