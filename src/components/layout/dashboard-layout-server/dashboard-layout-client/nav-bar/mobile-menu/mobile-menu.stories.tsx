@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 
 import MobileMenu from './index';
 import { seedSession } from '@/seeds/session';
-import { navigation } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/nav-bar.service';
+import { navigation } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 import { Disclosure } from '@headlessui/react';
 import { Session } from 'next-auth';
 

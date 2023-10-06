@@ -8,7 +8,7 @@ import MobileMenu from '@/components/layout/dashboard-layout-server/dashboard-la
 
 interface NavBarCoreProps {
   pathname: string | null;
-  session: Session | null;
+  session: Session;
   searchParams: string | null;
 }
 

@@ -7,7 +7,7 @@ import { signOut } from 'next-auth/react';
 import {
   getPrivateLinks,
   navigation,
-} from '@/components/layout/dashboard-layout-server/dashboard-layout-client/nav-bar.service';
+} from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 
 interface MobileMenuProps {
   pathname: string | null;
@@ -60,7 +60,7 @@ function MobileUserInfo({ session }: MobileUserInfoProps) {
         <div className="flex-shrink-0">
           <Image
             className="h-10 w-10 rounded-full"
-            src={session?.user?.image || 'https://avatar.vercel.sh/leerob'}
+            src={session?.user?.image || '/default-user-picture.png'}
             height={40}
             width={40}
             alt={`${session?.user?.name} avatar`}

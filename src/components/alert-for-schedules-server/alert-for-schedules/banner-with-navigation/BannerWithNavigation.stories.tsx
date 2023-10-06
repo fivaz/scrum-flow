@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { navigation } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/nav-bar.service';
+import { navigation } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 import BannerWithNavigation from './index';
 
 const meta = {

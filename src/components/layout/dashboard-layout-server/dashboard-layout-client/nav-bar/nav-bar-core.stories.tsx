@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
 import NavBar from './index';
+import { seedSession } from '@/seeds/session';
 
 const meta = {
   component: NavBar,
@@ -16,7 +17,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = {
   args: {
-    session: null,
+    session: seedSession,
     pathname: null,
     searchParams: '',
   },

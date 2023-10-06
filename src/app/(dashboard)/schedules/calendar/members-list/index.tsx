@@ -35,7 +35,7 @@ export default function MembersList({
             />
             <Image
               className="h-8 w-8 rounded-full"
-              src={member?.avatarUrls['32x32'] || 'https://avatar.vercel.sh/leerob'}
+              src={member?.avatarUrls['32x32'] || '/default-user-picture.png'}
               height={40}
               width={40}
               alt={`${member?.displayName} avatar`}

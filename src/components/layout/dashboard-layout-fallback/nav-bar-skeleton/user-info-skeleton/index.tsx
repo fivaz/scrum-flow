@@ -1,11 +1,8 @@
 import Image from 'next/image';
-import { Session } from 'next-auth';
 
-interface UserInfoSkeletonProps {
-  session: Session | null;
-}
+interface UserInfoSkeletonProps {}
 
-export default function UserInfoSkeleton({ session }: UserInfoSkeletonProps) {
+export default function UserInfoSkeleton({}: UserInfoSkeletonProps) {
   return (
     <div className="hidden md:block">
       <div className="ml-4 flex items-center md:ml-6">
@@ -15,8 +12,8 @@ export default function UserInfoSkeleton({ session }: UserInfoSkeletonProps) {
               <span className="sr-only">Open user menu</span>
               <Image
                 className="h-8 w-8 rounded-full"
-                src={session?.user?.image || 'https://avatar.vercel.sh/leerob'}
-                alt={`${session?.user?.name || 'placeholder'} avatar`}
+                src="/default-picture.png"
+                alt="placeholder avatar"
                 height={32}
                 width={32}
               />

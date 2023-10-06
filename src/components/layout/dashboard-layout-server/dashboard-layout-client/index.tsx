@@ -3,14 +3,14 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { ReactNode } from 'react';
 import { Session } from 'next-auth';
 import Main from '../../main';
-import { getPrivateLinks } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/nav-bar.service';
+import { getPrivateLinks } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 import NavBar from '@/components/layout/dashboard-layout-server/dashboard-layout-client/nav-bar';
 
 interface DashboardLayoutClientProps {
   session: Session;
   children: ReactNode;
 }
-// Navbar component
+
 export default function DashboardLayoutClient({ session, children }: DashboardLayoutClientProps) {
   // useEffect(() => {
   //   if (session?.error === 'RefreshAccessTokenError') {
