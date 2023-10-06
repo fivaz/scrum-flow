@@ -28,10 +28,14 @@ export async function getAccount(userId: string) {
 }
 
 function isTokenExpired(expires_at: number) {
-  const tokenCurrentExpiration = new Date(expires_at * 1000);
+  const tokenCurrentExpiration = new Date(expires_at);
   tokenCurrentExpiration.setMinutes(tokenCurrentExpiration.getMinutes() - 59);
   const tokenNewExpirationTimeInMilliseconds = tokenCurrentExpiration.getTime();
-  console.log(`token is still valid for:${(expires_at * 1000 - Date.now()) / (60 * 1000)} minutes`);
+  console.log(
+    `token is still valid for:${
+      (tokenNewExpirationTimeInMilliseconds - Date.now()) / (60 * 1000)
+    } minutes`
+  );
   return Date.now() >= tokenNewExpirationTimeInMilliseconds;
 }
 
@@ -93,6 +97,8 @@ export async function getValidAccount(userId: string): Promise<Account | undefin
   if (account?.expires_at) {
     if (isTokenExpired(Number(account.expires_at))) {
       return refreshedToken(account);
+    } else {
+      return account;
     }
   }
 }

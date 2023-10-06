@@ -12,7 +12,7 @@ export default async function DashboardLayoutServer({ children }: DashboardLayou
   const session = await getServerSession(authOptions);
 
   if (!session) {
-    console.error("Unauthorized access detected, you don't have an access token");
+    console.error("Unauthorized access detected, you're not connected");
     redirect('/api/auth/signin');
   }
 
