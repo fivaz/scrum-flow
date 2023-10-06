@@ -1,14 +1,7 @@
 import { prisma } from '../../../../../prisma/client';
 import { Account } from '.prisma/client';
-import { getServerSession } from 'next-auth/next';
-import authOptions from '@/app/api/auth/[...nextauth]/auth-options';
 import { Session } from 'next-auth';
 import { z } from 'zod';
-
-export async function getAccessTokenServer() {
-  const session = await getServerSession(authOptions);
-  return getAccessToken(session);
-}
 
 export async function getAccessToken(session: Session | null) {
   if (session) {
@@ -29,13 +22,13 @@ export async function getAccount(userId: string) {
 
 function isTokenExpired(expires_at: number) {
   const tokenCurrentExpiration = new Date(expires_at);
-  tokenCurrentExpiration.setMinutes(tokenCurrentExpiration.getMinutes() - 59);
+  // tokenCurrentExpiration.setMinutes(tokenCurrentExpiration.getMinutes() - 59);
   const tokenNewExpirationTimeInMilliseconds = tokenCurrentExpiration.getTime();
-  console.log(
-    `token is still valid for:${
-      (tokenNewExpirationTimeInMilliseconds - Date.now()) / (60 * 1000)
-    } minutes`
-  );
+  // console.log(
+  //   `token is still valid for:${
+  //     (tokenNewExpirationTimeInMilliseconds - Date.now()) / (60 * 1000)
+  //   } minutes`
+  // );
   return Date.now() >= tokenNewExpirationTimeInMilliseconds;
 }
 
