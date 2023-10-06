@@ -5,8 +5,6 @@ import { getBoardConfiguration } from '@/lib/board.service';
 import { ActiveSprint, ClosedSprint } from '@/lib/sprint.service';
 import { isAfter, isBefore, parseISO } from 'date-fns';
 
-// // TODO add  pagination
-
 export const IssueSchema = z.object({
   id: z.string(),
   key: z.string(),

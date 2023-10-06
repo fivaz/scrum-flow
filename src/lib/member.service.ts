@@ -4,7 +4,7 @@ import { z } from 'zod';
 export const MemberSchema = z.object({
   accountId: z.string(),
   displayName: z.string(),
-  emailAddress: z.string(),
+  emailAddress: z.string().optional(),
   avatarUrls: z.object({
     '48x48': z.string(),
     '24x24': z.string(),
@@ -21,7 +21,6 @@ export async function getMembers(accessToken: string, cloudId: string): Promise<
   const MemberAndAppSchema = MemberSchema.merge(
     z.object({
       accountType: z.string(),
-      emailAddress: z.string().optional(),
     })
   );
 
