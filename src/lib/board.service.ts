@@ -26,13 +26,16 @@ async function filterBoards(
   accessToken: string,
   cloudId: string
 ): Promise<Board[]> {
-  const scrumBoards: Board[] = [];
-  for (const board of boards) {
+  const promises = boards.map(async (board) => {
     if (await isBoardScrum(board.id, accessToken, cloudId)) {
-      scrumBoards.push(board);
+      return board;
     }
-  }
-  return scrumBoards;
+    return null;
+  });
+
+  const results = await Promise.all(promises);
+
+  return results.filter((board) => board !== null) as Board[];
 }
 
 async function isBoardScrum(
@@ -59,19 +62,34 @@ export async function getBoards(accessToken: string, cloudId: string): Promise<B
   return filterBoards(values, accessToken, cloudId);
 }
 
-export function getCurrentBoard(boards: Board[], boardIdString?: string): Board | undefined {
-  const [firstBoard] = boards;
-  if (!boardIdString) {
+export async function getBoard(
+  boardId: number,
+  accessToken: string,
+  cloudId: string
+): Promise<Board | undefined> {
+  try {
+    const response = await getApi(`/rest/agile/1.0/board/${boardId}`, {}, accessToken, cloudId);
+    const board = validateData(BoardSchema, response);
+
+    if (await isBoardScrum(board.id, accessToken, cloudId)) {
+      return board;
+    }
+  } catch (error) {}
+}
+
+export async function getCurrentBoard(
+  boardIdString: string | undefined,
+  accessToken: string,
+  cloudId: string
+): Promise<Board | undefined> {
+  const boardId = Number(boardIdString);
+
+  if (isNaN(boardId) || boardId === 0) {
+    const [firstBoard] = await getBoards(accessToken, cloudId);
     return firstBoard;
   }
 
-  const currentBoard = boards.find(({ id }) => id === Number(boardIdString));
-
-  if (!currentBoard) {
-    return firstBoard;
-  }
-
-  return currentBoard;
+  return getBoard(boardId, accessToken, cloudId);
 }
 
 const BoardConfigurationSchema = z.object({

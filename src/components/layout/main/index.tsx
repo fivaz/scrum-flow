@@ -1,17 +1,26 @@
 import { ReactNode } from 'react';
+import {
+  boardPages,
+  getPageSegment,
+} from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
+
+function getPageTitle(pathname: string) {
+  const pageSegment = getPageSegment(pathname);
+  return boardPages.find((link) => link.href == pageSegment)?.name || 'Dashboard';
+}
 
 interface MainProps {
-  pageTitle: string;
+  pathname: string;
   children: ReactNode;
 }
 
-export default function Main({ pageTitle, children }: MainProps) {
+export default function Main({ pathname, children }: MainProps) {
   return (
     <div className="relative">
       <div className="bg-gray-800 pb-32">
         <header className="py-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h1 className="text-3xl font-bold text-white">{pageTitle}</h1>
+            <h1 className="text-3xl font-bold text-white">{getPageTitle(pathname)}</h1>
           </div>
         </header>
       </div>

@@ -1,5 +1,5 @@
 import { IssueWithTimeSpent } from '@/lib/issue/issue.service';
-import { DoneIssue } from '@/app/(dashboard)/previous-issues/previous-issue-table-server/service';
+import { DoneIssue } from '@/app/[boardId]/previous-issues/previous-issue-table-server/service';
 
 export const seedToDoIssues: IssueWithTimeSpent[] = [
   {

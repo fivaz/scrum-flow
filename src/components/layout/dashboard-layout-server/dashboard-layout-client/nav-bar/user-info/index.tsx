@@ -5,7 +5,7 @@ import { Fragment } from 'react';
 import classNames from 'classnames';
 import { signOut } from 'next-auth/react';
 import { Session } from 'next-auth';
-import { navigation } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
+import { landingPage } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 
 interface UserInfoProps {
   session: Session;
@@ -43,7 +43,7 @@ export default function UserInfo({ session }: UserInfoProps) {
                     { 'bg-gray-100': active },
                     'block px-4 py-2 text-sm text-gray-700'
                   )}
-                  onClick={() => signOut({ callbackUrl: navigation[0].href })}>
+                  onClick={() => signOut({ callbackUrl: landingPage })}>
                   Déconnexion
                 </button>
               )}

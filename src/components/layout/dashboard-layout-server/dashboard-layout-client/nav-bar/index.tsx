@@ -7,12 +7,11 @@ import UserInfo from '@/components/layout/dashboard-layout-server/dashboard-layo
 import MobileMenu from '@/components/layout/dashboard-layout-server/dashboard-layout-client/nav-bar/mobile-menu';
 
 interface NavBarCoreProps {
-  pathname: string | null;
+  pathname: string;
   session: Session;
-  searchParams: string | null;
 }
 
-export default function NavBar({ session, pathname, searchParams }: NavBarCoreProps) {
+export default function NavBar({ session, pathname }: NavBarCoreProps) {
   return (
     <Disclosure as="nav" className="bg-gray-800">
       {({ open }) => (
@@ -22,7 +21,7 @@ export default function NavBar({ session, pathname, searchParams }: NavBarCorePr
               <div className="flex items-center justify-between h-16 px-4 sm:px-0">
                 <div className="flex items-center">
                   <NavBarLogo />
-                  <NavLinks pathname={pathname} searchParams={searchParams} />
+                  <NavLinks pathname={pathname} />
                 </div>
 
                 <div className="hidden md:block">

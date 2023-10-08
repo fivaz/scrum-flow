@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
 import NavLinks from './index';
-import { navigation } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
+import { boardPages } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 
 const meta = {
   component: NavLinks,
@@ -17,14 +17,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Home: Story = {
   args: {
-    pathname: navigation[0].href,
-    searchParams: '',
+    pathname: boardPages[0].href,
   },
 };
 
 export const Other: Story = {
   args: {
-    pathname: navigation[1].href,
-    searchParams: null,
+    pathname: boardPages[1].href,
   },
 };

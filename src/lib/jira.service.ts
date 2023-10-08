@@ -5,6 +5,7 @@ import { Session } from 'next-auth';
 import { getServerSession } from 'next-auth/next';
 import authOptions from '@/app/api/auth/[...nextauth]/auth-options';
 import { getAccessToken } from '@/lib/account';
+import { signInPage } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 // This type can be anything except a Promise or a Function
 type NotPromiseOrFunction<T extends unknown> = T extends Promise<unknown> | Function ? never : T;
 
@@ -49,7 +50,7 @@ export async function getAuthData(session: Session | null) {
   const accessToken = await getAccessToken(session);
   if (!accessToken) {
     console.error("Unauthorized access detected, you don't have an access token");
-    redirect('/api/auth/signin');
+    redirect(signInPage);
   }
   const cloudId = await getCloudIdClient(accessToken);
   return { accessToken, cloudId };

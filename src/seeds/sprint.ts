@@ -1,6 +1,6 @@
 import { ActiveSprint, ClosedSprint, Sprint } from '@/lib/sprint.service';
 import { addDays } from 'date-fns';
-import { SprintBreakThrough } from '@/app/(dashboard)/report/sprints-section/service';
+import { SprintBreakThrough } from '@/app/[boardId]/report/sprints-section/service';
 import { seedDoingIssues, seedToDoIssues } from '@/seeds/issue';
 
 export const seedFutureSprint: Sprint = {

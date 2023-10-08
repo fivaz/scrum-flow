@@ -3,6 +3,7 @@ import authOptions from '@/app/api/auth/[...nextauth]/auth-options';
 import { ReactNode } from 'react';
 import DashboardLayoutClient from '@/components/layout/dashboard-layout-server/dashboard-layout-client';
 import { redirect } from 'next/navigation';
+import { signInPage } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 
 interface DashboardLayoutServerProps {
   children: ReactNode;
@@ -13,7 +14,7 @@ export default async function DashboardLayoutServer({ children }: DashboardLayou
 
   if (!session) {
     console.error("Unauthorized access detected, you're not connected");
-    redirect('/api/auth/signin');
+    redirect(signInPage);
   }
 
   return <DashboardLayoutClient session={session}>{children}</DashboardLayoutClient>;

@@ -1,0 +1,49 @@
+import { Issue, IssueWithTimeSpent } from '@/lib/issue/issue.service';
+import { ClosedSprint } from '@/lib/sprint.service';
+import { calculateAccuracy, getSumOfEstimations } from '@/app/[boardId]/report/sprint-effort';
+import { differenceInMilliseconds, parseISO } from 'date-fns';
+import { formatMilliseconds } from '@/lib/formatters';
+
+function getEstimationInTime(
+  issues: Issue[],
+  estimationInPoints: number | null,
+  sprint: ClosedSprint
+): number {
+  if (!estimationInPoints) {
+    return 0;
+  }
+
+  const points = getSumOfEstimations(issues);
+
+  if (points === 0) {
+    return 0;
+  }
+
+  const sprintDurationInMilliseconds = differenceInMilliseconds(
+    parseISO(sprint.endDate),
+    parseISO(sprint.startDate)
+  );
+
+  const pointDurationInMilliseconds = sprintDurationInMilliseconds / points;
+
+  return estimationInPoints * pointDurationInMilliseconds;
+}
+
+export function getEstimationInTimeFormatted(
+  issues: Issue[],
+  estimationInPoints: number | null,
+  sprint: ClosedSprint
+): string {
+  const estimationInTime = getEstimationInTime(issues, estimationInPoints, sprint);
+  return formatMilliseconds(estimationInTime);
+}
+
+export function getIssueAccuracy(
+  issues: Issue[],
+  issue: IssueWithTimeSpent,
+  sprint: ClosedSprint
+): string {
+  const estimationInMilliseconds = getEstimationInTime(issues, issue.estimation, sprint);
+  const accuracyInPercentage = calculateAccuracy(estimationInMilliseconds, issue.timeSpent);
+  return `${accuracyInPercentage}%`;
+}

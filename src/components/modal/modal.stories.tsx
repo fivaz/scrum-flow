@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
 import Modal from '.';
-import ScheduleForm from '../../app/(dashboard)/schedules/calendar/schedule-form';
+import ScheduleForm from '@/app/[boardId]/schedules/calendar/schedule-form';
 import { seedMembers } from '@/seeds/member';
 
 const meta = {

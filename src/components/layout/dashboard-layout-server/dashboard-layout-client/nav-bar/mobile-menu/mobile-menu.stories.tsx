@@ -2,9 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react';
 
 import MobileMenu from './index';
 import { seedSession } from '@/seeds/session';
-import { navigation } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
+import { boardPages } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 import { Disclosure } from '@headlessui/react';
-import { Session } from 'next-auth';
 
 const meta = {
   component: MobileMenu,
@@ -18,10 +17,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-function MobileMenuWrapper({ session }: { session: Session }) {
+function MobileMenuWrapper() {
   return (
     <Disclosure as="div">
-      <MobileMenu pathname={navigation[1].href} session={session}></MobileMenu>
+      <MobileMenu pathname={boardPages[1].href} session={seedSession}></MobileMenu>
 
       <Disclosure.Panel as="ul">
         <li>HTML</li>
@@ -33,8 +32,8 @@ function MobileMenuWrapper({ session }: { session: Session }) {
 }
 export const LoggedIn: Story = {
   args: {
-    pathname: navigation[1].href,
+    pathname: boardPages[1].href,
     session: seedSession,
   },
-  render: () => <MobileMenuWrapper session={seedSession}></MobileMenuWrapper>,
+  render: () => <MobileMenuWrapper />,
 };

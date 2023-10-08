@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 
 import DashboardLayoutClient from './index';
 import { seedSession } from '@/seeds/session';
-import { navigation } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
+import { boardPages } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 
 const meta = {
   component: DashboardLayoutClient,
@@ -11,7 +11,7 @@ const meta = {
     nextjs: {
       appDirectory: true,
       navigation: {
-        pathname: navigation[3].href,
+        pathname: boardPages[3].href,
       },
     },
   },

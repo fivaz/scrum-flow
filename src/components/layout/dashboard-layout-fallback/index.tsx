@@ -10,7 +10,7 @@ export default function DashboardLayoutFallback({}: DashBoardLayoutFallbackProps
       <div className="bg-gray-800">
         <NavBarSkeleton></NavBarSkeleton>
       </div>
-      <Main pageTitle="Dashboard">
+      <Main pathname="">
         <Loading className="h-96" />
       </Main>
     </div>

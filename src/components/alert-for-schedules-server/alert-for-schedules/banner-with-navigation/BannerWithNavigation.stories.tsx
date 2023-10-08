@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 
-import { navigation } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
+import { boardPages } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 import BannerWithNavigation from './index';
 
 const meta = {
@@ -21,7 +21,7 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
   args: {
     path: {
-      pathname: navigation[3].href,
+      pathname: boardPages[3].href,
       query: null,
     },
     linkMessage: 'Go to Settings',

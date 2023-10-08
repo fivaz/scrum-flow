@@ -18,7 +18,6 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
   args: {
     session: seedSession,
-    pathname: null,
-    searchParams: '',
+    pathname: '',
   },
 };
