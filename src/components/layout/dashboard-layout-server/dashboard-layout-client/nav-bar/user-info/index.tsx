@@ -43,7 +43,7 @@ export default function UserInfo({ session }: UserInfoProps) {
                     { 'bg-gray-100': active },
                     'block px-4 py-2 text-sm text-gray-700'
                   )}
-                  onClick={() => signOut({ callbackUrl: landingPage })}>
+                  onClick={() => signOut({ callbackUrl: `/${landingPage}` })}>
                   Déconnexion
                 </button>
               )}

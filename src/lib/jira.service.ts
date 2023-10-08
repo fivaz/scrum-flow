@@ -50,7 +50,7 @@ export async function getAuthData(session: Session | null) {
   const accessToken = await getAccessToken(session);
   if (!accessToken) {
     console.error("Unauthorized access detected, you don't have an access token");
-    redirect(signInPage);
+    redirect(`/${signInPage}`);
   }
   const cloudId = await getCloudIdClient(accessToken);
   return { accessToken, cloudId };

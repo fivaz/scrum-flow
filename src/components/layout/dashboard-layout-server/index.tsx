@@ -14,7 +14,7 @@ export default async function DashboardLayoutServer({ children }: DashboardLayou
 
   if (!session) {
     console.error("Unauthorized access detected, you're not connected");
-    redirect(signInPage);
+    redirect(`/${signInPage}`);
   }
 
   return <DashboardLayoutClient session={session}>{children}</DashboardLayoutClient>;

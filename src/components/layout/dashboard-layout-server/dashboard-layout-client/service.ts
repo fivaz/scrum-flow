@@ -1,6 +1,6 @@
 export type Link = { name: string; href: string; isPublic?: boolean };
 
-export const signInPage = '/api/auth/signin';
+export const signInPage = 'api/auth/signin';
 
 export const landingPage = '';
 
