@@ -108,10 +108,17 @@ const SavedIssueSchema = z.object({
 export type SavedIssue = z.infer<typeof SavedIssueSchema>;
 
 const PATH = '/api/issues/';
-// const response = await postBackEnd(PATH, simpleIssues, accessToken, cloudId);
 
-async function getSavedIssues(accessToken: string, cloudId: string): Promise<SavedIssue[]> {
-  const response = await getBackEnd(PATH, accessToken, cloudId);
+async function getSavedIssues(
+  doneIssues: DoneIssue[],
+  accessToken: string,
+  cloudId: string
+): Promise<SavedIssue[]> {
+  console.log({ issues: JSON.stringify(doneIssues.map((i) => i.id)) });
+
+  const response = await getBackEnd(PATH, accessToken, cloudId, {
+    issuesIn: JSON.stringify(doneIssues.map((i) => i.id)),
+  });
 
   return validateData(z.array(SavedIssueSchema), response);
 }
@@ -130,13 +137,10 @@ export async function getPreviousIssues(
     pagination
   );
 
-  console.log(issues.length);
-
   const doneIssues = convertToDoneIssues(issues);
 
-  console.log(doneIssues.length);
+  const savedIssues = await getSavedIssues(doneIssues, accessToken, cloudId);
 
-  const savedIssues = await getSavedIssues(accessToken, cloudId);
   const doneIssuesWithUsed = doneIssues.map((doneIssue) => {
     const issue = savedIssues.find((savedIssue) => doneIssue.id === savedIssue.id);
     return {

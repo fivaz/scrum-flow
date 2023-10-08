@@ -26,7 +26,7 @@ export default async function PreviousIssuesPage({
 }: PreviousIssuesPageProps) {
   const pageNumber = Number(params.page);
   if (isNaN(pageNumber) || pageNumber === 0) {
-    redirect(`/${params.boardId}/${boardPages[4].href}/page/1`);
+    redirect(`/${params.boardId}/${boardPages[4].href}`);
   }
 
   try {

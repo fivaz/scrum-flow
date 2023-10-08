@@ -38,9 +38,12 @@ export async function requestBackEnd(
 export async function getBackEnd(
   path: string,
   accessToken: string,
-  cloudId: string
+  cloudId: string,
+  queryParams?: Record<string, string>
 ): Promise<unknown> {
-  return requestBackEnd('GET', path, null, accessToken, cloudId);
+  const url = `${path}?${new URLSearchParams(queryParams)}`;
+
+  return requestBackEnd('GET', url, null, accessToken, cloudId);
 }
 
 export async function postBackEnd(
