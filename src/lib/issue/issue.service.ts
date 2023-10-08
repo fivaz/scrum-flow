@@ -62,7 +62,7 @@ export async function addEstimationToIssuesWithChangeLog(
   issuesPaginated: unknown,
   accessToken: string,
   cloudId: string
-): Promise<IssueWithChangeLog[]> {
+): Promise<{ issues: IssueWithChangeLog[]; total: number }> {
   const configuration = await getBoardConfiguration(boardId, accessToken, cloudId);
 
   const IssueSchemaTransformation = z.object({
@@ -82,14 +82,17 @@ export async function addEstimationToIssuesWithChangeLog(
     ),
   });
 
-  const { issues } = validateData(IssueSchemaTransformation, issuesPaginated);
+  const { issues, total } = validateData(IssueSchemaTransformation, issuesPaginated);
 
   const issuesWithEstimation = issues.map((issue) => ({
     ...issue,
     estimation: issue.fields[configuration.estimation.field.fieldId],
   }));
 
-  return validateData(z.array(IssueWithChangeLogSchema), issuesWithEstimation);
+  return {
+    issues: validateData(z.array(IssueWithChangeLogSchema), issuesWithEstimation),
+    total,
+  };
 }
 
 export async function getIssuesFromSprintWithChangelog(
@@ -108,7 +111,13 @@ export async function getIssuesFromSprintWithChangelog(
     cloudId
   );
 
-  return await addEstimationToIssuesWithChangeLog(boardId, issuesPaginated, accessToken, cloudId);
+  const { issues } = await addEstimationToIssuesWithChangeLog(
+    boardId,
+    issuesPaginated,
+    accessToken,
+    cloudId
+  );
+  return issues;
 }
 
 export async function getIssuesWithChangelog(
@@ -117,8 +126,8 @@ export async function getIssuesWithChangelog(
   cloudId: string,
   jql: string,
   pagination?: Pagination
-): Promise<IssueWithChangeLog[]> {
-  const issues = await getApi(
+): Promise<{ issues: IssueWithChangeLog[]; total: number }> {
+  const response = await getApi(
     `/rest/agile/1.0/board/${boardId}/issue`,
     {
       expand: 'changelog',
@@ -129,7 +138,7 @@ export async function getIssuesWithChangelog(
     cloudId
   );
 
-  return await addEstimationToIssuesWithChangeLog(boardId, issues, accessToken, cloudId);
+  return await addEstimationToIssuesWithChangeLog(boardId, response, accessToken, cloudId);
 }
 
 export function getStatusHistory(

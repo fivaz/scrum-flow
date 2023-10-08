@@ -15,7 +15,7 @@ export async function getIssuesFromBacklog(
   boardId: Board['id'],
   accessToken: string,
   cloudId: string
-): Promise<IssueWithChangeLog[]> {
+): Promise<{ issues: IssueWithChangeLog[]; total: number }> {
   const issues = await getApi(
     `/rest/agile/1.0/board/${boardId}/backlog`,
     {
@@ -26,7 +26,7 @@ export async function getIssuesFromBacklog(
     cloudId
   );
 
-  return await addEstimationToIssuesWithChangeLog(boardId, issues, accessToken, cloudId);
+  return addEstimationToIssuesWithChangeLog(boardId, issues, accessToken, cloudId);
 }
 
 function addPredictedTimeSpentToIssues(
@@ -78,7 +78,7 @@ export async function getIssuesWithPrediction(
   accessToken: string,
   cloudId: string
 ): Promise<IssueWithTimeSpent[][]> {
-  const [backlogIssues, futureSprintIssues] = await Promise.all([
+  const [{ issues: backlogIssues }, futureSprintIssues] = await Promise.all([
     getIssuesFromBacklog(boardId, accessToken, cloudId),
     getIssuesFromSprintWithChangelog(boardId, sprintId, accessToken, cloudId),
   ]);

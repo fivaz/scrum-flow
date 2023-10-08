@@ -94,18 +94,18 @@ export default function PreviousIssueTable({ issues, cloudId, session }: Previou
                       </td>
                     </tr>
                   ))}
-                  <tr>
-                    <td colSpan={5}>
-                      {issues.length === 0 && (
+                  {issues.length === 0 && (
+                    <tr>
+                      <td colSpan={5}>
                         <div className="p-4">
                           <EmptyState
                             title="Aucune Issue trouvée"
                             description="Vous n'avez pas d'issues dans votre Board"
                           />
                         </div>
-                      )}
-                    </td>
-                  </tr>
+                      </td>
+                    </tr>
+                  )}
                 </tbody>
               </table>
             </div>

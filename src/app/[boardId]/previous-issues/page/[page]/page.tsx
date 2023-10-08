@@ -7,6 +7,8 @@ import Reload from '@/components/error/reload';
 import { getServerSession } from 'next-auth/next';
 import authOptions from '@/app/api/auth/[...nextauth]/auth-options';
 import BoardSelectorServer from '@/components/board-selector-server';
+import { redirect } from 'next/navigation';
+import { boardPages } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 
 interface PreviousIssuesPageProps {
   searchParams: {
@@ -22,6 +24,11 @@ export default async function PreviousIssuesPage({
   params,
   searchParams,
 }: PreviousIssuesPageProps) {
+  const pageNumber = Number(params.page);
+  if (isNaN(pageNumber) || pageNumber === 0) {
+    redirect(`/${params.boardId}/${boardPages[4].href}/page/1`);
+  }
+
   try {
     const session = await getServerSession(authOptions);
     if (!session) {
@@ -47,7 +54,7 @@ export default async function PreviousIssuesPage({
           accessToken={accessToken}
           cloudId={cloudId}
           session={session}
-          page={params.page}
+          page={Number(params.page)}
         />
 
         <Suspense fallback={<></>}>

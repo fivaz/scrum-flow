@@ -109,7 +109,6 @@ export function parseDuration(duration: string): number {
 export function convertRecurringEventIntoSingle(recurring: RecurringSchedule): SingleSchedule[] {
   const rrule = convertScheduleToRRule(recurring);
   const occurrences = rrule.all();
-  // console.log(occurrences);
   return occurrences.map((occurrence, index) => ({
     id: (Number(recurring.id) + index).toString(),
     memberId: recurring.memberId,

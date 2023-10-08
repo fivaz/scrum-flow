@@ -25,8 +25,14 @@ export async function getIssuesWithTimeSpent(
   cloudId: string,
   jql: string,
   pagination: Pagination
-): Promise<IssueWithTimeSpent[]> {
-  const issues = await getIssuesWithChangelog(board.id, accessToken, cloudId, jql, pagination);
+): Promise<{ issues: IssueWithTimeSpent[]; total: number }> {
+  const { issues, total } = await getIssuesWithChangelog(
+    board.id,
+    accessToken,
+    cloudId,
+    jql,
+    pagination
+  );
 
   const schedules = await getSchedules(accessToken, cloudId);
 
@@ -36,10 +42,13 @@ export async function getIssuesWithTimeSpent(
     cloudId
   );
 
-  return issues.map((issue) => ({
-    ...issue,
-    timeSpent: getTimeInProgress(issue, schedules, inProgressColumns),
-  }));
+  return {
+    issues: issues.map((issue) => ({
+      ...issue,
+      timeSpent: getTimeInProgress(issue, schedules, inProgressColumns),
+    })),
+    total,
+  };
 }
 
 function getCompletedDate(issue: IssueWithChangeLog): string | null {
@@ -112,8 +121,8 @@ export async function getPreviousIssues(
   accessToken: string,
   cloudId: string,
   pagination: Pagination
-): Promise<DoneIssue[]> {
-  const issues = await getIssuesWithTimeSpent(
+): Promise<{ issues: DoneIssue[]; total: number }> {
+  const { issues, total } = await getIssuesWithTimeSpent(
     board,
     accessToken,
     cloudId,
@@ -121,9 +130,11 @@ export async function getPreviousIssues(
     pagination
   );
 
+  console.log(issues.length);
+
   const doneIssues = convertToDoneIssues(issues);
 
-  console.log(doneIssues);
+  console.log(doneIssues.length);
 
   const savedIssues = await getSavedIssues(accessToken, cloudId);
   const doneIssuesWithUsed = doneIssues.map((doneIssue) => {
@@ -134,9 +145,12 @@ export async function getPreviousIssues(
     };
   });
 
-  return doneIssuesWithUsed.sort(
-    (a, b) => parseISO(b.completedDate).valueOf() - parseISO(a.completedDate).valueOf()
-  );
+  return {
+    issues: doneIssuesWithUsed.sort(
+      (a, b) => parseISO(b.completedDate).valueOf() - parseISO(a.completedDate).valueOf()
+    ),
+    total,
+  };
 }
 
 export type SimpleIssue = {
