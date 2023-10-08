@@ -7,6 +7,8 @@ import { signOut } from 'next-auth/react';
 import {
   landingPage,
   boardPages,
+  getPageSegment,
+  getUrl,
 } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 
 interface MobileMenuProps {
@@ -17,24 +19,26 @@ interface MobileMenuProps {
 export default function MobileMenu({ pathname, session }: MobileMenuProps) {
   return (
     <>
-      <MobileMenuItems pageSegment={pathname} />
+      <MobileMenuItems pathname={pathname} />
       <MobileUserInfo session={session} />
     </>
   );
 }
 
 interface MobileMenuItemsProps {
-  pageSegment: string;
+  pathname: string;
 }
 
-function MobileMenuItems({ pageSegment }: MobileMenuItemsProps) {
+function MobileMenuItems({ pathname }: MobileMenuItemsProps) {
+  const pageSegment = getPageSegment(pathname);
+
   return (
     <div className="px-2 py-3 space-y-1 sm:px-3">
       {boardPages.map((link) => (
         <Disclosure.Button
           as={Link}
           key={link.href}
-          href={`/${link.href}`}
+          href={getUrl(pathname, link.href)}
           className={classNames(
             pageSegment === link.href
               ? 'bg-gray-900 text-white'

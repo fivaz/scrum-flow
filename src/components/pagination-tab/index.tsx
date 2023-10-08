@@ -3,7 +3,9 @@ import DisableableLink from '@/components/pagination-tab/disableable-link';
 import Link from 'next/link';
 
 function getPath(boardId: number, pageSection: string, newPage: number): string {
-  return `/${boardId}/${pageSection}/page/${newPage}`;
+  const segments = pageSection.split('/');
+  segments[2] = `${newPage}`;
+  return `/${boardId}/${segments.join('/')}`;
 }
 
 interface PaginationTabProps {
@@ -41,9 +43,9 @@ export default function PaginationTab({
               viewBox="0 0 6 10">
               <path
                 stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
                 d="M5 1 1 5l4 4"
               />
             </svg>
@@ -78,9 +80,9 @@ export default function PaginationTab({
               viewBox="0 0 6 10">
               <path
                 stroke="currentColor"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
                 d="m1 9 4-4-4-4"
               />
             </svg>

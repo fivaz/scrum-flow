@@ -11,10 +11,16 @@ export const boardPages: Link[] = [
   { name: 'Rapport des sprints', href: 'report' },
   { name: 'Programme de travail', href: 'schedules' },
   { name: 'Prédiction des sprints', href: 'prediction' },
-  { name: 'Issues précédentes', href: 'previous-issues' },
+  { name: 'Issues précédentes', href: 'previous-issues/page/1' },
 ];
 
 export function getPageSegment(pathname: string) {
   const segments = pathname.split('/');
   return segments.pop();
+}
+
+export function getUrl(pathname: string, href: string) {
+  const segments = pathname.split('/');
+  const boardId = segments[1];
+  return `/${boardId}/${href}`;
 }

@@ -3,14 +3,8 @@ import classNames from 'classnames';
 import {
   boardPages,
   getPageSegment,
+  getUrl,
 } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
-import type { Route } from 'next';
-
-function getUrl<T extends string>(pathname: string, href: string): Route<T> | URL {
-  const segments = pathname.split('/');
-  segments[2] = href;
-  return segments.join('/') as Route<T>;
-}
 
 interface NavLinksProps {
   pathname: string;
