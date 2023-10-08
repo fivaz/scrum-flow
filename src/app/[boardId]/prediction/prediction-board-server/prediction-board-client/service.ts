@@ -7,15 +7,7 @@ export async function moveIssueToBacklog(
   accessToken: string,
   cloudId: string
 ) {
-  const response = await postApi(
-    `/rest/agile/1.0/backlog/issue`,
-    {},
-    { issues: [issueId] },
-    accessToken,
-    cloudId
-  );
-
-  console.log('response', response);
+  await postApi(`/rest/agile/1.0/backlog/issue`, {}, { issues: [issueId] }, accessToken, cloudId);
 }
 
 export async function moveIssueToSprint(
@@ -24,13 +16,11 @@ export async function moveIssueToSprint(
   accessToken: string,
   cloudId: string
 ) {
-  const response = await postApi(
+  await postApi(
     `/rest/agile/1.0/sprint/${sprintId}/issue`,
     {},
     { issues: [issueId] },
     accessToken,
     cloudId
   );
-
-  console.log('response', response);
 }

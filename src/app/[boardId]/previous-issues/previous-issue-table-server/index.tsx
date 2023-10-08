@@ -8,6 +8,7 @@ interface PreviousIssueTableProps {
   accessToken: string;
   cloudId: string;
   session: Session;
+  page: string;
 }
 
 export default async function PreviousIssueTableServer({
@@ -15,8 +16,14 @@ export default async function PreviousIssueTableServer({
   accessToken,
   cloudId,
   session,
+  page,
 }: PreviousIssueTableProps) {
-  const issues = await getPreviousIssues(board, accessToken, cloudId);
+  const maxResults = 5;
+  const startAt = (Number(page) - 1) * maxResults;
+  const issues = await getPreviousIssues(board, accessToken, cloudId, {
+    maxResults: `${maxResults}`,
+    startAt: `${startAt}`,
+  });
 
   return <PreviousIssueTable issues={issues} cloudId={cloudId} session={session} />;
 }

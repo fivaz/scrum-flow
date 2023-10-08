@@ -15,15 +15,18 @@ import { validateData } from '@/lib/jira.service';
 import { Dispatch, SetStateAction } from 'react';
 import { Session } from 'next-auth';
 import { getAccessTokenClient } from '@/lib/account';
+import { Pagination } from '@/lib/sprint.service';
 
 export type DoneIssue = IssueWithTimeSpent & { completedDate: string; isUsed: boolean };
 
 export async function getIssuesWithTimeSpent(
   board: Board,
   accessToken: string,
-  cloudId: string
+  cloudId: string,
+  jql: string,
+  pagination: Pagination
 ): Promise<IssueWithTimeSpent[]> {
-  const issues = await getIssuesWithChangelog(board.id, accessToken, cloudId);
+  const issues = await getIssuesWithChangelog(board.id, accessToken, cloudId, jql, pagination);
 
   const schedules = await getSchedules(accessToken, cloudId);
 
@@ -107,10 +110,20 @@ async function getSavedIssues(accessToken: string, cloudId: string): Promise<Sav
 export async function getPreviousIssues(
   board: Board,
   accessToken: string,
-  cloudId: string
+  cloudId: string,
+  pagination: Pagination
 ): Promise<DoneIssue[]> {
-  const issues = await getIssuesWithTimeSpent(board, accessToken, cloudId);
+  const issues = await getIssuesWithTimeSpent(
+    board,
+    accessToken,
+    cloudId,
+    'AND status=Done ORDER BY resolutiondate DESC',
+    pagination
+  );
+
   const doneIssues = convertToDoneIssues(issues);
+
+  console.log(doneIssues);
 
   const savedIssues = await getSavedIssues(accessToken, cloudId);
   const doneIssuesWithUsed = doneIssues.map((doneIssue) => {

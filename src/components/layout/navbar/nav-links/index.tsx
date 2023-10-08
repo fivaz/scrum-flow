@@ -4,11 +4,12 @@ import {
   boardPages,
   getPageSegment,
 } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
+import type { Route } from 'next';
 
-function getUrl(pathname: string, href: string) {
+function getUrl<T extends string>(pathname: string, href: string): Route<T> | URL {
   const segments = pathname.split('/');
   segments[2] = href;
-  return segments.join('/');
+  return segments.join('/') as Route<T>;
 }
 
 interface NavLinksProps {

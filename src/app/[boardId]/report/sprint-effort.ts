@@ -94,7 +94,7 @@ async function getIssuesAddedBeforeSprintStart(
   accessToken: string,
   cloudId: string
 ): Promise<IssueWithChangeLog[]> {
-  const issues = await getIssuesWithChangelog(boardId, accessToken, cloudId);
+  const issues = await getIssuesWithChangelog(boardId, accessToken, cloudId, '');
   return issues.filter((issue) => wasAddedBeforeSprintStart(issue, sprint));
 }
 

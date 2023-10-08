@@ -34,7 +34,7 @@ function MobileMenuItems({ pageSegment }: MobileMenuItemsProps) {
         <Disclosure.Button
           as={Link}
           key={link.href}
-          href={link.href}
+          href={`/${link.href}`}
           className={classNames(
             pageSegment === link.href
               ? 'bg-gray-900 text-white'

@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { MemberSchema } from '@/lib/member.service';
 import { getApi, validateData } from '@/lib/jira.service';
 import { getBoardConfiguration } from '@/lib/board.service';
-import { ActiveSprint, ClosedSprint } from '@/lib/sprint.service';
+import { ActiveSprint, ClosedSprint, Pagination } from '@/lib/sprint.service';
 import { isAfter, isBefore, parseISO } from 'date-fns';
 
 export const IssueSchema = z.object({
@@ -92,24 +92,6 @@ export async function addEstimationToIssuesWithChangeLog(
   return validateData(z.array(IssueWithChangeLogSchema), issuesWithEstimation);
 }
 
-export async function getIssuesWithChangelog(
-  boardId: number,
-  accessToken: string,
-  cloudId: string
-): Promise<IssueWithChangeLog[]> {
-  const issuesPaginated = await getApi(
-    `/rest/agile/1.0/board/${boardId}/issue`,
-    {
-      expand: 'changelog',
-      jql: 'issuetype=Story OR issuetype=Task',
-    },
-    accessToken,
-    cloudId
-  );
-
-  return await addEstimationToIssuesWithChangeLog(boardId, issuesPaginated, accessToken, cloudId);
-}
-
 export async function getIssuesFromSprintWithChangelog(
   boardId: number,
   sprintId: number,
@@ -127,6 +109,27 @@ export async function getIssuesFromSprintWithChangelog(
   );
 
   return await addEstimationToIssuesWithChangeLog(boardId, issuesPaginated, accessToken, cloudId);
+}
+
+export async function getIssuesWithChangelog(
+  boardId: number,
+  accessToken: string,
+  cloudId: string,
+  jql: string,
+  pagination?: Pagination
+): Promise<IssueWithChangeLog[]> {
+  const issues = await getApi(
+    `/rest/agile/1.0/board/${boardId}/issue`,
+    {
+      expand: 'changelog',
+      jql: `(issuetype=Story OR issuetype=Task) ${jql}`,
+      ...pagination,
+    },
+    accessToken,
+    cloudId
+  );
+
+  return await addEstimationToIssuesWithChangeLog(boardId, issues, accessToken, cloudId);
 }
 
 export function getStatusHistory(
