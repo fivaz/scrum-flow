@@ -16,11 +16,16 @@ export const boardPages: Link[] = [
 
 export function getPageSegment(pathname: string) {
   const segments = pathname.split('/');
-  return segments.pop();
+  return segments[2];
 }
 
 export function getUrl(pathname: string, href: string) {
   const segments = pathname.split('/');
   const boardId = segments[1];
   return `/${boardId}/${href}`;
+}
+
+export function getPageWithoutPagination(href: string): string {
+  const [firstPart] = href.split('/');
+  return firstPart;
 }

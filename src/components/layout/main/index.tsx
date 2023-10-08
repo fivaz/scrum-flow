@@ -2,11 +2,15 @@ import { ReactNode } from 'react';
 import {
   boardPages,
   getPageSegment,
+  getPageWithoutPagination,
 } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 
 function getPageTitle(pathname: string) {
   const pageSegment = getPageSegment(pathname);
-  return boardPages.find((link) => link.href == pageSegment)?.name || 'Dashboard';
+  return (
+    boardPages.find((link) => getPageWithoutPagination(link.href) == pageSegment)?.name ||
+    'Dashboard'
+  );
 }
 
 interface MainProps {

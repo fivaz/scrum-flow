@@ -114,8 +114,6 @@ async function getSavedIssues(
   accessToken: string,
   cloudId: string
 ): Promise<SavedIssue[]> {
-  console.log({ issues: JSON.stringify(doneIssues.map((i) => i.id)) });
-
   const response = await getBackEnd(PATH, accessToken, cloudId, {
     issuesIn: JSON.stringify(doneIssues.map((i) => i.id)),
   });
