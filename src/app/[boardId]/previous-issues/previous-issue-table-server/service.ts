@@ -135,6 +135,10 @@ export async function getPreviousIssues(
     pagination
   );
 
+  if (issues.length === 0) {
+    return { issues: [], total: 0 };
+  }
+
   const doneIssues = convertToDoneIssues(issues);
 
   const savedIssues = await getSavedIssues(doneIssues, accessToken, cloudId);
