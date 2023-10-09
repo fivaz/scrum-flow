@@ -6,8 +6,8 @@ import prisma from '../../../../../prisma/db';
 import { Adapter } from 'next-auth/adapters';
 export default {
   secret: process.env.NEXTAUTH_SECRET,
-  providers: [atlassianProvider],
   adapter: PrismaAdapter(prisma) as Adapter,
+  providers: [atlassianProvider],
   callbacks: {
     async session({ session, user }) {
       session.user.id = user.id;
