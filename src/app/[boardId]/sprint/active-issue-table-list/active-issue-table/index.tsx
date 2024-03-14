@@ -4,7 +4,11 @@ import { formatTimeSpent } from '@/lib/formatters';
 
 interface IssueTableProps {
   label?: string;
-  issues: IssueWithTimeSpent[];
+  issues: Array<
+    Pick<IssueWithTimeSpent, 'id' | 'key' | 'estimation' | 'timeSpent'> & {
+      fields: Pick<IssueWithTimeSpent['fields'], 'summary'>;
+    }
+  >;
   timeSpentLabel?: string;
 }
 

@@ -6,6 +6,10 @@ export const landingPage = '';
 
 export const initPage = 'init';
 
+export const demoPage = '/demo';
+
+export const demoSprintPage = `${demoPage}/sprint`;
+
 export const boardPages: Link[] = [
   { name: 'Sprint actuel', href: 'sprint' },
   { name: 'Rapport des sprints', href: 'report' },

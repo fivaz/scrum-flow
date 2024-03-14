@@ -2,7 +2,7 @@ import { format, parseISO } from 'date-fns';
 import { ActiveSprint } from '@/lib/sprint.service';
 
 interface SprintPanelProps {
-  sprint: ActiveSprint;
+  sprint: Pick<ActiveSprint, 'name' | 'startDate' | 'endDate'>;
 }
 
 export default function SprintPanel({ sprint }: SprintPanelProps) {

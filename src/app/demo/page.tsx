@@ -1,11 +1,12 @@
 import { CalendarIcon, ChartBarIcon, DocumentCheckIcon } from '@heroicons/react/24/outline';
 import LogoType from '@/components/logo-mark';
-import StartButton from '@/app/start-button';
 import { Suspense } from 'react';
-import LoginButton from '@/app/start-button/login-button';
 import Image from 'next/image';
 import UserInfoServer from '@/components/user-info-server';
 import DemoBanner from '@/components/demo-banner';
+import LogoMark from '@/components/logo';
+import Link from 'next/link';
+import { demoSprintPage } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 
 const features = [
   {
@@ -63,9 +64,12 @@ export default function LandingPage() {
                 </p>
                 <div className="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
                   <div className="rounded-md shadow">
-                    <Suspense fallback={<LoginButton />}>
-                      <StartButton />
-                    </Suspense>
+                    <Link
+                      href={demoSprintPage}
+                      className="gap-3 w-full flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700 md:py-4 md:text-lg md:px-10">
+                      <LogoMark fill="#ffffff" className="h-8" />
+                      Aller au Dashboard
+                    </Link>
                   </div>
                 </div>
               </div>

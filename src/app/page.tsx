@@ -5,6 +5,8 @@ import { Suspense } from 'react';
 import LoginButton from '@/app/start-button/login-button';
 import Image from 'next/image';
 import UserInfoServer from '@/components/user-info-server';
+import DemoBanner from '@/components/demo-banner';
+import GoToDemoButton from '@/app/start-button/go-to-demo';
 
 const features = [
   {
@@ -27,9 +29,16 @@ const features = [
   },
 ];
 
-export default function LandingPage() {
+interface LandingPageProps {
+  searchParams: {
+    demo: string | undefined;
+  };
+}
+
+export default function LandingPage({ searchParams }: LandingPageProps) {
   return (
     <>
+      {searchParams.demo && <DemoBanner />}
       <section className="relative bg-white overflow-hidden">
         <div className="relative max-w-7xl mx-auto">
           <div className="absolute pt-6 px-4 top-0 right-0 z-20">
@@ -61,9 +70,13 @@ export default function LandingPage() {
                 </p>
                 <div className="mt-5 sm:mt-8 sm:flex sm:justify-center lg:justify-start">
                   <div className="rounded-md shadow">
-                    <Suspense fallback={<LoginButton />}>
-                      <StartButton />
-                    </Suspense>
+                    {searchParams.demo ? (
+                      <GoToDemoButton />
+                    ) : (
+                      <Suspense fallback={<LoginButton />}>
+                        <StartButton />
+                      </Suspense>
+                    )}
                   </div>
                 </div>
               </div>
