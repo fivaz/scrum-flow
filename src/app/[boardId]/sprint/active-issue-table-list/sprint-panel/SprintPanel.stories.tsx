@@ -17,12 +17,9 @@ type Story = StoryObj<typeof meta>;
 export const Primary: Story = {
   args: {
     sprint: {
-      id: 1,
-      state: 'active',
       name: 'Scrum 1',
       startDate: new Date().toISOString(),
       endDate: new Date().toISOString(),
-      originBoardId: 2,
     },
   },
 };
