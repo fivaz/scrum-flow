@@ -1,4 +1,4 @@
-export type Link = { name: string; href: string; isPublic?: boolean };
+export type Link = { name: string; href: string; isPublic?: boolean; id: string };
 
 export const signInPage = 'api/auth/signin';
 
@@ -11,11 +11,15 @@ export const demoPage = '/demo';
 export const demoSprintPage = `${demoPage}/sprint`;
 
 export const boardPages: Link[] = [
-  { name: 'Sprint actuel', href: 'sprint' },
-  { name: 'Rapport des sprints', href: 'report' },
-  { name: 'Programme de travail', href: 'schedules' },
-  { name: 'Prédiction des sprints', href: 'prediction' },
-  { name: 'Issues précédentes', href: 'previous-issues/page/1' },
+  { name: 'Sprint actuel', href: 'sprint', id: 'tutorial-sprint-nav-link' },
+  { name: 'Rapport des sprints', href: 'report', id: 'tutorial-report-nav-link' },
+  { name: 'Programme de travail', href: 'schedules', id: 'tutorial-schedules-nav-link' },
+  { name: 'Prédiction des sprints', href: 'prediction', id: 'tutorial-prediction-nav-link' },
+  {
+    name: 'Issues précédentes',
+    href: 'previous-issues/page/1',
+    id: 'tutorial-previous-issues-nav-link',
+  },
 ];
 
 export function getPageSegment(pathname: string) {

@@ -1,6 +1,7 @@
 import { IssueWithTimeSpent } from '@/lib/issue/issue.service';
 
 import { formatTimeSpent } from '@/lib/formatters';
+import { timeSpentExampleId } from '@/app/demo/sprint/steps';
 
 interface IssueTableProps {
   label?: string;
@@ -54,7 +55,9 @@ export default function IssueTable({
                         {issue.estimation || <span className={'text-red-500'}>non estimé</span>}
                       </td>
                       <td className="w-3/12 px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-right">
-                        {formatTimeSpent(issue.timeSpent)}
+                        <span id={label === 'Doing' ? timeSpentExampleId : undefined}>
+                          {formatTimeSpent(issue.timeSpent)}
+                        </span>
                       </td>
                     </tr>
                   ))}

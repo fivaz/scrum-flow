@@ -71,7 +71,7 @@ export const demoPreviousSprints = [
           total: 14,
           histories: [],
         },
-        timeSpent: 20 * 60 * 60 * 1000,
+        timeSpent: 30 * 60 * 60 * 1000,
       },
       {
         id: '10007',
@@ -102,7 +102,7 @@ export const demoPreviousSprints = [
           total: 16,
           histories: [],
         },
-        timeSpent: 0.5 * 60 * 60 * 1000,
+        timeSpent: 0.7 * 60 * 60 * 1000,
       },
       {
         id: '10008',
@@ -133,7 +133,7 @@ export const demoPreviousSprints = [
           total: 12,
           histories: [],
         },
-        timeSpent: 5 * 60 * 60 * 1000,
+        timeSpent: 6.5 * 60 * 60 * 1000,
       },
       {
         id: '10009',
@@ -323,7 +323,7 @@ export const demoPreviousSprints = [
           total: 14,
           histories: [],
         },
-        timeSpent: 20 * 60 * 60 * 1000,
+        timeSpent: 30 * 60 * 60 * 1000,
       },
       {
         id: '10007',

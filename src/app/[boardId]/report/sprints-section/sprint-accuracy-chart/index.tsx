@@ -10,6 +10,7 @@ import {
   CategoryScale,
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
+import { sprintChartId } from '@/app/demo/report/steps';
 
 ChartJS.register(LineElement, PointElement, LinearScale, CategoryScale, Tooltip);
 
@@ -115,7 +116,7 @@ export default function SprintAccuracyChart({ sprints }: SprintAccuracyChartProp
   };
 
   return (
-    <div className="p-6 border border-gray-200 rounded-lg shadow">
+    <div id={sprintChartId} className="p-6 border border-gray-200 rounded-lg shadow">
       <h3 className="text-lg leading-6 font-medium text-gray-900">
         Évolution de l&apos;exactitude des estimations lors des sprints
       </h3>

@@ -11,6 +11,7 @@ import {
   ChevronDownIcon,
 } from '@heroicons/react/24/solid';
 import { formatMilliseconds } from '@/lib/formatters';
+import { outlierTimeByPointExampleId, timeByPointExampleId } from '@/app/demo/report/steps';
 
 function getAccuracyIcon(
   id: string,
@@ -98,8 +99,10 @@ export default function IssueTimeSpentByPoint({
   const issueTimeByPoint = getTimeByPoint(issue.timeSpent, issue.estimation);
 
   return (
-    <div className="ms-4 flex gap-2 items-center">
-      {getAccuracyIcon(issue.key, issueTimeByPoint, sprintTimeByPoint)}
+    <div className={`${timeByPointExampleId} ms-4 flex gap-2 items-center`}>
+      <span className={issue.key === 'SCRUM-6' ? outlierTimeByPointExampleId : undefined}>
+        {getAccuracyIcon(issue.key, issueTimeByPoint, sprintTimeByPoint)}
+      </span>
       {formatMilliseconds(issueTimeByPoint)}
     </div>
   );

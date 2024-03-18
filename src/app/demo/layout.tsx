@@ -7,7 +7,6 @@ export default async function DemoDashboardLayout({ children }: { children: Reac
   return (
     <>
       <DemoBanner />
-
       <DashboardLayoutClient
         isDemo={true}
         session={{

@@ -1,6 +1,5 @@
-import SprintPanel from '@/app/[boardId]/sprint/active-issue-table-list/sprint-panel';
 import { addWeeks } from 'date-fns';
-import IssueTable from '@/app/[boardId]/sprint/active-issue-table-list/active-issue-table';
+import DemoSprintPage from '@/app/demo/sprint/DemoSprintPage';
 
 export default async function InitPage() {
   const sprint = {
@@ -89,13 +88,11 @@ export default async function InitPage() {
   ];
 
   return (
-    <>
-      <SprintPanel sprint={sprint} />
-      <div className="flex flex-col gap-6 mt-4">
-        <IssueTable label="To Do" issues={toDoIssues}></IssueTable>
-        <IssueTable label="Doing" issues={doingIssues}></IssueTable>
-        <IssueTable label="Done" issues={doneIssues}></IssueTable>
-      </div>
-    </>
+    <DemoSprintPage
+      sprint={sprint}
+      toDoIssues={toDoIssues}
+      doingIssues={doingIssues}
+      doneIssues={doneIssues}
+    />
   );
 }

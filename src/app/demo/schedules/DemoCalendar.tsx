@@ -10,7 +10,7 @@ import Modal from '@/components/modal';
 import { validateData } from '@/lib/jira.service';
 import { z } from 'zod';
 import { driver } from 'driver.js';
-import { steps } from '@/app/demo/schedules/steps';
+import { steps } from './steps';
 
 interface DemoCalendarProps {
   members: Member[];

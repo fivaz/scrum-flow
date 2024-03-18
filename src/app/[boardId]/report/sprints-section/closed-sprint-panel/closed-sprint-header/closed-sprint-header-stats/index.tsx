@@ -6,6 +6,7 @@ import {
 } from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/closed-sprint-header/closed-sprint-header-stats/service';
 import SprintAccuracyIcon from './sprint-accuracy-icon';
 import { formatMilliseconds } from '@/lib/formatters';
+import { sprintHeaderExampleId } from '@/app/demo/report/steps';
 
 interface ClosedSprintHeaderStatsProps {
   sprint: SprintBreakThrough;
@@ -17,7 +18,7 @@ export default function ClosedSprintHeaderStats({ sprint }: ClosedSprintHeaderSt
   const actualTimeSpent = getSumOfTimeSpent(sprint.actualIssues);
 
   return (
-    <div className="text-right text-sm text-gray-500">
+    <div className={`${sprintHeaderExampleId} text-right text-sm text-gray-500`}>
       <div>
         Story points (réalisé / estimé) :{' '}
         <span className="font-bold">

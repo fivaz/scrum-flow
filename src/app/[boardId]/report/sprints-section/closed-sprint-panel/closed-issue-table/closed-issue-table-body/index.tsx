@@ -8,6 +8,8 @@ import {
 } from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/closed-sprint-header/closed-sprint-header-stats/service';
 import IssueTimeSpentByPoint from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/closed-issue-table/closed-issue-table-body/issue-time-spent-by-point';
 import { getSumOfEstimations } from '@/app/[boardId]/report/sprint-effort';
+import { actualIconUncompletedExampleId } from '@/app/demo/report/steps';
+import classNames from 'classnames';
 
 export type IssueBreakThrough = SprintBreakThrough['actualIssues'][number] & {
   isEstimated: boolean;
@@ -55,7 +57,11 @@ export default function ClosedIssueTableBody({ sprint }: ClosedIssueTableBodyPro
           <td className="w-[5%] ps-3 pe-2 py-3 whitespace-nowrap text-sm text-gray-500 text-center">
             <EstimatedIcon issue={issue} />
           </td>
-          <td className="w-[5%] ps-2 pe-3 py-3 whitespace-nowrap text-sm text-gray-500 text-center">
+          <td
+            className={classNames(
+              { [actualIconUncompletedExampleId]: !issue.isActual },
+              'w-[5%] ps-2 pe-3 py-3 whitespace-nowrap text-sm text-gray-500 text-center'
+            )}>
             <ActualIcon issue={issue} />
           </td>
           <td className="w-[45%] max-w-0 px-3 py-3 whitespace-nowrap text-sm font-medium text-gray-900 capitalize truncate">

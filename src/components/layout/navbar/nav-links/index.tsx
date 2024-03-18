@@ -18,18 +18,19 @@ export default function NavLinks({ pathname, isDemo }: NavLinksProps) {
   return (
     <div className="hidden md:block">
       <div className="ml-10 flex items-baseline space-x-4">
-        {boardPages.map((link) => (
+        {boardPages.map(({ id, href, name }) => (
           <Link
-            key={link.href}
-            href={isDemo ? `${demoPage}/${link.href}` : getUrl(pathname, link.href)}
+            id={id}
+            key={href}
+            href={isDemo ? `${demoPage}/${href}` : getUrl(pathname, href)}
             className={classNames(
-              pageSegment === getPageWithoutPagination(link.href)
+              pageSegment === getPageWithoutPagination(href)
                 ? 'bg-gray-900 text-white'
                 : 'text-gray-300 hover:bg-gray-700 hover:text-white',
               'px-3 py-2 rounded-md text-sm font-medium'
             )}
-            aria-current={pageSegment === link.href ? 'page' : undefined}>
-            {link.name}
+            aria-current={pageSegment === href ? 'page' : undefined}>
+            {name}
           </Link>
         ))}
       </div>
