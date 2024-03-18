@@ -1,6 +1,7 @@
 import { Member } from '@/lib/member.service';
 import ButtonWithLoading from '@/components/button-with-loading';
 import Image from 'next/image';
+import { addScheduleButtonId, memberItemId } from '@/app/demo/schedules/steps';
 
 interface DevListProps {
   members: Member[];
@@ -19,12 +20,15 @@ export default function MembersList({
 }: DevListProps) {
   return (
     <div className="flex flex-col gap-3">
-      <ButtonWithLoading onClick={openForm} disabled={loading}>
+      <ButtonWithLoading id={addScheduleButtonId} onClick={openForm} disabled={loading}>
         Ajouter programme de travail
       </ButtonWithLoading>
       <h2 className="text-lg font-medium text-gray-900">Membres de l&apos;équipe</h2>
-      {members.map((member) => (
-        <div key={member.accountId} className="relative flex items-start">
+      {members.map((member, index) => (
+        <div
+          key={member.accountId}
+          className="relative flex items-start"
+          id={index === 0 ? memberItemId : undefined}>
           <div className="flex items-center gap-3">
             <input
               id={member.accountId}

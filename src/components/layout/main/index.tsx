@@ -4,6 +4,7 @@ import {
   getPageSegment,
   getPageWithoutPagination,
 } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
+import { pageTitleId } from '@/app/demo/lib/steps';
 
 function getPageTitle(pathname: string) {
   const pageSegment = getPageSegment(pathname);
@@ -24,7 +25,9 @@ export default function Main({ pathname, children }: MainProps) {
       <div className="bg-gray-800 pb-32">
         <header className="py-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h1 className="text-3xl font-bold text-white">{getPageTitle(pathname)}</h1>
+            <h1 id={pageTitleId} className="text-3xl font-bold text-white">
+              {getPageTitle(pathname)}
+            </h1>
           </div>
         </header>
       </div>

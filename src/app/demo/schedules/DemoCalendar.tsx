@@ -10,15 +10,7 @@ import Modal from '@/components/modal';
 import { validateData } from '@/lib/jira.service';
 import { z } from 'zod';
 import { driver } from 'driver.js';
-
-const tourOptions = {
-  defaultStepOptions: {
-    cancelIcon: {
-      enabled: true,
-    },
-  },
-  useModalOverlay: true,
-};
+import { steps } from '@/app/demo/schedules/steps';
 
 interface DemoCalendarProps {
   members: Member[];
@@ -34,6 +26,13 @@ export default function DemoCalendar({ members, currentSchedules }: DemoCalendar
   );
   const [showDialog, setShowDialog] = useState(false);
   const [selectedSchedule, setSelectedSchedule] = useState<Schedule | null>(null);
+
+  useEffect(() => {
+    driver({
+      showProgress: true,
+      steps,
+    }).drive();
+  }, []);
 
   useEffect(() => {
     try {
