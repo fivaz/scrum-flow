@@ -1,4 +1,5 @@
 import { pageTitleId } from '@/app/demo/lib/steps';
+import { boardPages } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 
 export const addScheduleButtonId = 'tutorial-add-schedule';
 export const memberItemId = 'tutorial-member-item';
@@ -41,6 +42,13 @@ export const steps = [
       title: 'Membre',
       description:
         'Vous pouvez décocher les autres membres de la liste pour mieux visualiser les programmes',
+    },
+  },
+  {
+    element: `#${boardPages[4].id}`,
+    popover: {
+      title: 'Page issues précedentes',
+      description: 'Entrer ici pour continuer votre tour guidé',
     },
   },
 ];
