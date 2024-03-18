@@ -8,9 +8,14 @@ import NavBar from '@/components/layout/dashboard-layout-server/dashboard-layout
 interface DashboardLayoutClientProps {
   session: Session;
   children: ReactNode;
+  isDemo?: boolean;
 }
 
-export default function DashboardLayoutClient({ session, children }: DashboardLayoutClientProps) {
+export default function DashboardLayoutClient({
+  session,
+  children,
+  isDemo = false,
+}: DashboardLayoutClientProps) {
   // useEffect(() => {
   //   if (session?.error === 'RefreshAccessTokenError') {
   //     // noinspection JSIgnoredPromiseFromCall
@@ -22,7 +27,7 @@ export default function DashboardLayoutClient({ session, children }: DashboardLa
   return (
     <div className="min-h-full">
       <div className="bg-gray-800">
-        <NavBar session={session} pathname={pathname} />
+        <NavBar session={session} pathname={pathname} isDemo={isDemo} />
       </div>
       <Main pathname={pathname}>{children}</Main>
     </div>

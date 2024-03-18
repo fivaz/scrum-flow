@@ -9,9 +9,10 @@ import MobileMenu from '@/components/layout/dashboard-layout-server/dashboard-la
 interface NavBarCoreProps {
   pathname: string;
   session: Session;
+  isDemo: boolean;
 }
 
-export default function NavBar({ session, pathname }: NavBarCoreProps) {
+export default function NavBar({ session, pathname, isDemo }: NavBarCoreProps) {
   return (
     <Disclosure as="nav" className="bg-gray-800">
       {({ open }) => (
@@ -21,7 +22,7 @@ export default function NavBar({ session, pathname }: NavBarCoreProps) {
               <div className="flex items-center justify-between h-16 px-4 sm:px-0">
                 <div className="flex items-center">
                   <NavBarLogo />
-                  <NavLinks pathname={pathname} />
+                  <NavLinks pathname={pathname} isDemo={isDemo} />
                 </div>
 
                 <div className="hidden md:block">
@@ -38,7 +39,7 @@ export default function NavBar({ session, pathname }: NavBarCoreProps) {
           </div>
 
           <Disclosure.Panel className="border-b border-gray-700 md:hidden">
-            <MobileMenu pathname={pathname} session={session} />
+            <MobileMenu pathname={pathname} session={session} isDemo={isDemo} />
           </Disclosure.Panel>
         </>
       )}

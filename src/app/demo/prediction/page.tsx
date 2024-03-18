@@ -1,7 +1,7 @@
 import DemoPredictionBoardClient from '@/app/demo/prediction/DemoPredictionBoardClient';
 import { addWeeks } from 'date-fns';
-import { demoMembers } from '@/app/demo/members';
-import { demoSchedules } from '@/app/demo/schedules';
+import { demoMembers } from '@/app/demo/lib/members';
+import { demoSchedules } from '@/app/demo/lib/schedules';
 import { IssueWithTimeSpent } from '@/lib/issue/issue.service';
 
 export default async function InitPage() {

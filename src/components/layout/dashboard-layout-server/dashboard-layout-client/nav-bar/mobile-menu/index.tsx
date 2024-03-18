@@ -9,17 +9,19 @@ import {
   boardPages,
   getPageSegment,
   getUrl,
+  demoPage,
 } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 
 interface MobileMenuProps {
   pathname: string;
   session: Session | null;
+  isDemo: boolean;
 }
 // Mobile menu
-export default function MobileMenu({ pathname, session }: MobileMenuProps) {
+export default function MobileMenu({ pathname, session, isDemo }: MobileMenuProps) {
   return (
     <>
-      <MobileMenuItems pathname={pathname} />
+      <MobileMenuItems pathname={pathname} isDemo={isDemo} />
       <MobileUserInfo session={session} />
     </>
   );
@@ -27,9 +29,10 @@ export default function MobileMenu({ pathname, session }: MobileMenuProps) {
 
 interface MobileMenuItemsProps {
   pathname: string;
+  isDemo: boolean;
 }
 
-function MobileMenuItems({ pathname }: MobileMenuItemsProps) {
+function MobileMenuItems({ pathname, isDemo }: MobileMenuItemsProps) {
   const pageSegment = getPageSegment(pathname);
 
   return (
@@ -38,7 +41,7 @@ function MobileMenuItems({ pathname }: MobileMenuItemsProps) {
         <Disclosure.Button
           as={Link}
           key={link.href}
-          href={getUrl(pathname, link.href)}
+          href={isDemo ? `${demoPage}/${link.href}` : getUrl(pathname, link.href)}
           className={classNames(
             pageSegment === link.href
               ? 'bg-gray-900 text-white'

@@ -18,11 +18,13 @@ type Story = StoryObj<typeof meta>;
 export const Home: Story = {
   args: {
     pathname: boardPages[0].href,
+    isDemo: false,
   },
 };
 
 export const Other: Story = {
   args: {
     pathname: boardPages[1].href,
+    isDemo: false,
   },
 };

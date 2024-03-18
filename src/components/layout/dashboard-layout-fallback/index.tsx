@@ -8,7 +8,7 @@ export default function DashboardLayoutFallback({}: DashBoardLayoutFallbackProps
   return (
     <div className="min-h-full">
       <div className="bg-gray-800">
-        <NavBarSkeleton></NavBarSkeleton>
+        <NavBarSkeleton isDemo={false}></NavBarSkeleton>
       </div>
       <Main pathname="">
         <Loading className="h-96" />

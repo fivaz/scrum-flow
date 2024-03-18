@@ -28,8 +28,9 @@ export default function DemoBanner({}: EmptyStateProps) {
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <p className="text-sm leading-6 text-gray-900">
           <strong className="font-semibold">
-            Vous utilisez l&apos;application en mode démo, cliquez ici pour utiliser
-            l&apos;application normalement avec votre compte Jira
+            Vous explorez l&apos;application en mode{' '}
+            <span className="font-bold text-base">démo</span>. Après votre tour cliquez ici pour
+            vous connecter avec votre compte Jira
           </strong>
         </p>
         <a

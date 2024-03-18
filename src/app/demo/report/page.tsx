@@ -1,6 +1,6 @@
 import ClosedSprintPanel from '@/app/[boardId]/report/sprints-section/closed-sprint-panel';
 import SprintAccuracyChart from '@/app/[boardId]/report/sprints-section/sprint-accuracy-chart';
-import { demoPreviousSprints } from '@/app/demo/previous-sprints';
+import { demoPreviousSprints } from '@/app/demo/lib/previous-sprints';
 
 export default async function InitPage() {
   return (

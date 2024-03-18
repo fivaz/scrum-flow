@@ -3,9 +3,11 @@ import NavLinks from '../../navbar/nav-links';
 import UserInfoSkeleton from './user-info-skeleton';
 import MobileMenuButton from '../../navbar/mobile-menu-button';
 
-interface NavBarSkeletonProps {}
+interface NavBarSkeletonProps {
+  isDemo: boolean;
+}
 
-export default function NavBarSkeleton({}: NavBarSkeletonProps) {
+export default function NavBarSkeleton({ isDemo }: NavBarSkeletonProps) {
   return (
     <nav className="bg-gray-800">
       <>
@@ -14,7 +16,7 @@ export default function NavBarSkeleton({}: NavBarSkeletonProps) {
             <div className="flex items-center justify-between h-16 px-4 sm:px-0">
               <div className="flex items-center">
                 <NavBarLogo />
-                <NavLinks pathname="" />
+                <NavLinks pathname="" isDemo={isDemo} />
               </div>
               <UserInfoSkeleton />
               <div className="-mr-2 flex md:hidden">

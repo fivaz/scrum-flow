@@ -9,6 +9,16 @@ import ScheduleForm from '@/app/[boardId]/schedules/calendar/schedule-form';
 import Modal from '@/components/modal';
 import { validateData } from '@/lib/jira.service';
 import { z } from 'zod';
+import { driver } from 'driver.js';
+
+const tourOptions = {
+  defaultStepOptions: {
+    cancelIcon: {
+      enabled: true,
+    },
+  },
+  useModalOverlay: true,
+};
 
 interface DemoCalendarProps {
   members: Member[];

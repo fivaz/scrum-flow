@@ -20,7 +20,7 @@ type Story = StoryObj<typeof meta>;
 function MobileMenuWrapper() {
   return (
     <Disclosure as="div">
-      <MobileMenu pathname={boardPages[1].href} session={seedSession}></MobileMenu>
+      <MobileMenu pathname={boardPages[1].href} session={seedSession} isDemo={false}></MobileMenu>
 
       <Disclosure.Panel as="ul">
         <li>HTML</li>
@@ -34,6 +34,7 @@ export const LoggedIn: Story = {
   args: {
     pathname: boardPages[1].href,
     session: seedSession,
+    isDemo: false,
   },
   render: () => <MobileMenuWrapper />,
 };

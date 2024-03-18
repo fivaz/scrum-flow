@@ -19,5 +19,6 @@ export const Primary: Story = {
   args: {
     session: seedSession,
     pathname: '',
+    isDemo: false,
   },
 };

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import classNames from 'classnames';
 import {
   boardPages,
+  demoPage,
   getPageSegment,
   getPageWithoutPagination,
   getUrl,
@@ -9,16 +10,18 @@ import {
 
 interface NavLinksProps {
   pathname: string;
+  isDemo: boolean;
 }
-export default function NavLinks({ pathname }: NavLinksProps) {
+export default function NavLinks({ pathname, isDemo }: NavLinksProps) {
   const pageSegment = getPageSegment(pathname);
+
   return (
     <div className="hidden md:block">
       <div className="ml-10 flex items-baseline space-x-4">
         {boardPages.map((link) => (
           <Link
             key={link.href}
-            href={getUrl(pathname, link.href)}
+            href={isDemo ? `${demoPage}/${link.href}` : getUrl(pathname, link.href)}
             className={classNames(
               pageSegment === getPageWithoutPagination(link.href)
                 ? 'bg-gray-900 text-white'
