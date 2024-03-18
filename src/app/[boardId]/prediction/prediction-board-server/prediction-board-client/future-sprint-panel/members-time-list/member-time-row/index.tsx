@@ -1,6 +1,7 @@
 import { Member } from '@/lib/member.service';
 import Image from 'next/image';
 import { formatTimeAvailable } from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/future-sprint-panel/members-time-list';
+import { teamItemCheckBoxExampleId } from '@/app/demo/prediction/steps';
 
 interface MemberTimeRowProps {
   member: Member;
@@ -24,7 +25,7 @@ export default function MemberTimeRow({
             id={member.accountId}
             checked={selectedMemberIds.includes(member.accountId)}
             onChange={() => handleMemberSelect(member.accountId)}
-            className="h-4 w-4 border-gray-300 rounded text-indigo-600 focus:ring-indigo-500"
+            className={`${teamItemCheckBoxExampleId} h-4 w-4 border-gray-300 rounded text-indigo-600 focus:ring-indigo-500`}
           />
           <Image
             className="h-8 w-8 rounded-full"

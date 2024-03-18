@@ -5,6 +5,7 @@ import MemberTimeRow from '@/app/[boardId]/prediction/prediction-board-server/pr
 
 import { ReactNode } from 'react';
 import { formatMilliseconds } from '@/lib/formatters';
+import { teamTimeId } from '@/app/demo/prediction/steps';
 
 export function formatTimeAvailable(time: number): ReactNode {
   if (time < 0) {
@@ -30,14 +31,14 @@ export default function MembersTimeList({
   totalAvailableTime,
 }: MembersTimeListProps) {
   return (
-    <Disclosure>
+    <Disclosure defaultOpen={true}>
       {({ open }) => (
         <div>
           <Disclosure.Button className="flex w-full justify-between items-center rounded-lg bg-gray-100 px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-200 focus:outline-none focus-visible:ring focus-visible:ring-gray-500 focus-visible:ring-opacity-75">
             <h3 className="text-lg leading-6 font-medium text-gray-700">Équipe</h3>
 
             <div className="flex gap-5">
-              <div>
+              <div id={teamTimeId}>
                 temps disponible de l&apos;équipe: {formatTimeAvailable(totalAvailableTime)}
               </div>
               <ChevronUpIcon className={`${open ? 'rotate-180 transform' : ''} h-5 w-5`} />

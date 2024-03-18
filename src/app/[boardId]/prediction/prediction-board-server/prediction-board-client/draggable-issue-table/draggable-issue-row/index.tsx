@@ -1,6 +1,7 @@
 import { formatTimeSpent } from '@/lib/formatters';
 import { IssueWithTimeSpent } from '@/lib/issue/issue.service';
 import { useDrag } from 'react-dnd';
+import { issuePredictedTimeExampleId } from '@/app/demo/prediction/steps';
 
 interface DraggableIssueRowProps {
   issue: IssueWithTimeSpent;
@@ -25,7 +26,7 @@ export default function DraggableIssueRow({ issue }: DraggableIssueRowProps) {
         {issue.estimation || <span className={'text-red-500'}>non estimé</span>}
       </td>
       <td className="w-3/12 px-6 py-4 whitespace-nowrap text-sm text-gray-500 text-right">
-        {formatTimeSpent(issue.timeSpent)}
+        <span className={issuePredictedTimeExampleId}>{formatTimeSpent(issue.timeSpent)}</span>
       </td>
     </tr>
   );

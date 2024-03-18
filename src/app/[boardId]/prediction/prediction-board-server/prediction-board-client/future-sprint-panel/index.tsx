@@ -14,6 +14,7 @@ import {
 } from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/future-sprint-panel/members-time-list/service';
 import classNames from 'classnames';
 import { handleMemberSelect } from '@/app/[boardId]/schedules/calendar/service';
+import { nextSprintEstimatedTimeId } from '@/app/demo/prediction/steps';
 
 function formatDate(dateISO?: string): ReactNode {
   if (!dateISO) {
@@ -71,7 +72,9 @@ export default function FutureSprintPanel({
           </div>
           <div>
             Temps nécessaire estimé:{' '}
-            <span className={classNames({ 'text-red-500': necessaryTime > totalAvailableTime })}>
+            <span
+              id={nextSprintEstimatedTimeId}
+              className={classNames({ 'text-red-500': necessaryTime > totalAvailableTime })}>
               {formatMilliseconds(necessaryTime)}
             </span>
           </div>

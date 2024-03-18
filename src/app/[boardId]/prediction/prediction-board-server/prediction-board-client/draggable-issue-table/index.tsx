@@ -1,6 +1,7 @@
 import { IssueWithTimeSpent } from '@/lib/issue/issue.service';
 import DraggableIssueRow from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/draggable-issue-table/draggable-issue-row';
 import { useDrop } from 'react-dnd';
+import { newSprintBoardId } from '@/app/demo/prediction/steps';
 
 interface DraggableIssueTableProps {
   issues: IssueWithTimeSpent[];
@@ -22,7 +23,9 @@ export default function DraggableIssueTable({
   );
 
   return (
-    <div className="p-6 border border-gray-200 rounded-lg shadow bg-gray-100">
+    <div
+      id={label === 'Nouveau Sprint' ? newSprintBoardId : undefined}
+      className="p-6 border border-gray-200 rounded-lg shadow bg-gray-100">
       {label && <h3 className="text-lg leading-6 font-medium text-gray-900 mb-2">{label}</h3>}
       <div className="flex flex-col">
         <div className="-my-2 overflow-x-auto sm:-mx-6 lg:-mx-8">

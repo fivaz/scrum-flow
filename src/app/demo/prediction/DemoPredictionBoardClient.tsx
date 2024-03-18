@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { IssueWithTimeSpent } from '@/lib/issue/issue.service';
 import { Sprint } from '@/lib/sprint.service';
 import { HTML5Backend } from 'react-dnd-html5-backend';
@@ -9,6 +9,8 @@ import DraggableIssueTable from '@/app/[boardId]/prediction/prediction-board-ser
 import FutureSprintPanel from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/future-sprint-panel';
 import { Schedule } from '@/lib/schedule.service';
 import { Member } from '@/lib/member.service';
+import { driver } from 'driver.js';
+import { steps } from './steps';
 
 interface DemoPredictionBoardClientProps {
   sprint: Sprint;
@@ -31,6 +33,13 @@ export default function DemoPredictionBoardClient({
   const [futureSprintIssues, setFutureSprintIssues] = useState<IssueWithTimeSpent[]>(
     futureSprintIssuesWithPrediction
   );
+
+  useEffect(() => {
+    driver({
+      showProgress: true,
+      steps,
+    }).drive();
+  }, []);
 
   const moveIssue = useCallback(
     async (id: string, listName: string) => {
