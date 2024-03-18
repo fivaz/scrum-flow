@@ -12,7 +12,7 @@ export const steps = [
     element: `#${pageTitleId}`,
     popover: {
       title:
-        'Dans cette page vous pouvez analyser les anciens sprints de votre équipe et trouver des tendences',
+        'Sur cette page, vous pouvez analyser les anciens sprints de votre équipe et identifier des tendances.',
     },
   },
   {
@@ -20,14 +20,15 @@ export const steps = [
     popover: {
       title: "Graphique d'évolution des estimations",
       description:
-        "Ici vous pouvez observer l'exactitude des estimations des votre équipe durante les sprints précedents",
+        "Ici, vous pouvez observer l'exactitude des estimations de votre équipe lors des sprints précédents.",
     },
   },
   {
     element: `.${sprintHeaderExampleId}`,
     popover: {
-      title: 'Overview du sprint',
-      description: 'Les informations plus pertinente de la qualité du sprint sont ici',
+      title: 'Aperçu du sprint',
+      description:
+        'Les informations les plus pertinentes sur la qualité du sprint sont disponibles ici.',
     },
   },
   {
@@ -35,7 +36,7 @@ export const steps = [
     popover: {
       title: 'Temps par story points',
       description:
-        'Vous pouvez voir le correspondant en temps pour chaque story point donné à cette tâche et si cela est proche de la moyenne du sprint',
+        "Vous pouvez voir le temps correspondant à chaque story point donné à cette tâche et vérifier s'il est proche de la moyenne du sprint.",
     },
   },
   {
@@ -43,20 +44,20 @@ export const steps = [
     popover: {
       title: 'Détecter des valeurs aberrantes',
       description:
-        'Grâce à un support visuel, vous pouvez aisément identifier quelles estimations ont été supérieures ou inférieures à la moyenne',
+        'Grâce à un support visuel, vous pouvez facilement identifier quelles estimations ont été supérieures ou inférieures à la moyenne.',
     },
   },
   {
     element: `.${actualIconUncompletedExampleId}`,
     popover: {
-      title: 'Identifier les tâches non-terminées',
+      title: 'Identifier les tâches non terminées',
     },
   },
   {
     element: `#${boardPages[2].id}`,
     popover: {
       title: 'Programme de travail',
-      description: 'Entrer ici pour continuer votre tour guidé',
+      description: 'Cliquez ici pour continuer votre tour guidé.',
     },
   },
 ];

@@ -9,28 +9,29 @@ export const steps = [
     element: `#${currentSprintId}`,
     popover: {
       title: 'Sprint actuel',
-      description: 'Dans cette page vous accompagnez le suivit du sprint actuel',
+      description: 'Sur cette page, vous suivez le sprint en cours.',
     },
   },
   {
     element: `#${currentSprintIssues}`,
     popover: {
       title: 'Issues',
-      description: 'Vous avez les issues actuelle de votre sprint importé ici automatiquement',
+      description:
+        'Vous trouverez ici les issues actuelles de votre sprint importées automatiquement.',
     },
   },
   {
     element: `#${timeSpentExampleId}`,
     popover: {
       title: 'Temps passé',
-      description: "Vous pouvez voir le temps que l'équipe a déjà passé sur chaque tâche du sprint",
+      description: "Vous pouvez voir le temps déjà passé par l'équipe sur chaque tâche du sprint.",
     },
   },
   {
     element: `#${boardPages[1].id}`,
     popover: {
       title: 'Page rapport des sprints',
-      description: 'Entrer ici pour continuer votre tour guidé',
+      description: 'Cliquez ici pour continuer votre tour guidé.',
     },
   },
 ];

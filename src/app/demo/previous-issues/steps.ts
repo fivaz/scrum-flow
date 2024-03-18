@@ -13,7 +13,7 @@ export const steps = [
     element: `#${pageTitleId}`,
     popover: {
       title:
-        'Dans cette page vous pouvez voir vos anciennes tâches et le temps passé pour les terminer',
+        'Sur cette page vous pouvez voir vos anciennes tâches et le temps passé pour les terminer',
       description:
         'Vos tâches réalisées seront utilisées pour entraîner un modèle de Machine Learning pour prédire le temps de vos tâches futurs',
     },
@@ -64,7 +64,7 @@ export const steps = [
     element: `#${boardPages[3].id}`,
     popover: {
       title: 'Prédiction des sprints',
-      description: 'Entrer ici pour continuer votre tour guidé',
+      description: 'Cliquez ici pour continuer votre tour guidé',
     },
   },
 ];

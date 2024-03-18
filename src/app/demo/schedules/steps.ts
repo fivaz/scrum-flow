@@ -9,16 +9,16 @@ export const steps = [
     element: `#${pageTitleId}`,
     popover: {
       title:
-        'Dans cette page vous pouvez entrez le programme de travail des membres de votre équipe Scrum',
+        'Sur cette page, vous pouvez entrer le programme de travail des membres de votre équipe Scrum.',
       description:
-        'Cette information sera utilisée pour définir définir le réel temps passé sur chaque tâche, ainsi que la capacité de votre équipe pour les prochains sprints',
+        'Cette information sera utilisée pour définir le temps réellement passé sur chaque tâche, ainsi que la capacité de votre équipe pour les prochains sprints.',
     },
   },
   {
     element: `#${addScheduleButtonId}`,
     popover: {
-      title: 'Ajouter programme de travail',
-      description: 'Vous pouvez ajouter un nouveau programme de travail ici',
+      title: 'Ajouter un programme de travail',
+      description: 'Vous pouvez ajouter un nouveau programme de travail ici.',
     },
   },
   {
@@ -26,14 +26,14 @@ export const steps = [
     popover: {
       title: 'Programme de travail',
       description:
-        "Votre programme de travail apparaitra ici, vous pouvez cliquer dessus pour l'éditer ou le supprimer",
+        "Votre programme de travail apparaîtra ici. Vous pouvez cliquer dessus pour l'éditer ou le supprimer.",
     },
   },
   {
     element: `.fc-dayGridMonth-button`,
     popover: {
       title: 'Mode de vue',
-      description: 'Vous pouvez changer le mode de vue du calendrier',
+      description: 'Vous pouvez changer le mode de vue du calendrier.',
     },
   },
   {
@@ -41,14 +41,14 @@ export const steps = [
     popover: {
       title: 'Membre',
       description:
-        'Vous pouvez décocher les autres membres de la liste pour mieux visualiser les programmes',
+        'Vous pouvez décocher les autres membres de la liste pour mieux visualiser les programmes.',
     },
   },
   {
     element: `#${boardPages[4].id}`,
     popover: {
-      title: 'Page issues précedentes',
-      description: 'Entrer ici pour continuer votre tour guidé',
+      title: 'Page Issues précédentes',
+      description: 'Cliquez ici pour continuer votre tour guidé.',
     },
   },
 ];
