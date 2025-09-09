@@ -4,11 +4,10 @@ import { getCurrentBoard } from '@/lib/board.service';
 import EmptyState from '@/components/empty-state';
 import PreviousIssueTableServer from '@/app/[boardId]/previous-issues/previous-issue-table-server';
 import Reload from '@/components/error/reload';
-import { getServerSession } from 'next-auth/next';
-import authOptions from '@/app/api/auth/[...nextauth]/auth-options';
 import BoardSelectorServer from '@/components/board-selector-server';
 import { redirect } from 'next/navigation';
 import { boardPages } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
+import { auth } from '@/auth';
 
 interface PreviousIssuesPageProps {
   searchParams: Promise<{
@@ -29,7 +28,7 @@ export default async function PreviousIssuesPage(props: PreviousIssuesPageProps)
   }
 
   try {
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     if (!session) {
       return;
     }

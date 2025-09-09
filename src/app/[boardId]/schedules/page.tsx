@@ -3,8 +3,7 @@ import Calendar from '@/app/[boardId]/schedules/calendar';
 import { getMembers } from '@/lib/member.service';
 import { getAuthData } from '@/lib/jira.service';
 import Reload from '@/components/error/reload';
-import { getServerSession } from 'next-auth/next';
-import authOptions from '@/app/api/auth/[...nextauth]/auth-options';
+import { auth } from '@/auth';
 
 interface ActiveSprintPageProps {
   searchParams: Promise<{
@@ -18,7 +17,7 @@ interface ActiveSprintPageProps {
 export default async function SchedulesPage(props: ActiveSprintPageProps) {
   const searchParams = await props.searchParams;
   try {
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     if (!session) {
       return;
     }

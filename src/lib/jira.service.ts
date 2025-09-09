@@ -2,8 +2,8 @@ import { z } from 'zod';
 import { UnauthorizedError } from '@/lib/UnauthorizedError';
 import { redirect } from 'next/navigation';
 import { Session } from 'next-auth';
-import { getServerSession } from 'next-auth/next';
-import authOptions from '@/app/api/auth/[...nextauth]/auth-options';
+import { auth } from '@/auth';
+
 import { getAccessToken } from '@/lib/account';
 import { signInPage } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 // This type can be anything except a Promise or a Function
@@ -57,7 +57,7 @@ export async function getAuthData(session: Session | null) {
 }
 
 export async function getAuthDataServer() {
-  const session = await getServerSession(authOptions);
+  const session = await auth();
   return getAuthData(session);
 }
 
