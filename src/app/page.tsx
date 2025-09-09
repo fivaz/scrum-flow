@@ -30,12 +30,13 @@ const features = [
 ];
 
 interface LandingPageProps {
-  searchParams: {
+  searchParams: Promise<{
     demo: string | undefined;
-  };
+  }>;
 }
 
-export default function LandingPage({ searchParams }: LandingPageProps) {
+export default async function LandingPage(props: LandingPageProps) {
+  const searchParams = await props.searchParams;
   return (
     <>
       {searchParams.demo && <DemoBanner />}

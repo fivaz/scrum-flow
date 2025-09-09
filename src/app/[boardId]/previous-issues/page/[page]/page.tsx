@@ -11,19 +11,18 @@ import { redirect } from 'next/navigation';
 import { boardPages } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 
 interface PreviousIssuesPageProps {
-  searchParams: {
+  searchParams: Promise<{
     attempt: string | undefined;
-  };
-  params: {
+  }>;
+  params: Promise<{
     boardId: string;
     page: string;
-  };
+  }>;
 }
 
-export default async function PreviousIssuesPage({
-  params,
-  searchParams,
-}: PreviousIssuesPageProps) {
+export default async function PreviousIssuesPage(props: PreviousIssuesPageProps) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const pageNumber = Number(params.page);
   if (isNaN(pageNumber) || pageNumber === 0) {
     redirect(`/${params.boardId}/${boardPages[4].href}`);

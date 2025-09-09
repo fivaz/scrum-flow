@@ -11,14 +11,16 @@ import BoardSelectorServer from '@/components/board-selector-server';
 import Reload from '@/components/error/reload';
 
 interface ActiveSprintPageProps {
-  searchParams: {
+  searchParams: Promise<{
     attempt: string | undefined;
-  };
-  params: {
+  }>;
+  params: Promise<{
     boardId: string | undefined;
-  };
+  }>;
 }
-export default async function ActiveSprintPage({ params, searchParams }: ActiveSprintPageProps) {
+export default async function ActiveSprintPage(props: ActiveSprintPageProps) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   try {
     const { accessToken, cloudId } = await getAuthDataServer();
 

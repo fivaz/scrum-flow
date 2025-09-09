@@ -10,15 +10,17 @@ import authOptions from '@/app/api/auth/[...nextauth]/auth-options';
 import BoardSelectorServer from '@/components/board-selector-server';
 
 interface PredictionPageProps {
-  searchParams: {
+  searchParams: Promise<{
     attempt: string | undefined;
-  };
-  params: {
+  }>;
+  params: Promise<{
     boardId: string | undefined;
-  };
+  }>;
 }
 
-export default async function PredictionPage({ params, searchParams }: PredictionPageProps) {
+export default async function PredictionPage(props: PredictionPageProps) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   try {
     const session = await getServerSession(authOptions);
     if (!session) {

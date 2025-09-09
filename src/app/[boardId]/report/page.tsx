@@ -9,15 +9,17 @@ import AlertForSchedulesServer from '@/components/alert-for-schedules-server';
 import BoardSelectorServer from '@/components/board-selector-server';
 
 interface PreviousSprintPageProps {
-  searchParams: {
+  searchParams: Promise<{
     attempt: string | undefined;
-  };
-  params: {
+  }>;
+  params: Promise<{
     boardId: string | undefined;
-  };
+  }>;
 }
 
-export default async function SprintReportPage({ params, searchParams }: PreviousSprintPageProps) {
+export default async function SprintReportPage(props: PreviousSprintPageProps) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   try {
     const { accessToken, cloudId } = await getAuthDataServer();
 

@@ -8,12 +8,12 @@ interface SelectProps {
   label: string;
   value: string | number;
   onChange: (_value: string | number) => void;
-  children: ReactElement[] | ReactElement;
+  children: ReactElement<any>[] | ReactElement<any>;
   disabled?: boolean;
   placeholder?: string;
 }
 
-function getMapValue(children: ReactElement[] | ReactElement): Map<string | number, ReactNode> {
+function getMapValue(children: ReactElement<any>[] | ReactElement<any>): Map<string | number, ReactNode> {
   if (!Array.isArray(children) && children.type === Fragment) {
     return getMapValue(children.props.children);
   } else {

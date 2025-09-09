@@ -7,15 +7,16 @@ import { getServerSession } from 'next-auth/next';
 import authOptions from '@/app/api/auth/[...nextauth]/auth-options';
 
 interface ActiveSprintPageProps {
-  searchParams: {
+  searchParams: Promise<{
     attempt: string | undefined;
-  };
-  params: {
+  }>;
+  params: Promise<{
     boardId: string | undefined;
-  };
+  }>;
 }
 
-export default async function SchedulesPage({ searchParams }: ActiveSprintPageProps) {
+export default async function SchedulesPage(props: ActiveSprintPageProps) {
+  const searchParams = await props.searchParams;
   try {
     const session = await getServerSession(authOptions);
     if (!session) {
