@@ -1,18 +1,14 @@
 import { Suspense } from 'react';
-import { getAuthData } from '@/lib/jira.service';
+import { getAuthData, getAuthDataServer } from '@/lib/jira.service';
 import { getCurrentBoard } from '@/lib/board.service';
 import EmptyState from '@/components/empty-state';
 import PreviousIssueTableServer from '@/app/[boardId]/previous-issues/previous-issue-table-server';
-import Reload from '@/components/error/reload';
 import BoardSelectorServer from '@/components/board-selector-server';
 import { redirect } from 'next/navigation';
 import { boardPages } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 import { auth } from '@/auth';
 
 interface PreviousIssuesPageProps {
-  searchParams: Promise<{
-    attempt: string | undefined;
-  }>;
   params: Promise<{
     boardId: string;
     page: string;
@@ -20,47 +16,37 @@ interface PreviousIssuesPageProps {
 }
 
 export default async function PreviousIssuesPage(props: PreviousIssuesPageProps) {
-  const searchParams = await props.searchParams;
   const params = await props.params;
   const pageNumber = Number(params.page);
   if (isNaN(pageNumber) || pageNumber === 0) {
     redirect(`/${params.boardId}/${boardPages[4].href}`);
   }
 
-  try {
-    const session = await auth();
-    if (!session) {
-      return;
-    }
-    const { accessToken, cloudId } = await getAuthData(session);
+  const { accessToken, cloudId } = await getAuthDataServer();
 
-    const board = await getCurrentBoard(params.boardId, accessToken, cloudId);
+  const board = await getCurrentBoard(params.boardId, accessToken, cloudId);
 
-    if (!board) {
-      return (
-        <EmptyState
-          title="Aucun Board trouvé"
-          description="Vous n'avez pas encore créé un board de type Scrum sur votre projet Jira"
-        />
-      );
-    }
-
+  if (!board) {
     return (
-      <>
-        <PreviousIssueTableServer
-          board={board}
-          accessToken={accessToken}
-          cloudId={cloudId}
-          session={session}
-          page={Number(params.page)}
-        />
-
-        <Suspense fallback={<></>}>
-          <BoardSelectorServer accessToken={accessToken} cloudId={cloudId} currentBoard={board} />
-        </Suspense>
-      </>
+      <EmptyState
+        title="Aucun Board trouvé"
+        description="Vous n'avez pas encore créé un board de type Scrum sur votre projet Jira"
+      />
     );
-  } catch (error) {
-    return <Reload attempt={searchParams.attempt} />;
   }
+
+  return (
+    <>
+      <PreviousIssueTableServer
+        board={board}
+        accessToken={accessToken}
+        cloudId={cloudId}
+        page={Number(params.page)}
+      />
+
+      <Suspense fallback={<></>}>
+        <BoardSelectorServer accessToken={accessToken} cloudId={cloudId} currentBoard={board} />
+      </Suspense>
+    </>
+  );
 }
