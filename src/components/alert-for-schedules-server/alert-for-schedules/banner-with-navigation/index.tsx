@@ -23,12 +23,12 @@ export default function BannerWithNavigation({ children, path, linkMessage }: Ba
                 <span className="hidden md:inline">{children}</span>
               </p>
             </div>
-            <div className="order-3 mt-2 flex-shrink-0 w-full sm:order-2 sm:mt-0 sm:w-auto">
+            <div className="order-3 mt-2 shrink-0 w-full sm:order-2 sm:mt-0 sm:w-auto">
               <Link href={path} className="text-white font-bold underline">
                 {linkMessage} <span aria-hidden="true">&rarr;</span>
               </Link>
             </div>
-            <div className="order-2 flex-shrink-0 sm:order-3 sm:ml-2">
+            <div className="order-2 shrink-0 sm:order-3 sm:ml-2">
               <button
                 type="button"
                 className="-mr-1 flex p-2 rounded-md hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-white">

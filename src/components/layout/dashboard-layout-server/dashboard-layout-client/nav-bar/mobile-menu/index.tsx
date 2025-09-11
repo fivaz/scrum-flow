@@ -64,7 +64,7 @@ function MobileUserInfo({ session }: MobileUserInfoProps) {
   return (
     <div className="pt-4 pb-3 border-t border-gray-700">
       <div className="flex items-center px-5">
-        <div className="flex-shrink-0">
+        <div className="shrink-0">
           <Image
             className="h-10 w-10 rounded-full"
             src={session?.user?.image || '/default-user-picture.png'}

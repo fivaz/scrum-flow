@@ -33,7 +33,7 @@ export const Primary: Story = {
               <Image
                 src={board.location.avatarURI}
                 alt="member"
-                className="flex-shrink-0 h-6 w-6 rounded-full"
+                className="shrink-0 h-6 w-6 rounded-full"
                 width={24}
                 height={24}
               />

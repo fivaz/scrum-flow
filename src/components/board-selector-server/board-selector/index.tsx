@@ -42,7 +42,7 @@ export default function BoardSelector({ currentBoard, boards }: BoardSelectorPro
                       <Image
                         src={currentBoard.location.avatarURI}
                         alt="board logo"
-                        className="flex-shrink-0 h-6 w-6 rounded-full"
+                        className="shrink-0 h-6 w-6 rounded-full"
                         width={24}
                         height={24}
                       />
@@ -76,7 +76,7 @@ export default function BoardSelector({ currentBoard, boards }: BoardSelectorPro
                                 <Image
                                   src={board.location.avatarURI}
                                   alt="board logo"
-                                  className="flex-shrink-0 h-6 w-6 rounded-full"
+                                  className="shrink-0 h-6 w-6 rounded-full"
                                   width={24}
                                   height={24}
                                 />

@@ -52,7 +52,7 @@ export default async function LandingPage(props: LandingPageProps) {
               <nav
                 className="relative flex items-center sm:h-10 lg:justify-start"
                 aria-label="Global">
-                <div className="flex items-center justify-between flex-grow flex-shrink-0 lg:flex-grow-0">
+                <div className="flex items-center justify-between grow shrink-0 lg:grow-0">
                   <LogoType className="text-3xl sm:h-10" />
                 </div>
               </nav>
