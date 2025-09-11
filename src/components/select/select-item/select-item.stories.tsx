@@ -1,8 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 import SelectItem from './index';
 
-import { Story } from '@storybook/blocks';
 import { seedBoards } from '@/seeds/board';
 import Select from '@/components/select';
 import Image from 'next/image';

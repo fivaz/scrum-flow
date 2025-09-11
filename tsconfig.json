@@ -37,10 +37,6 @@
   ],
   "exclude": [
     "node_modules",
-    // Exclude the entire src/seeds directory and its contents
-    "src/seeds",
-    // Exclude any .stories.tsx files (glob pattern matches anywhere)
-    "**/*.stories.tsx",
     "**/*.test.ts"
     // Default exclusions (add if not present)
   ]

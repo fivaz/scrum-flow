@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 import Modal from '.';
 import ScheduleForm from '@/app/[boardId]/schedules/calendar/schedule-form';

@@ -13,7 +13,7 @@ export const seedToDoIssues: IssueWithTimeSpent[] = [
           created: '',
           items: [
             {
-              toString: '',
+              toString: '' as string & (() => string),
               field: '',
               from: 'string',
               fromString: '',
@@ -66,7 +66,7 @@ export const seedToDoIssues: IssueWithTimeSpent[] = [
           created: '',
           items: [
             {
-              toString: '',
+              toString: '' as string & (() => string),
               field: '',
               from: 'string',
               fromString: '',
@@ -119,7 +119,7 @@ export const seedToDoIssues: IssueWithTimeSpent[] = [
           created: '',
           items: [
             {
-              toString: '',
+              toString: '' as string & (() => string),
               field: '',
               from: 'string',
               fromString: '',
@@ -173,7 +173,7 @@ export const seedToDoIssues: IssueWithTimeSpent[] = [
           created: '',
           items: [
             {
-              toString: '',
+              toString: '' as string & (() => string),
               field: '',
               from: 'string',
               fromString: '',
@@ -229,7 +229,7 @@ export const seedDoingIssues: IssueWithTimeSpent[] = [
           created: '',
           items: [
             {
-              toString: '',
+              toString: '' as string & (() => string),
               field: '',
               from: 'string',
               fromString: '',
@@ -282,7 +282,7 @@ export const seedDoingIssues: IssueWithTimeSpent[] = [
           created: '',
           items: [
             {
-              toString: '',
+              toString: '' as string & (() => string),
               field: '',
               from: 'string',
               fromString: '',
@@ -335,7 +335,7 @@ export const seedDoingIssues: IssueWithTimeSpent[] = [
           created: '',
           items: [
             {
-              toString: '',
+              toString: '' as string & (() => string),
               field: '',
               from: 'string',
               fromString: '',
@@ -392,7 +392,7 @@ export const seedDoneIssues: DoneIssue[] = [
           created: '',
           items: [
             {
-              toString: '',
+              toString: '' as string & (() => string),
               field: '',
               from: 'string',
               fromString: '',
@@ -433,12 +433,12 @@ export const seedDoneIssues: DoneIssue[] = [
           created: '',
           items: [
             {
-              toString: '',
               field: '',
               from: 'string',
               fromString: '',
               to: '',
               fieldId: '',
+              toString: '' as string & (() => string),
             },
           ],
         },
@@ -474,7 +474,7 @@ export const seedDoneIssues: DoneIssue[] = [
           created: '',
           items: [
             {
-              toString: '',
+              toString: '' as string & (() => string),
               field: '',
               from: 'string',
               fromString: '',

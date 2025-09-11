@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 import NavLinks from './index';
 import { boardPages } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
