@@ -1,10 +1,10 @@
 import { z } from 'zod';
 import { UnauthorizedError } from '@/lib/UnauthorizedError';
-import { redirect } from 'next/navigation';
 import { Session } from 'next-auth';
 import { auth } from '@/auth';
 
 import { getAccessToken } from '@/lib/account';
+import { redirect } from 'next/navigation';
 import { signInPage } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 // This type can be anything except a Promise or a Function
 type NotPromiseOrFunction<T extends unknown> = T extends Promise<unknown> | Function ? never : T;
@@ -47,7 +47,7 @@ async function getCloudIdClient(accessToken: string): Promise<string> {
 }
 
 export async function getAuthData(session: Session | null) {
-  const accessToken = await getAccessToken(session);
+  const accessToken = getAccessToken(session);
   if (!accessToken) {
     console.error("Unauthorized access detected, you don't have an access token");
     redirect(`/${signInPage}`);

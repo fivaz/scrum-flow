@@ -1,51 +1,11 @@
-import { Account } from '.prisma/client';
 import { Session } from 'next-auth';
 import { z } from 'zod';
-import prisma from '../../prisma/db';
 import { validateData } from '@/lib/jira.service';
 
-export async function getAccessToken(session: Session | null) {
+export function getAccessToken(session: Session | null) {
+  console.log('session', session);
   if (session) {
-    const account = await getValidAccount(session.user.id);
-    if (account) {
-      return account.access_token;
-    }
-  }
-}
-
-export async function getAccount(userId: string) {
-  return prisma.account.findFirst({
-    where: {
-      userId,
-    },
-  });
-}
-
-function isTokenExpired(expires_at: number) {
-  const tokenCurrentExpiration = new Date(expires_at);
-  // tokenCurrentExpiration.setMinutes(tokenCurrentExpiration.getMinutes() - 59);
-  const tokenNewExpirationTimeInMilliseconds = tokenCurrentExpiration.getTime();
-  // console.log(
-  //   `token is still valid for:${
-  //     (tokenNewExpirationTimeInMilliseconds - Date.now()) / (60 * 1000)
-  //   } minutes`
-  // );
-  return Date.now() >= tokenNewExpirationTimeInMilliseconds;
-}
-
-async function refreshedToken(account: Account) {
-  if (account.refresh_token) {
-    const token = await getRefreshedToken(account.refresh_token);
-    return prisma.account.update({
-      where: {
-        id: account.id,
-      },
-      data: {
-        refresh_token: token.refresh_token,
-        access_token: token.access_token,
-        expires_at: Date.now() + token.expires_in * 1000,
-      },
-    });
+    return session.access_token;
   }
 }
 
@@ -55,12 +15,13 @@ function validateToken(data: unknown) {
     access_token: z.string(),
     refresh_token: z.string(),
     expires_in: z.number(),
+    error_description: z.string().optional(),
   });
 
   return RefreshTokenSchema.parse(data);
 }
 
-async function getRefreshedToken(refresh_token: string) {
+export async function getRefreshedToken(refresh_token: string) {
   console.log("token isn't valid anymore refreshing it");
   const ATLASSIAN_REFRESH_TOKEN_URL = 'https://auth.atlassian.com/oauth/token';
 
@@ -84,17 +45,6 @@ async function getRefreshedToken(refresh_token: string) {
   }
 
   return validateToken(await response.json());
-}
-
-export async function getValidAccount(userId: string): Promise<Account | undefined> {
-  const account = await getAccount(userId);
-  if (account?.expires_at) {
-    if (isTokenExpired(Number(account.expires_at))) {
-      return refreshedToken(account);
-    } else {
-      return account;
-    }
-  }
 }
 
 export async function getAccessTokenClient(session: Session) {
