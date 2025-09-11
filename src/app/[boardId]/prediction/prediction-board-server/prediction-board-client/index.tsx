@@ -43,7 +43,7 @@ export default function PredictionBoardClient({
 
   const moveIssue = useCallback(
     async (id: string, listName: string) => {
-      const accessToken = await getAccessTokenClient(session);
+      const accessToken = await getAccessTokenClient();
       if (!accessToken) {
         return;
       }

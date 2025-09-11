@@ -13,7 +13,6 @@ import { getBackEnd, postBackEnd } from '@/lib/backend.service';
 import { z } from 'zod';
 import { validateData } from '@/lib/jira.service';
 import { Dispatch, SetStateAction } from 'react';
-import { Session } from 'next-auth';
 import { getAccessTokenClient } from '@/lib/account';
 import { Pagination } from '@/lib/sprint.service';
 
@@ -181,13 +180,12 @@ function simplifyIssues(issue: DoneIssue[]): SimpleIssue[] {
 
 export async function saveIssues(
   issues: DoneIssue[],
-  session: Session,
   cloudId: string,
   setLoading: Dispatch<SetStateAction<boolean>>
 ): Promise<void> {
   setLoading(true);
 
-  const accessToken = await getAccessTokenClient(session);
+  const accessToken = await getAccessTokenClient();
   if (!accessToken) {
     return;
   }

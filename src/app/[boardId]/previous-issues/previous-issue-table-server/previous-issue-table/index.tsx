@@ -17,7 +17,7 @@ interface PreviousIssueTableProps {
   session: Session;
 }
 
-export default function PreviousIssueTable({ issues, cloudId, session }: PreviousIssueTableProps) {
+export default function PreviousIssueTable({ issues, cloudId }: PreviousIssueTableProps) {
   const [isLoading, setLoading] = useState<boolean>(false);
 
   const { handleSubmit, register } = useForm<{ issues: DoneIssue[] }>({
@@ -27,7 +27,7 @@ export default function PreviousIssueTable({ issues, cloudId, session }: Previou
   });
 
   async function submit(doneIssues: DoneIssue[]) {
-    await saveIssues(doneIssues, session, cloudId, setLoading);
+    await saveIssues(doneIssues, cloudId, setLoading);
   }
 
   return (

@@ -1,6 +1,5 @@
 import { Dispatch, SetStateAction } from 'react';
 import { addSchedule, deleteSchedule, editSchedule, Schedule } from '@/lib/schedule.service';
-import { Session } from 'next-auth';
 import { getAccessTokenClient } from '@/lib/account';
 
 export function handleMemberSelect(
@@ -22,11 +21,10 @@ export async function handleAddOrEditSchedule(
   setSchedules: Dispatch<SetStateAction<Schedule[]>>,
   setShowDialog: Dispatch<SetStateAction<boolean>>,
   setFormLoading: Dispatch<SetStateAction<'delete' | 'save' | null>>,
-  session: Session,
   cloudId: string
 ) {
   setFormLoading('save');
-  const accessToken = await getAccessTokenClient(session);
+  const accessToken = await getAccessTokenClient();
   if (!accessToken) {
     return;
   }
@@ -69,12 +67,11 @@ export async function handleDeleteSchedule(
   setSchedules: Dispatch<SetStateAction<Schedule[]>>,
   setShowDialog: Dispatch<SetStateAction<boolean>>,
   setFormLoading: Dispatch<SetStateAction<'delete' | 'save' | null>>,
-  session: Session,
   cloudId: string
 ) {
   setFormLoading('delete');
   if (selectedScheduleId) {
-    const accessToken = await getAccessTokenClient(session);
+    const accessToken = await getAccessTokenClient();
     if (!accessToken) {
       return;
     }

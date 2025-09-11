@@ -71,7 +71,6 @@ export default function Calendar({ members, currentSchedules, cloudId, session }
               setSchedules,
               setShowDialog,
               setFormLoading,
-              session,
               cloudId
             )
           }
@@ -82,7 +81,6 @@ export default function Calendar({ members, currentSchedules, cloudId, session }
               setSchedules,
               setShowDialog,
               setFormLoading,
-              session,
               cloudId
             )
           }

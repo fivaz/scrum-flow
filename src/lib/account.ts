@@ -1,9 +1,7 @@
 import { Session } from 'next-auth';
 import { z } from 'zod';
-import { validateData } from '@/lib/jira.service';
 
 export function getAccessToken(session: Session | null) {
-  console.log('session', session);
   if (session) {
     return session.access_token;
   }
@@ -47,13 +45,20 @@ export async function getRefreshedToken(refresh_token: string) {
   return validateToken(await response.json());
 }
 
-export async function getAccessTokenClient(session: Session) {
+export async function getAccessTokenClient(): Promise<string> {
   try {
-    const response = await fetch(`/api/account?userId=${session.user.id}`);
-    if (response.ok) {
-      const data = await response.json();
-      const { accessToken } = validateData(z.object({ accessToken: z.string() }), data);
-      return accessToken;
+    const response = await fetch(`/api/token`);
+    if (!response.ok) {
+      throw new Error('Failed to fetch token');
     }
-  } catch (error) {}
+
+    const data = await response.json();
+    const schema = z.object({ access_token: z.string() });
+    const parsed = schema.parse(data);
+
+    return parsed.access_token;
+  } catch (error) {
+    console.error('Error fetching token:', error);
+    throw error; // rethrow if you want the caller to handle it
+  }
 }
