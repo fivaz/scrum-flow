@@ -9,7 +9,6 @@ import {
   handleDeleteSchedule,
   handleMemberSelect,
 } from '@/app/[boardId]/schedules/calendar/service';
-import { Session } from 'next-auth';
 import dynamic from 'next/dynamic';
 
 const ScheduleForm = dynamic(() => import('./schedule-form'), { ssr: false });
@@ -19,10 +18,9 @@ interface CalendarProps {
   members: Member[];
   currentSchedules: Schedule[];
   cloudId: string;
-  session: Session;
 }
 
-export default function Calendar({ members, currentSchedules, cloudId, session }: CalendarProps) {
+export default function Calendar({ members, currentSchedules, cloudId }: CalendarProps) {
   const [isFormLoading, setFormLoading] = useState<'delete' | 'save' | null>(null);
   const [schedules, setSchedules] = useState<Schedule[]>(currentSchedules);
 

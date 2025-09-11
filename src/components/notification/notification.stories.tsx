@@ -26,8 +26,8 @@ export const WithLink: Story = {
   args: {
     children: (
       <>
-        Allez dans le plan d&apos;horaires et ajoutez les heures de travail des membres de votre
-        équipe pour calculer le temps passé sur un ticket.
+        Allez dans l&apos;onglet &#34;Programme de travail&#34; et ajoutez les heures de travail des
+        membres de votre équipe pour calculer le temps passé sur un ticket.
       </>
     ),
     show: true,
