@@ -30,8 +30,8 @@ export async function getRefreshedToken(refresh_token: string) {
     },
     body: JSON.stringify({
       grant_type: 'refresh_token',
-      client_id: process.env.ATLASSIAN_CLIENT_ID,
-      client_secret: process.env.ATLASSIAN_CLIENT_SECRET,
+      client_id: process.env.AUTH_ATLASSIAN_ID,
+      client_secret: process.env.AUTH_ATLASSIAN_SECRET,
       refresh_token,
     }),
   });
@@ -42,7 +42,9 @@ export async function getRefreshedToken(refresh_token: string) {
     throw new Error(`Error refreshing access token ${message}`);
   }
 
-  return validateToken(await response.json());
+  const data = await response.json();
+  const token = validateToken(data);
+  return { ...token, expires_at: Math.floor(Date.now() / 1000 + 3600) };
 }
 
 export async function getAccessTokenClient(): Promise<string> {
