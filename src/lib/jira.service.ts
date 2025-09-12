@@ -122,6 +122,7 @@ export async function callApi(
   try {
     return await res.json();
   } catch (error) {
+    console.log(error);
     return res.status;
   }
 }

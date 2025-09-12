@@ -67,14 +67,12 @@ export async function getBoard(
   accessToken: string,
   cloudId: string
 ): Promise<Board | undefined> {
-  try {
-    const response = await getApi(`/rest/agile/1.0/board/${boardId}`, {}, accessToken, cloudId);
-    const board = validateData(BoardSchema, response);
+  const response = await getApi(`/rest/agile/1.0/board/${boardId}`, {}, accessToken, cloudId);
+  const board = validateData(BoardSchema, response);
 
-    if (await isBoardScrum(board.id, accessToken, cloudId)) {
-      return board;
-    }
-  } catch (error) {}
+  if (await isBoardScrum(board.id, accessToken, cloudId)) {
+    return board;
+  }
 }
 
 export async function getCurrentBoard(
