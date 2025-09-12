@@ -3,14 +3,13 @@ import { Disclosure } from '@headlessui/react';
 import Link from 'next/link';
 import classNames from 'classnames';
 import Image from 'next/image';
-import { signOut } from 'next-auth/react';
 import {
-  landingPage,
   boardPages,
   getPageSegment,
   getUrl,
   demoPage,
 } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
+import { signOutServer } from '@/lib/auth/actions';
 
 interface MobileMenuProps {
   pathname: string;
@@ -81,11 +80,13 @@ function MobileUserInfo({ session }: MobileUserInfoProps) {
         </div>
       </div>
       <div className="mt-3 space-y-1">
-        <Disclosure.Button
-          onClick={() => signOut({ callbackUrl: `/${landingPage}` })}
-          className="block px-3 py-2 rounded-md text-base font-medium text-gray-400 hover:text-white hover:bg-gray-700">
-          Déconnexion
-        </Disclosure.Button>
+        <form action={signOutServer}>
+          <Disclosure.Button
+            type="submit"
+            className="block px-3 py-2 rounded-md text-base font-medium text-gray-400 hover:text-white hover:bg-gray-700">
+            Déconnexion
+          </Disclosure.Button>
+        </form>
       </div>
     </div>
   );

@@ -3,9 +3,8 @@ import { Menu, Transition } from '@headlessui/react';
 import Image from 'next/image';
 import { Fragment } from 'react';
 import classNames from 'classnames';
-import { signOut } from 'next-auth/react';
 import { Session } from 'next-auth';
-import { landingPage } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
+import { signOutServer } from '@/lib/auth/actions';
 
 interface UserInfoProps {
   session: Session;
@@ -38,14 +37,16 @@ export default function UserInfo({ session }: UserInfoProps) {
           <Menu.Items className="origin-top-right absolute right-0 mt-2 rounded-md shadow-lg py-1 bg-white ring-1 ring-black ring-opacity-5 focus:outline-none z-20">
             <Menu.Item>
               {({ active }) => (
-                <button
-                  className={classNames(
-                    { 'bg-gray-100': active },
-                    'block px-4 py-2 text-sm text-gray-700'
-                  )}
-                  onClick={() => signOut({ callbackUrl: `/${landingPage}` })}>
-                  Déconnexion
-                </button>
+                <form action={signOutServer}>
+                  <button
+                    type="submit"
+                    className={classNames(
+                      { 'bg-gray-100': active },
+                      'block px-4 py-2 text-sm text-gray-700'
+                    )}>
+                    Déconnexion
+                  </button>
+                </form>
               )}
             </Menu.Item>
           </Menu.Items>
