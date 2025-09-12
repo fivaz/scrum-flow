@@ -12,7 +12,6 @@ import DraggableIssueTable from '@/app/[boardId]/prediction/prediction-board-ser
 import FutureSprintPanel from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/future-sprint-panel/FutureSprintPanel';
 import { Schedule } from '@/lib/schedule.service';
 import { Member } from '@/lib/member.service';
-import { Session } from 'next-auth';
 import { getAccessTokenClient } from '@/lib/account';
 
 interface PredictionBoardClientProps {
@@ -22,7 +21,6 @@ interface PredictionBoardClientProps {
   schedules: Schedule[];
   members: Member[];
   cloudId: string;
-  session: Session;
 }
 
 export default function PredictionBoardClient({
@@ -32,7 +30,6 @@ export default function PredictionBoardClient({
   schedules,
   members,
   cloudId,
-  session,
 }: PredictionBoardClientProps) {
   const [backlogIssues, setBacklogIssues] = useState<IssueWithTimeSpent[]>(
     backlogIssuesWithPrediction
@@ -67,7 +64,7 @@ export default function PredictionBoardClient({
         }
       }
     },
-    [session, futureSprintIssues, cloudId, backlogIssues, sprint.id]
+    [futureSprintIssues, cloudId, backlogIssues, sprint.id]
   );
 
   return (

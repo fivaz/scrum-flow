@@ -5,20 +5,17 @@ import { getMembers } from '@/lib/member.service';
 import { getSchedules } from '@/lib/schedule.service';
 import { Board } from '@/lib/board.service';
 import PredictionBoardClient from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/PredictionBoardClient';
-import { Session } from 'next-auth';
 
 interface PredictionBoardServerProps {
   boardId: Board['id'];
   accessToken: string;
   cloudId: string;
-  session: Session;
 }
 
 export default async function PredictionBoardServer({
   boardId,
   accessToken,
   cloudId,
-  session,
 }: PredictionBoardServerProps) {
   const sprint = await getFutureSprint(boardId, accessToken, cloudId);
 
@@ -45,7 +42,6 @@ export default async function PredictionBoardServer({
       schedules={schedules}
       members={members}
       cloudId={cloudId}
-      session={session}
     />
   );
 }

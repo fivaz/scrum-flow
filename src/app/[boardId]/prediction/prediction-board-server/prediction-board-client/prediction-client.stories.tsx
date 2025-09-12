@@ -5,7 +5,6 @@ import { seedDoingIssues, seedToDoIssues } from '@/seeds/issue';
 import { seedActiveSprint } from '@/seeds/sprint';
 import { seedSchedules } from '@/seeds/schedule';
 import { seedMembers } from '@/seeds/member';
-import { seedSession } from '@/seeds/session';
 
 const meta = {
   component: PredictionBoardClient,
@@ -27,6 +26,5 @@ export const Primary: Story = {
     schedules: seedSchedules,
     members: seedMembers,
     cloudId: '',
-    session: seedSession,
   },
 };
