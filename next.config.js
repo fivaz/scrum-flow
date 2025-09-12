@@ -4,8 +4,23 @@ const nextConfig = {
     dangerouslyAllowSVG: true,
     contentDispositionType: 'attachment',
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
-    domains: ['avatar.vercel.sh', 'secure.gravatar.com', 'tailwindui.com', 'api.atlassian.com'],
     remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'avatar.vercel.sh',
+      },
+      {
+        protocol: 'https',
+        hostname: 'secure.gravatar.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'tailwindui.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'api.atlassian.com',
+      },
       {
         protocol: 'https',
         hostname: 'i.imgur.com',

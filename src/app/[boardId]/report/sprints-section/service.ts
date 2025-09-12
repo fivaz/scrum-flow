@@ -58,35 +58,15 @@ async function getClosedSprintBreakThrough(
   accessToken: string,
   cloudId: string
 ): Promise<SprintBreakThrough> {
-  const estimatedIssues = await getIssuesFromBeforeSprintStart(
-    board.id,
-    sprint,
-    accessToken,
-    cloudId
-  );
+  const [estimatedIssues, actualIssues] = await Promise.all([
+    getIssuesFromBeforeSprintStart(board.id, sprint, accessToken, cloudId),
+    getActualIssuesFromClosedSprint(board.id, sprint, accessToken, cloudId),
+  ]);
 
-  const estimatedIssuesWithTimeSpent = await addTimeSpentInSprintToIssues(
-    board,
-    sprint,
-    estimatedIssues,
-    accessToken,
-    cloudId
-  );
-
-  const actualIssues = await getActualIssuesFromClosedSprint(
-    board.id,
-    sprint,
-    accessToken,
-    cloudId
-  );
-
-  const actualIssuesWithTimeSpent = await addTimeSpentInSprintToIssues(
-    board,
-    sprint,
-    actualIssues,
-    accessToken,
-    cloudId
-  );
+  const [estimatedIssuesWithTimeSpent, actualIssuesWithTimeSpent] = await Promise.all([
+    addTimeSpentInSprintToIssues(board, sprint, estimatedIssues, accessToken, cloudId),
+    addTimeSpentInSprintToIssues(board, sprint, actualIssues, accessToken, cloudId),
+  ]);
 
   return {
     ...sprint,
