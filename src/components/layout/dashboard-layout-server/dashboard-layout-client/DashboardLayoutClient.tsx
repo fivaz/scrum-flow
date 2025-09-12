@@ -16,12 +16,6 @@ export default function DashboardLayoutClient({
   children,
   isDemo = false,
 }: DashboardLayoutClientProps) {
-  // useEffect(() => {
-  //   if (session?.error === 'RefreshAccessTokenError') {
-  //     // noinspection JSIgnoredPromiseFromCall
-  //     signIn(); // Force sign in to hopefully resolve error
-  //   }
-  // }, [session]);
   const pathname = usePathname();
 
   return (
