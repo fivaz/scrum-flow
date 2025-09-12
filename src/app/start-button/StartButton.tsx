@@ -1,5 +1,5 @@
 import GoToDashboardButton from '@/app/start-button/go-to-dashboard';
-import LoginButton from '@/app/start-button/login-button';
+import LoginButton from '@/app/start-button/login-button/LoginButton';
 import { auth } from '@/auth';
 
 interface StartButtonProps {}
