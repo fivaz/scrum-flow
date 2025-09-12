@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import { getAuthDataServer } from '@/lib/jira.service';
 import { getCurrentBoard } from '@/lib/board.service';
 import EmptyState from '@/components/empty-state/EmptyState';
-import PreviousIssueTableServer from '@/app/[boardId]/previous-issues/previous-issue-table-server';
+import PreviousIssueTableServer from '@/app/[boardId]/previous-issues/previous-issue-table-server/PreviousIssueTableServer';
 import BoardSelectorServer from '@/components/board-selector-server/BoardSelectorServer';
 import { redirect } from 'next/navigation';
 import { boardPages } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';

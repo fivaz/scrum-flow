@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import DraggableIssueTable from './index';
+import DraggableIssueTable from './DraggableIssueTable';
 import { seedIssues } from '@/seeds/issue';
 import { DndProvider } from 'react-dnd';
 import { HTML5Backend } from 'react-dnd-html5-backend';

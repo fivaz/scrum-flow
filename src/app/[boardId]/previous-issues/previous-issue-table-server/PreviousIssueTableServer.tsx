@@ -1,6 +1,6 @@
 import { Board } from '@/lib/board.service';
 import { getPreviousIssues } from '@/app/[boardId]/previous-issues/previous-issue-table-server/service';
-import PreviousIssueTable from '@/app/[boardId]/previous-issues/previous-issue-table-server/previous-issue-table';
+import PreviousIssueTable from '@/app/[boardId]/previous-issues/previous-issue-table-server/previous-issue-table/PreviousIssueTable';
 import PaginationTab from '@/components/pagination-tab/PaginationTab';
 import { boardPages } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 

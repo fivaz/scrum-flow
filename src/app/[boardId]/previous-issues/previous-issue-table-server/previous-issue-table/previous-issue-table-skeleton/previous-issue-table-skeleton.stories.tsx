@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import PreviousIssueTableSkeleton from './index';
+import PreviousIssueTableSkeleton from './PreviousIssueTableSkeleton';
 
 const meta = {
   component: PreviousIssueTableSkeleton,

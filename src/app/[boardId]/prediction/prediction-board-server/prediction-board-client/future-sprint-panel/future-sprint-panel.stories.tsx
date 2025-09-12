@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import FutureSprintPanel from './index';
+import FutureSprintPanel from './FutureSprintPanel';
 import { seedActiveSprint, seedFutureSprint } from '@/seeds/sprint';
 import { seedDoneIssues } from '@/seeds/issue';
 import { seedMembers } from '@/seeds/member';

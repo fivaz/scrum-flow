@@ -5,8 +5,8 @@ import { Sprint } from '@/lib/sprint.service';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 import { DndProvider } from 'react-dnd';
 
-import DraggableIssueTable from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/draggable-issue-table';
-import FutureSprintPanel from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/future-sprint-panel';
+import DraggableIssueTable from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/draggable-issue-table/DraggableIssueTable';
+import FutureSprintPanel from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/future-sprint-panel/FutureSprintPanel';
 import { Schedule } from '@/lib/schedule.service';
 import { Member } from '@/lib/member.service';
 import { driver } from 'driver.js';

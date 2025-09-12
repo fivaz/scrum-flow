@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import PredictionBoardClient from './index';
+import PredictionBoardClient from './PredictionBoardClient';
 import { seedDoingIssues, seedToDoIssues } from '@/seeds/issue';
 import { seedActiveSprint } from '@/seeds/sprint';
 import { seedSchedules } from '@/seeds/schedule';

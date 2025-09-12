@@ -1,7 +1,7 @@
 import ClosedSprintPanel from '@/app/[boardId]/report/sprints-section/closed-sprint-panel';
 import { getClosedSprints } from '@/lib/sprint.service';
 import { getClosedSprintsBreakThrough } from '@/app/[boardId]/report/sprints-section/service';
-import SprintAccuracyChart from '@/app/[boardId]/report/sprints-section/sprint-accuracy-chart';
+import SprintAccuracyChart from '@/app/[boardId]/report/sprints-section/sprint-accuracy-chart/SprintAccuracyChart';
 import { Board } from '@/lib/board.service';
 import EmptyState from '@/components/empty-state/EmptyState';
 

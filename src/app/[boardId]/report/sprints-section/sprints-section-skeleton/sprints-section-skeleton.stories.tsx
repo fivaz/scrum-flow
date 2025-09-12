@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import SprintsSectionSkeleton from './index';
+import SprintsSectionSkeleton from './SprintsSectionSkeleton';
 
 const meta = {
   component: SprintsSectionSkeleton,

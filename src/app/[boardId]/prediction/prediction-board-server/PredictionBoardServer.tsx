@@ -4,7 +4,7 @@ import { getIssuesWithPrediction } from '@/app/[boardId]/prediction/service';
 import { getMembers } from '@/lib/member.service';
 import { getSchedules } from '@/lib/schedule.service';
 import { Board } from '@/lib/board.service';
-import PredictionBoardClient from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client';
+import PredictionBoardClient from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/PredictionBoardClient';
 import { Session } from 'next-auth';
 
 interface PredictionBoardServerProps {

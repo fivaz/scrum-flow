@@ -8,8 +8,8 @@ import {
   moveIssueToBacklog,
   moveIssueToSprint,
 } from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/service';
-import DraggableIssueTable from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/draggable-issue-table';
-import FutureSprintPanel from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/future-sprint-panel';
+import DraggableIssueTable from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/draggable-issue-table/DraggableIssueTable';
+import FutureSprintPanel from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/future-sprint-panel/FutureSprintPanel';
 import { Schedule } from '@/lib/schedule.service';
 import { Member } from '@/lib/member.service';
 import { Session } from 'next-auth';

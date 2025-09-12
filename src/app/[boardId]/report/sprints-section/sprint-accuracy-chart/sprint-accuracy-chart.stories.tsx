@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import SprintAccuracyChart from './index';
+import SprintAccuracyChart from './SprintAccuracyChart';
 import { seedClosedSprintsBreakThrough } from '@/seeds/sprint';
 
 const meta = {
