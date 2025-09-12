@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import MobileMenu from './index';
+import MobileMenu from './MobileMenuButton';
 
 const meta = {
   component: MobileMenu,

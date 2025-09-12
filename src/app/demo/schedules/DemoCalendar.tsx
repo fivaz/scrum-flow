@@ -6,7 +6,7 @@ import CalendarCore from '@/app/[boardId]/schedules/calendar/calendar-core';
 import { handleMemberSelect } from '@/app/[boardId]/schedules/calendar/service';
 import MembersList from '@/app/[boardId]/schedules/calendar/members-list';
 import ScheduleForm from '@/app/[boardId]/schedules/calendar/schedule-form';
-import Modal from '@/components/modal';
+import Modal from '@/components/modal/Modal';
 import { validateData } from '@/lib/jira.service';
 import { z } from 'zod';
 import { driver } from 'driver.js';

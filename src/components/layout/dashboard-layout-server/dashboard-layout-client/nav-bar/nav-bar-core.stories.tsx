@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import NavBar from './index';
+import NavBar from './NavBar';
 import { seedSession } from '@/seeds/session';
 
 const meta = {

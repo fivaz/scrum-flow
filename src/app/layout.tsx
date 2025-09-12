@@ -2,7 +2,7 @@ import './globals.css';
 
 import { ReactNode, Suspense } from 'react';
 import NextAuthProvider from '@/app/api/auth/[...nextauth]/context';
-import Loading from '@/components/loading';
+import Loading from '@/components/loading/Loading';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import LogoMark from '@/components/logo';
+import LogoMark from '@/components/logo/LogoMark';
 import { initPage } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 
 interface GoToDashboardButtonProps {}

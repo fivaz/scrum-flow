@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
-import DashboardLayoutClient from '@/components/layout/dashboard-layout-server/dashboard-layout-client';
-import DemoBanner from '@/components/demo-banner';
+import DashboardLayoutClient from '@/components/layout/dashboard-layout-server/dashboard-layout-client/DashboardLayoutClient';
+import DemoBanner from '@/components/demo-banner/DemoBanner';
 import 'driver.js/dist/driver.css';
 
 export default async function DemoDashboardLayout({ children }: { children: ReactNode }) {

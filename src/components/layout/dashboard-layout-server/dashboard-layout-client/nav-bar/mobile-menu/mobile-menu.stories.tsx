@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import MobileMenu from './index';
+import MobileMenu from './MobileMenu';
 import { seedSession } from '@/seeds/session';
 import { boardPages } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 import { Disclosure } from '@headlessui/react';

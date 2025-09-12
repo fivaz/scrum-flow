@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import Reload from './index';
+import Reload from './Reload';
 
 const meta = {
   component: Reload,

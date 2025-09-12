@@ -12,7 +12,7 @@ import {
 import dynamic from 'next/dynamic';
 
 const ScheduleForm = dynamic(() => import('./schedule-form'), { ssr: false });
-const Modal = dynamic(() => import('@/components/modal'), { ssr: false });
+const Modal = dynamic(() => import('@/components/modal/Modal'), { ssr: false });
 
 interface CalendarProps {
   members: Member[];

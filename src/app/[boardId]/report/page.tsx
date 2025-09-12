@@ -1,12 +1,12 @@
 import { getCurrentBoard } from '@/lib/board.service';
 import { Suspense } from 'react';
 import { getAuthDataServer } from '@/lib/jira.service';
-import EmptyState from '@/components/empty-state';
+import EmptyState from '@/components/empty-state/EmptyState';
 import SprintsSection from '@/app/[boardId]/report/sprints-section';
 import SprintsSectionSkeleton from '@/app/[boardId]/report/sprints-section/sprints-section-skeleton';
-import Reload from '@/components/error/reload';
-import AlertForSchedulesServer from '@/components/alert-for-schedules-server';
-import BoardSelectorServer from '@/components/board-selector-server';
+import Reload from '@/components/error/reload/Reload';
+import AlertForSchedulesServer from '@/components/alert-for-schedules-server/AlertForSchedulesServer';
+import BoardSelectorServer from '@/components/board-selector-server/BoardSelectorServer';
 
 interface PreviousSprintPageProps {
   searchParams: Promise<{

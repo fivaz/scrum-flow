@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import EmptyState from '.';
+import EmptyState from './EmptyState';
 
 const meta = {
   component: EmptyState,

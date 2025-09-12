@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import DashboardLayoutClient from './index';
+import DashboardLayoutClient from './DashboardLayoutClient';
 import { seedSession } from '@/seeds/session';
 import { boardPages } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 

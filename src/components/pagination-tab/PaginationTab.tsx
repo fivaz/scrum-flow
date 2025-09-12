@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import DisableableLink from '@/components/pagination-tab/disableable-link';
+import DisableableLink from '@/components/pagination-tab/disableable-link/DisableableLink';
 import Link from 'next/link';
 
 function getPath(boardId: number, pageSection: string, newPage: number): string {

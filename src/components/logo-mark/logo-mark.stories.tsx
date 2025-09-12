@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import LogoMark from '.';
+import LogoMark from './LogoType';
 
 const meta = {
   component: LogoMark,

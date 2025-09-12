@@ -1,6 +1,6 @@
 'use client';
 import { Schedule } from '@/lib/schedule.service';
-import Notification from '@/components/notification';
+import Notification from '@/components/notification/Notification';
 import { useState } from 'react';
 
 interface AlertForSchedulesProps {

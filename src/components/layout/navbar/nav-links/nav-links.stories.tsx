@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import NavLinks from './index';
+import NavLinks from './NavLinks';
 import { boardPages } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 
 const meta = {

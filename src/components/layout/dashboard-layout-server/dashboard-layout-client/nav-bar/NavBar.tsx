@@ -1,7 +1,7 @@
 import { Disclosure } from '@headlessui/react';
-import NavBarLogo from '../../../navbar/logo';
-import NavLinks from '../../../navbar/nav-links';
-import MobileMenuButton from '../../../navbar/mobile-menu-button';
+import NavBarLogo from '../../../navbar/logo/NavBarLogo';
+import NavLinks from '../../../navbar/nav-links/NavLinks';
+import MobileMenuButton from '../../../navbar/mobile-menu-button/MobileMenuButton';
 import { Session } from 'next-auth';
 import UserInfo from '@/components/layout/dashboard-layout-server/dashboard-layout-client/nav-bar/user-info/UserInfo';
 import MobileMenu from '@/components/layout/dashboard-layout-server/dashboard-layout-client/nav-bar/mobile-menu/MobileMenu';

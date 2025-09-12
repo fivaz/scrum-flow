@@ -1,4 +1,4 @@
-import ButtonWithLoading from '@/components/button-with-loading';
+import ButtonWithLoading from '@/components/button-with-loading/ButtonWithLoading';
 
 interface PreviousIssueTableSkeletonProps {}
 

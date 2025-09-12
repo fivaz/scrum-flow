@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import DashboardLayoutClient from '@/components/layout/dashboard-layout-server/dashboard-layout-client';
+import DashboardLayoutClient from '@/components/layout/dashboard-layout-server/dashboard-layout-client/DashboardLayoutClient';
 import { redirect } from 'next/navigation';
 import { signInPage } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 import { auth } from '@/auth';

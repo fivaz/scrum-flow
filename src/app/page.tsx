@@ -1,11 +1,11 @@
 import { CalendarIcon, ChartBarIcon, DocumentCheckIcon } from '@heroicons/react/24/outline';
-import LogoType from '@/components/logo-mark';
+import LogoType from '@/components/logo-mark/LogoType';
 import StartButton from '@/app/start-button/StartButton';
 import { Suspense } from 'react';
 import LoginButton from '@/app/start-button/login-button/LoginButton';
 import Image from 'next/image';
-import UserInfoServer from '@/components/user-info-server';
-import DemoBanner from '@/components/demo-banner';
+import UserInfoServer from '@/components/user-info-server/UserInfoServer';
+import DemoBanner from '@/components/demo-banner/DemoBanner';
 import GoToDemoButton from '@/app/start-button/go-to-demo/GoToDemoButton';
 
 const features = [

@@ -1,6 +1,6 @@
 'use client'; // Error components must be Client Components
 import { useEffect } from 'react';
-import UnexpectedError from '@/components/error/unexpected-error';
+import UnexpectedError from '@/components/error/unexpected-error/UnexpectedError';
 
 interface ErrorPageProps {
   error: Error;

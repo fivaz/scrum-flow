@@ -2,7 +2,7 @@ import { Listbox } from '@headlessui/react';
 import { Children, Fragment, ReactElement, ReactNode } from 'react';
 import { ChevronUpDownIcon } from '@heroicons/react/24/solid';
 import classNames from 'classnames';
-import { SelectItemProps } from '@/components/select/select-item';
+import { SelectItemProps } from '@/components/select/select-item/SelectItem';
 
 interface SelectProps {
   label: string;
@@ -13,7 +13,9 @@ interface SelectProps {
   placeholder?: string;
 }
 
-function getMapValue(children: ReactElement<any>[] | ReactElement<any>): Map<string | number, ReactNode> {
+function getMapValue(
+  children: ReactElement<any>[] | ReactElement<any>
+): Map<string | number, ReactNode> {
   if (!Array.isArray(children) && children.type === Fragment) {
     return getMapValue(children.props.children);
   } else {

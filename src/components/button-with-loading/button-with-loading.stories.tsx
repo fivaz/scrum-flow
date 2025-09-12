@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import ButtonWithLoading from '.';
+import ButtonWithLoading from './ButtonWithLoading';
 
 const meta = {
   component: ButtonWithLoading,

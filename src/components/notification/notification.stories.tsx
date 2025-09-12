@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import Notification from '.';
+import Notification from './Notification';
 
 const meta = {
   component: Notification,

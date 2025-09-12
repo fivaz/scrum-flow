@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import LayoutCore from './index';
+import LayoutCore from './Main';
 
 const meta = {
   component: LayoutCore,

@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import LogoMark from '@/components/logo';
+import LogoMark from '@/components/logo/LogoMark';
 
 interface LogoMarkProps {
   className?: string;

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import DisableableLink from './index';
+import DisableableLink from './DisableableLink';
 
 const meta = {
   component: DisableableLink,

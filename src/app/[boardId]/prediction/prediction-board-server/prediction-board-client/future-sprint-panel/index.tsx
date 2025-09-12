@@ -6,7 +6,7 @@ import MembersTimeList from '@/app/[boardId]/prediction/prediction-board-server/
 import { ReactNode, useState } from 'react';
 import { getSumOfEstimations } from '@/app/[boardId]/report/sprint-effort';
 import { formatMilliseconds } from '@/lib/formatters';
-import Notification from '@/components/notification';
+import Notification from '@/components/notification/Notification';
 import { format, parseISO } from 'date-fns';
 import {
   getTimeAvailableByMember,

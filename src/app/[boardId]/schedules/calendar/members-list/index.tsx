@@ -1,5 +1,5 @@
 import { Member } from '@/lib/member.service';
-import ButtonWithLoading from '@/components/button-with-loading';
+import ButtonWithLoading from '@/components/button-with-loading/ButtonWithLoading';
 import Image from 'next/image';
 import { addScheduleButtonId, memberItemId } from '@/app/demo/schedules/steps';
 

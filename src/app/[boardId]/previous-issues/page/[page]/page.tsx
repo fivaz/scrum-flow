@@ -1,12 +1,11 @@
 import { Suspense } from 'react';
-import { getAuthData, getAuthDataServer } from '@/lib/jira.service';
+import { getAuthDataServer } from '@/lib/jira.service';
 import { getCurrentBoard } from '@/lib/board.service';
-import EmptyState from '@/components/empty-state';
+import EmptyState from '@/components/empty-state/EmptyState';
 import PreviousIssueTableServer from '@/app/[boardId]/previous-issues/previous-issue-table-server';
-import BoardSelectorServer from '@/components/board-selector-server';
+import BoardSelectorServer from '@/components/board-selector-server/BoardSelectorServer';
 import { redirect } from 'next/navigation';
 import { boardPages } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
-import { auth } from '@/auth';
 
 interface PreviousIssuesPageProps {
   params: Promise<{

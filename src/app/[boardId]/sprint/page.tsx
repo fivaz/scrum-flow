@@ -1,14 +1,14 @@
 import { getCurrentBoard } from '@/lib/board.service';
 import { Suspense } from 'react';
 import { getAuthDataServer } from '@/lib/jira.service';
-import EmptyState from '@/components/empty-state';
+import EmptyState from '@/components/empty-state/EmptyState';
 import { getActiveSprint } from '@/lib/sprint.service';
-import AlertForSchedulesServer from '@/components/alert-for-schedules-server';
+import AlertForSchedulesServer from '@/components/alert-for-schedules-server/AlertForSchedulesServer';
 import SprintPanel from '@/app/[boardId]/sprint/active-issue-table-list/sprint-panel';
 import ActiveIssueTableListSkeleton from '@/app/[boardId]/sprint/active-issue-table-list-skeleton';
 import ActiveIssueTableList from '@/app/[boardId]/sprint/active-issue-table-list';
-import BoardSelectorServer from '@/components/board-selector-server';
-import Reload from '@/components/error/reload';
+import BoardSelectorServer from '@/components/board-selector-server/BoardSelectorServer';
+import Reload from '@/components/error/reload/Reload';
 
 interface ActiveSprintPageProps {
   searchParams: Promise<{

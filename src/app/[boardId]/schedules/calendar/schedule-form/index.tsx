@@ -2,7 +2,7 @@ import { Member } from '@/lib/member.service';
 import { Controller, useForm } from 'react-hook-form';
 import { format } from 'date-fns';
 import classNames from 'classnames';
-import Select from '@/components/select';
+import Select from '@/components/select/Select';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Schedule } from '@/lib/schedule.service';
 import {
@@ -13,8 +13,8 @@ import {
 } from '@/app/[boardId]/schedules/calendar/schedule-form/service';
 import Image from 'next/image';
 import DaysCheckboxes from './days-checkboxes';
-import SelectItem from '@/components/select/select-item';
-import ButtonWithLoading from '@/components/button-with-loading';
+import SelectItem from '@/components/select/select-item/SelectItem';
+import ButtonWithLoading from '@/components/button-with-loading/ButtonWithLoading';
 
 interface ScheduleFormProps {
   members: Member[];

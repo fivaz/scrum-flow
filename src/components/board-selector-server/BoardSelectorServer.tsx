@@ -1,5 +1,5 @@
 import { Board, getBoards } from '@/lib/board.service';
-import BoardSelector from '@/components/board-selector-server/board-selector';
+import BoardSelector from '@/components/board-selector-server/board-selector/BoardSelector';
 
 interface BoardSelectorServerProps {
   accessToken: string;

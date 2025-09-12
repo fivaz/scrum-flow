@@ -1,8 +1,8 @@
 'use client';
 import { usePathname, useSearchParams } from 'next/navigation';
-import Loading from '@/components/loading';
+import Loading from '@/components/loading/Loading';
 import { useEffect } from 'react';
-import UnexpectedError from '@/components/error/unexpected-error';
+import UnexpectedError from '@/components/error/unexpected-error/UnexpectedError';
 
 interface ReloadProps {
   attempt?: string | null;

@@ -3,7 +3,7 @@ import { getClosedSprints } from '@/lib/sprint.service';
 import { getClosedSprintsBreakThrough } from '@/app/[boardId]/report/sprints-section/service';
 import SprintAccuracyChart from '@/app/[boardId]/report/sprints-section/sprint-accuracy-chart';
 import { Board } from '@/lib/board.service';
-import EmptyState from '@/components/empty-state';
+import EmptyState from '@/components/empty-state/EmptyState';
 
 interface SprintsSectionProps {
   board: Board;

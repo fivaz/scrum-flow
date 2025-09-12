@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import PaginationTab from '.';
+import PaginationTab from './PaginationTab';
 
 const meta = {
   component: PaginationTab,

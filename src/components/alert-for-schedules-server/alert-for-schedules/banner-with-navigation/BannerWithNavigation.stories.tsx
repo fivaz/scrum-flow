@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 import { boardPages } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
-import BannerWithNavigation from './index';
+import BannerWithNavigation from './BannerWithNavigation';
 
 const meta = {
   component: BannerWithNavigation,

@@ -1,4 +1,4 @@
-import AlertForSchedules from '@/components/alert-for-schedules-server/alert-for-schedules';
+import AlertForSchedules from '@/components/alert-for-schedules-server/alert-for-schedules/AlertForSchedules';
 import { getSchedules } from '@/lib/schedule.service';
 
 interface AlertForSchedulesServerProps {

@@ -1,4 +1,4 @@
-import EmptyState from '@/components/empty-state';
+import EmptyState from '@/components/empty-state/EmptyState';
 import { getFutureSprint } from '@/lib/sprint.service';
 import { getIssuesWithPrediction } from '@/app/[boardId]/prediction/service';
 import { getMembers } from '@/lib/member.service';

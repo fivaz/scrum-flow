@@ -1,11 +1,11 @@
 import { getAuthData } from '@/lib/jira.service';
 import { getCurrentBoard } from '@/lib/board.service';
-import EmptyState from '@/components/empty-state';
+import EmptyState from '@/components/empty-state/EmptyState';
 import { Suspense } from 'react';
 import PredictionBoardServer from '@/app/[boardId]/prediction/prediction-board-server';
 import PredictionBoardSkeleton from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/prediction-board-skeleton';
-import Reload from '@/components/error/reload';
-import BoardSelectorServer from '@/components/board-selector-server';
+import Reload from '@/components/error/reload/Reload';
+import BoardSelectorServer from '@/components/board-selector-server/BoardSelectorServer';
 import { auth } from '@/auth';
 
 interface PredictionPageProps {

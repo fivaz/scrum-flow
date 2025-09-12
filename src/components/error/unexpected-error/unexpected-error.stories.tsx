@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import UnexpectedError from './index';
+import UnexpectedError from './UnexpectedError';
 
 const meta = {
   component: UnexpectedError,

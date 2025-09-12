@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import Select from '.';
+import Select from './Select';
 import { seedBoards } from '@/seeds/board';
 
-import SelectItem from '@/components/select/select-item';
+import SelectItem from '@/components/select/select-item/SelectItem';
 import Image from 'next/image';
 
 const meta = {

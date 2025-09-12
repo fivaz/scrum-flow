@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import BoardSelector from './index';
+import BoardSelector from './BoardSelector';
 import { seedBoards } from '@/seeds/board';
 
 const meta = {

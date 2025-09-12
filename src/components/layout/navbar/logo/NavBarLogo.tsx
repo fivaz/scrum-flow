@@ -1,5 +1,5 @@
-import LogoType from '@/components/logo-mark';
-import LogoMark from '@/components/logo';
+import LogoType from '@/components/logo-mark/LogoType';
+import LogoMark from '@/components/logo/LogoMark';
 
 interface LogoProps {}
 

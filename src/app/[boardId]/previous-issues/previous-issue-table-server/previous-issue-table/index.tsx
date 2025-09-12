@@ -6,9 +6,9 @@ import {
 } from '@/app/[boardId]/previous-issues/previous-issue-table-server/service';
 import { format, parseISO } from 'date-fns';
 import { useForm } from 'react-hook-form';
-import ButtonWithLoading from '@/components/button-with-loading';
+import ButtonWithLoading from '@/components/button-with-loading/ButtonWithLoading';
 import { useState } from 'react';
-import EmptyState from '@/components/empty-state';
+import EmptyState from '@/components/empty-state/EmptyState';
 
 interface PreviousIssueTableProps {
   issues: DoneIssue[];

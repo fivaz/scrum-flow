@@ -1,6 +1,6 @@
-import Main from '../main';
-import NavBarSkeleton from '@/components/layout/dashboard-layout-fallback/nav-bar-skeleton';
-import Loading from '@/components/loading';
+import Main from '../main/Main';
+import NavBarSkeleton from '@/components/layout/dashboard-layout-fallback/nav-bar-skeleton/NavBarSkeleton';
+import Loading from '@/components/loading/Loading';
 
 interface DashBoardLayoutFallbackProps {}
 

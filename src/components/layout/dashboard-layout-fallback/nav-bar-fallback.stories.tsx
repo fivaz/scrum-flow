@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import DashBoardLayoutFallback from './index';
+import DashBoardLayoutFallback from './DashboardLayoutFallback';
 
 const meta = {
   component: DashBoardLayoutFallback,

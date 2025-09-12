@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import LoadingBar from '.';
+import LoadingBar from './Loading';
 
 const meta = {
   component: LoadingBar,

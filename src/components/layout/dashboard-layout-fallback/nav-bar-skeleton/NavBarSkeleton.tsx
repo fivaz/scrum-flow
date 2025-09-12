@@ -1,7 +1,7 @@
-import NavBarLogo from '../../navbar/logo';
-import NavLinks from '../../navbar/nav-links';
-import UserInfoSkeleton from './user-info-skeleton';
-import MobileMenuButton from '../../navbar/mobile-menu-button';
+import NavBarLogo from '../../navbar/logo/NavBarLogo';
+import NavLinks from '../../navbar/nav-links/NavLinks';
+import UserInfoSkeleton from './user-info-skeleton/UserInfoSkeleton';
+import MobileMenuButton from '../../navbar/mobile-menu-button/MobileMenuButton';
 
 interface NavBarSkeletonProps {
   isDemo: boolean;

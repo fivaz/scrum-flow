@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import NavBarSkeleton from './index';
+import NavBarSkeleton from './NavBarSkeleton';
 
 const meta = {
   component: NavBarSkeleton,
