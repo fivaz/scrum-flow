@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import MembersList from './index';
+import MembersList from './MembersList';
 import { seedMembers } from '@/seeds/member';
 
 const meta = {

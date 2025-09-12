@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import ScheduleForm from './index';
+import ScheduleForm from './ScheduleForm';
 import { seedMembers } from '@/seeds/member';
 import { seedSchedules } from '@/seeds/schedule';
 

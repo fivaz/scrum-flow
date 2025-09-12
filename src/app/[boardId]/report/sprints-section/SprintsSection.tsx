@@ -1,4 +1,4 @@
-import ClosedSprintPanel from '@/app/[boardId]/report/sprints-section/closed-sprint-panel';
+import ClosedSprintPanel from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/ClosedSprintPanel';
 import { getClosedSprints } from '@/lib/sprint.service';
 import { getClosedSprintsBreakThrough } from '@/app/[boardId]/report/sprints-section/service';
 import SprintAccuracyChart from '@/app/[boardId]/report/sprints-section/sprint-accuracy-chart/SprintAccuracyChart';

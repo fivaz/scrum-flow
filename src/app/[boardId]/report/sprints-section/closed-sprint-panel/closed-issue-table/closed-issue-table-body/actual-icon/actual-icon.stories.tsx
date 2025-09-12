@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import ActualIcon from './index';
+import ActualIcon from './ActualIcon';
 import { seedToDoIssues } from '@/seeds/issue';
 
 const meta = {

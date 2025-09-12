@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import ClosedIssueTableBodySkeleton from './index';
+import ClosedIssueTableBodySkeleton from './ClosedIssueTableBodySkeleton';
 
 const meta = {
   component: ClosedIssueTableBodySkeleton,

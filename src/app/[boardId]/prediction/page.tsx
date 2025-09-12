@@ -3,7 +3,7 @@ import { getCurrentBoard } from '@/lib/board.service';
 import EmptyState from '@/components/empty-state/EmptyState';
 import { Suspense } from 'react';
 import PredictionBoardServer from '@/app/[boardId]/prediction/prediction-board-server/PredictionBoardServer';
-import PredictionBoardSkeleton from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/prediction-board-skeleton';
+import PredictionBoardSkeleton from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/prediction-board-skeleton/PredictionBoardSkeleton';
 import Reload from '@/components/error/reload/Reload';
 import BoardSelectorServer from '@/components/board-selector-server/BoardSelectorServer';
 import { auth } from '@/auth';

@@ -1,5 +1,5 @@
 import { getSchedules } from '@/lib/schedule.service';
-import Calendar from '@/app/[boardId]/schedules/calendar';
+import Calendar from '@/app/[boardId]/schedules/calendar/Calendar';
 import { getMembers } from '@/lib/member.service';
 import { getAuthDataServer } from '@/lib/jira.service';
 

@@ -5,7 +5,7 @@ import timeGridPlugin from '@fullcalendar/timegrid';
 import interactionPlugin from '@fullcalendar/interaction';
 
 import Loading from '@/components/loading/Loading';
-import MembersList from '@/app/[boardId]/schedules/calendar/members-list';
+import MembersList from '@/app/[boardId]/schedules/calendar/members-list/MembersList';
 
 export default function ScheduleSkeleton() {
   return (

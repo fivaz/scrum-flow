@@ -1,7 +1,7 @@
 import { getIssuesFromSprintWithTimeSpent } from '@/lib/issue/issue-time-spent.service';
 import { ActiveSprint } from '@/lib/sprint.service';
 import { Board } from '@/lib/board.service';
-import IssueTable from '@/app/[boardId]/sprint/active-issue-table-list/active-issue-table';
+import IssueTable from '@/app/[boardId]/sprint/active-issue-table-list/active-issue-table/IssueTable';
 
 interface CurrentIssueListProps {
   board: Board;

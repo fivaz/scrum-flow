@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import ClosedIssueTable from './index';
+import ClosedIssueTable from './ClosedIssueTable';
 import { seedClosedSprintBreakThrough } from '@/seeds/sprint';
 
 const meta = {

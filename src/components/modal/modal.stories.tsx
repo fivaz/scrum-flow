@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 import Modal from './Modal';
 
-import ScheduleForm from '@/app/[boardId]/schedules/calendar/schedule-form';
+import ScheduleForm from '@/app/[boardId]/schedules/calendar/schedule-form/ScheduleForm';
 import { seedMembers } from '@/seeds/member';
 
 const meta = {

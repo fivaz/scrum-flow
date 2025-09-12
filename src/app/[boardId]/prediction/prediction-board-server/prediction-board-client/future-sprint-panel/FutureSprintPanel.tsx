@@ -2,7 +2,7 @@ import { Sprint } from '@/lib/sprint.service';
 import { IssueWithTimeSpent } from '@/lib/issue/issue.service';
 import { Schedule } from '@/lib/schedule.service';
 import { Member } from '@/lib/member.service';
-import MembersTimeList from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/future-sprint-panel/members-time-list';
+import MembersTimeList from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/future-sprint-panel/members-time-list/MembersTimeList';
 import { ReactNode, useState } from 'react';
 import { getSumOfEstimations } from '@/app/[boardId]/report/sprint-effort';
 import { formatMilliseconds } from '@/lib/formatters';

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import ClosedSprintHeader from './index';
+import ClosedSprintHeader from './ClosedSprintHeader';
 import { seedClosedSprintBreakThrough } from '@/seeds/sprint';
 
 const meta = {

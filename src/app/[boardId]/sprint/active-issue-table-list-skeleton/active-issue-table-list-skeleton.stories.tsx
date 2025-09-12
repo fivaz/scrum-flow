@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import ActiveIssueTableListSkeleton from './index';
+import ActiveIssueTableListSkeleton from './ActiveIssueTableListSkeleton';
 
 const meta = {
   component: ActiveIssueTableListSkeleton,

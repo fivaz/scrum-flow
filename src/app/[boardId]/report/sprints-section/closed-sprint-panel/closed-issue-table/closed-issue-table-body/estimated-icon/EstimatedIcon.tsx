@@ -2,7 +2,7 @@
 import classNames from 'classnames';
 import { CalendarIcon } from '@heroicons/react/24/outline';
 import { Tooltip } from 'react-tooltip';
-import { IssueBreakThrough } from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/closed-issue-table/closed-issue-table-body';
+import { IssueBreakThrough } from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/closed-issue-table/closed-issue-table-body/ClosedIssueTableBody';
 
 interface EstimatedIconProps {
   issue: IssueBreakThrough;

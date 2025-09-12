@@ -2,10 +2,10 @@
 import { useState, useEffect } from 'react';
 import { Schedule, ScheduleSchema } from '@/lib/schedule.service';
 import { Member } from '@/lib/member.service';
-import CalendarCore from '@/app/[boardId]/schedules/calendar/calendar-core';
+import CalendarCore from '@/app/[boardId]/schedules/calendar/calendar-core/CalendarCore';
 import { handleMemberSelect } from '@/app/[boardId]/schedules/calendar/service';
-import MembersList from '@/app/[boardId]/schedules/calendar/members-list';
-import ScheduleForm from '@/app/[boardId]/schedules/calendar/schedule-form';
+import MembersList from '@/app/[boardId]/schedules/calendar/members-list/MembersList';
+import ScheduleForm from '@/app/[boardId]/schedules/calendar/schedule-form/ScheduleForm';
 import Modal from '@/components/modal/Modal';
 import { validateData } from '@/lib/jira.service';
 import { z } from 'zod';

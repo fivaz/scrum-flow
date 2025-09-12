@@ -1,9 +1,9 @@
 'use client';
 import { useState } from 'react';
 import { Schedule } from '@/lib/schedule.service';
-import MembersList from './members-list';
+import MembersList from './members-list/MembersList';
 import { Member } from '@/lib/member.service';
-import CalendarCore from '@/app/[boardId]/schedules/calendar/calendar-core';
+import CalendarCore from '@/app/[boardId]/schedules/calendar/calendar-core/CalendarCore';
 import {
   handleAddOrEditSchedule,
   handleDeleteSchedule,
@@ -11,7 +11,7 @@ import {
 } from '@/app/[boardId]/schedules/calendar/service';
 import dynamic from 'next/dynamic';
 
-const ScheduleForm = dynamic(() => import('./schedule-form'), { ssr: false });
+const ScheduleForm = dynamic(() => import('./schedule-form/ScheduleForm'), { ssr: false });
 const Modal = dynamic(() => import('@/components/modal/Modal'), { ssr: false });
 
 interface CalendarProps {

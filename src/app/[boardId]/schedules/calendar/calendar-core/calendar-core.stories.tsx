@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import CalendarCore from './index';
+import CalendarCore from './CalendarCore';
 import { seedSchedules } from '@/seeds/schedule';
 import { seedMembers } from '@/seeds/member';
 

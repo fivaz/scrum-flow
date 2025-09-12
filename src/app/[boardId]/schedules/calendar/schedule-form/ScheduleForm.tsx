@@ -12,7 +12,7 @@ import {
   ScheduleInSchema,
 } from '@/app/[boardId]/schedules/calendar/schedule-form/service';
 import Image from 'next/image';
-import DaysCheckboxes from './days-checkboxes';
+import DaysCheckboxes from './days-checkboxes/DaysCheckboxes';
 import SelectItem from '@/components/select/select-item/SelectItem';
 import ButtonWithLoading from '@/components/button-with-loading/ButtonWithLoading';
 

@@ -1,6 +1,6 @@
 import { parseISO, format } from 'date-fns';
 import { formatSprintDuration } from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/closed-sprint-header/closed-sprint-header-stats/service';
-import ClosedSprintHeaderStats from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/closed-sprint-header/closed-sprint-header-stats';
+import ClosedSprintHeaderStats from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/closed-sprint-header/closed-sprint-header-stats/ClosedSprintHeaderStats';
 import { SprintBreakThrough } from '@/app/[boardId]/report/sprints-section/service';
 
 interface ClosedSprintHeaderProps {

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import Checkboxes from './index';
+import Checkboxes from './DaysCheckboxes';
 
 const meta = {
   component: Checkboxes,

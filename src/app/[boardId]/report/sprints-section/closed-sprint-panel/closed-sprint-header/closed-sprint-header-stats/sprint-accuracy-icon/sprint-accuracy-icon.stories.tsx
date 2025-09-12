@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import AccuracyIcon from './index';
+import AccuracyIcon from './SprintAccuracyIcon';
 
 const meta = {
   component: AccuracyIcon,

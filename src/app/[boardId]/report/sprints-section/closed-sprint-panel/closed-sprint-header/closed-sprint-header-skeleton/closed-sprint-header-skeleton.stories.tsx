@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import ClosedSprintHeaderSkeleton from './index';
+import ClosedSprintHeaderSkeleton from './ClosedSprintHeaderSkeleton';
 
 const meta = {
   component: ClosedSprintHeaderSkeleton,

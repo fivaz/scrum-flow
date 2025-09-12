@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import IssueTimeSpentByPoint from './index';
+import IssueTimeSpentByPoint from './IssueTimeSpentByPoint';
 import { seedToDoIssues } from '@/seeds/issue';
 
 const meta = {

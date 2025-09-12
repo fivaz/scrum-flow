@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import PredictionBoardSkeleton from './index';
+import PredictionBoardSkeleton from './PredictionBoardSkeleton';
 
 const meta = {
   component: PredictionBoardSkeleton,

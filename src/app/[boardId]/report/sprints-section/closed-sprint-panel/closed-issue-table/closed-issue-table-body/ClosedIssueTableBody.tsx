@@ -1,12 +1,12 @@
 import { SprintBreakThrough } from '@/app/[boardId]/report/sprints-section/service';
 import { formatTimeSpent } from '@/lib/formatters';
-import EstimatedIcon from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/closed-issue-table/closed-issue-table-body/estimated-icon';
-import ActualIcon from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/closed-issue-table/closed-issue-table-body/actual-icon';
+import EstimatedIcon from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/closed-issue-table/closed-issue-table-body/estimated-icon/EstimatedIcon';
+import ActualIcon from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/closed-issue-table/closed-issue-table-body/actual-icon/ActualIcon';
 import {
   getSumOfTimeSpent,
   getTimeByPoint,
 } from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/closed-sprint-header/closed-sprint-header-stats/service';
-import IssueTimeSpentByPoint from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/closed-issue-table/closed-issue-table-body/issue-time-spent-by-point';
+import IssueTimeSpentByPoint from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/closed-issue-table/closed-issue-table-body/issue-time-spent-by-point/IssueTimeSpentByPoint';
 import { getSumOfEstimations } from '@/app/[boardId]/report/sprint-effort';
 import { actualIconUncompletedExampleId } from '@/app/demo/report/steps';
 import classNames from 'classnames';

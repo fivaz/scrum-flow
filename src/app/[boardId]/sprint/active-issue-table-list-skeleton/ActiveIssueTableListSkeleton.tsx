@@ -1,4 +1,4 @@
-import ActiveIssueTableSkeleton from '@/app/[boardId]/sprint/active-issue-table-list/active-issue-table/active-issue-table-skeleton';
+import ActiveIssueTableSkeleton from '@/app/[boardId]/sprint/active-issue-table-list/active-issue-table/active-issue-table-skeleton/ActiveIssueTableSkeleton';
 
 interface ActiveIssueTableSkeletonProps {}
 

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import SprintPanel from './index';
+import SprintPanel from './SprintPanel';
 
 const meta = {
   component: SprintPanel,

@@ -1,6 +1,6 @@
 import { Member } from '@/lib/member.service';
 import Image from 'next/image';
-import { formatTimeAvailable } from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/future-sprint-panel/members-time-list';
+import { formatTimeAvailable } from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/future-sprint-panel/members-time-list/MembersTimeList';
 import { teamItemCheckBoxExampleId } from '@/app/demo/prediction/steps';
 
 interface MemberTimeRowProps {

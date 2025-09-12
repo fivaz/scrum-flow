@@ -4,7 +4,7 @@ import { driver } from 'driver.js';
 import { steps } from './steps';
 import SprintAccuracyChart from '@/app/[boardId]/report/sprints-section/sprint-accuracy-chart/SprintAccuracyChart';
 import { demoPreviousSprints } from '@/app/demo/lib/previous-sprints';
-import ClosedSprintPanel from '@/app/[boardId]/report/sprints-section/closed-sprint-panel';
+import ClosedSprintPanel from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/ClosedSprintPanel';
 
 export default function DemoReportPage() {
   useEffect(() => {

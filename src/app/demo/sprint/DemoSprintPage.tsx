@@ -2,8 +2,8 @@
 import { useEffect } from 'react';
 import { driver } from 'driver.js';
 import { currentSprintIssues, steps } from './steps';
-import SprintPanel from '@/app/[boardId]/sprint/active-issue-table-list/sprint-panel';
-import IssueTable from '@/app/[boardId]/sprint/active-issue-table-list/active-issue-table';
+import SprintPanel from '@/app/[boardId]/sprint/active-issue-table-list/sprint-panel/SprintPanel';
+import IssueTable from '@/app/[boardId]/sprint/active-issue-table-list/active-issue-table/IssueTable';
 import { ActiveSprint } from '@/lib/sprint.service';
 import { IssueWithTimeSpent } from '@/lib/issue/issue.service';
 

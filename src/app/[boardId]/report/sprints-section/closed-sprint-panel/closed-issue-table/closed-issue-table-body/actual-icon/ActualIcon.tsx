@@ -2,7 +2,7 @@
 import classNames from 'classnames';
 import { CheckIcon } from '@heroicons/react/24/solid';
 import { Tooltip } from 'react-tooltip';
-import { IssueBreakThrough } from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/closed-issue-table/closed-issue-table-body';
+import { IssueBreakThrough } from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/closed-issue-table/closed-issue-table-body/ClosedIssueTableBody';
 
 interface ActualIconProps {
   issue: IssueBreakThrough;

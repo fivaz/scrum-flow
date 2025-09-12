@@ -4,7 +4,7 @@ import {
   getSumOfTimeSpent,
   getTimeByPointFormatted,
 } from '@/app/[boardId]/report/sprints-section/closed-sprint-panel/closed-sprint-header/closed-sprint-header-stats/service';
-import SprintAccuracyIcon from './sprint-accuracy-icon';
+import SprintAccuracyIcon from './sprint-accuracy-icon/SprintAccuracyIcon';
 import { formatMilliseconds } from '@/lib/formatters';
 import { sprintHeaderExampleId } from '@/app/demo/report/steps';
 

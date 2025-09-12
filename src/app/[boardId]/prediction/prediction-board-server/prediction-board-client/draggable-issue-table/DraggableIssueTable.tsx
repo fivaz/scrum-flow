@@ -1,5 +1,5 @@
 import { IssueWithTimeSpent } from '@/lib/issue/issue.service';
-import DraggableIssueRow from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/draggable-issue-table/draggable-issue-row';
+import DraggableIssueRow from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/draggable-issue-table/draggable-issue-row/DraggableIssueRow';
 import { useDrop } from 'react-dnd';
 import { newSprintBoardId } from '@/app/demo/prediction/steps';
 

@@ -1,7 +1,7 @@
 import { Member } from '@/lib/member.service';
 import { Disclosure } from '@headlessui/react';
 import { ChevronUpIcon } from '@heroicons/react/20/solid';
-import MemberTimeRow from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/future-sprint-panel/members-time-list/member-time-row';
+import MemberTimeRow from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/future-sprint-panel/members-time-list/member-time-row/MemberTimeRow';
 
 import { ReactNode } from 'react';
 import { formatMilliseconds } from '@/lib/formatters';
