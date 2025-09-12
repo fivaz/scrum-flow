@@ -1,15 +1,15 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import GoToDashboardButton from './index';
+import GoToDemoButton from './GoToDemoButton';
 
 const meta = {
-  component: GoToDashboardButton,
+  component: GoToDemoButton,
   parameters: {
     layout: 'centered',
   },
   tags: ['autodocs'],
   argTypes: {},
-} satisfies Meta<typeof GoToDashboardButton>;
+} satisfies Meta<typeof GoToDemoButton>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

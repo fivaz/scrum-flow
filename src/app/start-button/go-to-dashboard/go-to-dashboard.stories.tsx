@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
-import GoToDashboardButton from './index';
+import GoToDashboardButton from './GoToDashboardButton';
 
 const meta = {
   component: GoToDashboardButton,

@@ -6,7 +6,7 @@ import LoginButton from '@/app/start-button/login-button/LoginButton';
 import Image from 'next/image';
 import UserInfoServer from '@/components/user-info-server';
 import DemoBanner from '@/components/demo-banner';
-import GoToDemoButton from '@/app/start-button/go-to-demo';
+import GoToDemoButton from '@/app/start-button/go-to-demo/GoToDemoButton';
 
 const features = [
   {
