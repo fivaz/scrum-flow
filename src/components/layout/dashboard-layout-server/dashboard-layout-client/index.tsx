@@ -3,7 +3,7 @@ import { usePathname } from 'next/navigation';
 import { ReactNode } from 'react';
 import { Session } from 'next-auth';
 import Main from '../../main';
-import NavBar from '@/components/layout/dashboard-layout-server/dashboard-layout-client/nav-bar';
+import NavBar from '@/components/layout/dashboard-layout-server/dashboard-layout-client/nav-bar/NavBar';
 
 interface DashboardLayoutClientProps {
   session: Session;

@@ -1,4 +1,4 @@
-import UserInfo from '@/components/layout/dashboard-layout-server/dashboard-layout-client/nav-bar/user-info';
+import UserInfo from '@/components/layout/dashboard-layout-server/dashboard-layout-client/nav-bar/user-info/UserInfo';
 import { auth } from '@/auth';
 
 interface UserInfoServerProps {}
