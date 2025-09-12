@@ -9,16 +9,16 @@ export default function PredictionBoardSkeleton({}: PredictionBoardSkeletonProps
         <div>
           <h3 className="flex gap-2 items-center text-lg leading-6 font-medium text-gray-700 mb-2">
             <span>Sprint :</span>
-            <div className="h-3 bg-gray-200 rounded-full dark:bg-gray-700 w-[230px]" />
+            <div className="h-3 bg-gray-200 rounded-full  w-[230px]" />
           </h3>
           <div className="text-sm text-gray-500">
             <div className="flex gap-2 items-center">
               <span>Début :</span>
-              <div className="h-2 bg-gray-200 rounded-full dark:bg-gray-700 w-[150px]" />
+              <div className="h-2 bg-gray-200 rounded-full  w-[150px]" />
             </div>
             <div className="flex gap-2 items-center">
               <span>Fin :</span>
-              <div className="h-2 bg-gray-200 rounded-full dark:bg-gray-700 w-[150px]" />
+              <div className="h-2 bg-gray-200 rounded-full  w-[150px]" />
             </div>
           </div>
         </div>
@@ -26,12 +26,11 @@ export default function PredictionBoardSkeleton({}: PredictionBoardSkeletonProps
           <div className="flex gap-2 items-center">
             Story points:{' '}
             <span className="font-bold">
-              <div className="h-2 bg-gray-200 rounded-full dark:bg-gray-700 w-[150px]" />
+              <div className="h-2 bg-gray-200 rounded-full  w-[150px]" />
             </span>
           </div>
           <div className="flex gap-2 items-center">
-            Temps nécessaire estimé:{' '}
-            <div className="h-2 bg-gray-200 rounded-full dark:bg-gray-700 w-[150px]" />
+            Temps nécessaire estimé: <div className="h-2 bg-gray-200 rounded-full  w-[150px]" />
           </div>
         </div>
       </div>
@@ -41,7 +40,7 @@ export default function PredictionBoardSkeleton({}: PredictionBoardSkeletonProps
         <div className="flex items-center gap-5">
           <div className="flex gap-2 items-center">
             temps disponible de l&apos;équipe:{' '}
-            <div className="h-2 bg-gray-200 rounded-full dark:bg-gray-700 w-[50px]" />
+            <div className="h-2 bg-gray-200 rounded-full  w-[50px]" />
           </div>
           <ChevronUpIcon className="h-5 w-5" />
         </div>

@@ -1,8 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 import PreviousIssueTable from './index';
 import { seedDoneIssues } from '@/seeds/issue';
-import { seedSession } from '@/seeds/session';
 
 const meta = {
   component: PreviousIssueTable,
@@ -20,6 +19,5 @@ export const Primary: Story = {
   args: {
     issues: seedDoneIssues,
     cloudId: '',
-    session: seedSession,
   },
 };

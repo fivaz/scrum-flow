@@ -1,9 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 import Calendar from './index';
 import { seedMembers } from '@/seeds/member';
 import { seedSchedules } from '@/seeds/schedule';
-import { seedSession } from '@/seeds/session';
 
 const meta = {
   component: Calendar,
@@ -25,6 +24,5 @@ export const Primary: Story = {
     members: seedMembers,
     currentSchedules: seedSchedules,
     cloudId: '',
-    session: seedSession,
   },
 };

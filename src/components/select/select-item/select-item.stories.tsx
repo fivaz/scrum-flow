@@ -1,8 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 import SelectItem from './index';
 
-import { Story } from '@storybook/blocks';
 import { seedBoards } from '@/seeds/board';
 import Select from '@/components/select';
 import Image from 'next/image';
@@ -27,7 +26,7 @@ function SelectItemWrapper() {
           <Image
             src={seedBoards[0].location.avatarURI}
             alt="member"
-            className="flex-shrink-0 h-6 w-6 rounded-full"
+            className="shrink-0 h-6 w-6 rounded-full"
             width={24}
             height={24}
           />

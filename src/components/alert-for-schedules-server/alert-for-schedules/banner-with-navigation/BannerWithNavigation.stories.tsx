@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 import { boardPages } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 import BannerWithNavigation from './index';

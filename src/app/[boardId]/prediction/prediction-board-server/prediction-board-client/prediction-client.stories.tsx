@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 import PredictionBoardClient from './index';
 import { seedDoingIssues, seedToDoIssues } from '@/seeds/issue';

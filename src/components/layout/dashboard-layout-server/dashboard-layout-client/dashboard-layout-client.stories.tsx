@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 
 import DashboardLayoutClient from './index';
 import { seedSession } from '@/seeds/session';

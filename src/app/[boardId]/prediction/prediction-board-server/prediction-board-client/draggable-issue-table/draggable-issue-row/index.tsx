@@ -18,7 +18,13 @@ export default function DraggableIssueRow({ issue }: DraggableIssueRowProps) {
   });
 
   return (
-    <tr ref={drag} style={{ opacity: isDragging ? 0.5 : 1, cursor: 'move' }}>
+    <tr
+      ref={(node) => {
+        if (node) {
+          drag(node);
+        }
+      }}
+      style={{ opacity: isDragging ? 0.5 : 1, cursor: 'move' }}>
       <td className="max-w-0 w-6/12 px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 capitalize truncate text-left">
         {issue.key} - {issue.fields.summary}
       </td>

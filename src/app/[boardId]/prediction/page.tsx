@@ -5,22 +5,23 @@ import { Suspense } from 'react';
 import PredictionBoardServer from '@/app/[boardId]/prediction/prediction-board-server';
 import PredictionBoardSkeleton from '@/app/[boardId]/prediction/prediction-board-server/prediction-board-client/prediction-board-skeleton';
 import Reload from '@/components/error/reload';
-import { getServerSession } from 'next-auth/next';
-import authOptions from '@/app/api/auth/[...nextauth]/auth-options';
 import BoardSelectorServer from '@/components/board-selector-server';
+import { auth } from '@/auth';
 
 interface PredictionPageProps {
-  searchParams: {
+  searchParams: Promise<{
     attempt: string | undefined;
-  };
-  params: {
+  }>;
+  params: Promise<{
     boardId: string | undefined;
-  };
+  }>;
 }
 
-export default async function PredictionPage({ params, searchParams }: PredictionPageProps) {
+export default async function PredictionPage(props: PredictionPageProps) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   try {
-    const session = await getServerSession(authOptions);
+    const session = await auth();
     if (!session) {
       return;
     }

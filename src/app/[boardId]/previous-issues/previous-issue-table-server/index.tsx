@@ -1,7 +1,6 @@
 import { Board } from '@/lib/board.service';
 import { getPreviousIssues } from '@/app/[boardId]/previous-issues/previous-issue-table-server/service';
 import PreviousIssueTable from '@/app/[boardId]/previous-issues/previous-issue-table-server/previous-issue-table';
-import { Session } from 'next-auth';
 import PaginationTab from '@/components/pagination-tab';
 import { boardPages } from '@/components/layout/dashboard-layout-server/dashboard-layout-client/service';
 
@@ -9,7 +8,6 @@ interface PreviousIssueTableProps {
   board: Board;
   accessToken: string;
   cloudId: string;
-  session: Session;
   page: number;
 }
 
@@ -17,7 +15,6 @@ export default async function PreviousIssueTableServer({
   board,
   accessToken,
   cloudId,
-  session,
   page,
 }: PreviousIssueTableProps) {
   const maxResults = 20;
@@ -30,7 +27,7 @@ export default async function PreviousIssueTableServer({
   return (
     <div className="flex flex-col items-center gap-3">
       <div className="w-full">
-        <PreviousIssueTable issues={issues} cloudId={cloudId} session={session} />
+        <PreviousIssueTable issues={issues} cloudId={cloudId} />
       </div>
       <PaginationTab
         total={total}

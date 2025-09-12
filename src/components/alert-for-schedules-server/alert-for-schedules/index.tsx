@@ -12,8 +12,8 @@ export default function AlertForSchedules({ schedules }: AlertForSchedulesProps)
 
   return (
     <Notification show={show} setShow={setShow}>
-      Vous devez aller dans le plan d&apos;horaires et ajouter les heures de travail des membres de
-      votre équipe pour calculer le temps passé sur un ticket.
+      Vous devez aller dans l&apos;onglet &#34;Programme de travail&#34; et ajouter les heures de
+      travail des membres de votre équipe pour calculer le temps passé sur un ticket.
     </Notification>
   );
 }

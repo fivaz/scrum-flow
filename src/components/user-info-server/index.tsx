@@ -1,11 +1,10 @@
-import authOptions from '@/app/api/auth/[...nextauth]/auth-options';
 import UserInfo from '@/components/layout/dashboard-layout-server/dashboard-layout-client/nav-bar/user-info';
-import { getServerSession } from 'next-auth/next';
+import { auth } from '@/auth';
 
 interface UserInfoServerProps {}
 
 export default async function UserInfoServer({}: UserInfoServerProps) {
-  const session = await getServerSession(authOptions);
+  const session = await auth();
 
   return session && <UserInfo session={session} />;
 }

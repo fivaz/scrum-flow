@@ -204,7 +204,7 @@ test('getTimeInProgressInSprint', () => {
               from: '13',
               fromString: 'SCRUM Sprint 9',
               to: '',
-              toString: '',
+              toString: '' as string & (() => string),
             },
           ],
         },

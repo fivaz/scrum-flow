@@ -1,5 +1,3 @@
-import AtlassianProvider from 'next-auth/providers/atlassian';
-
 const JIRA_API_CLASSIC_SCOPES =
   'read:jira-work ' +
   'manage:jira-project ' +
@@ -43,12 +41,4 @@ const SCOPES_THAT_I_MIGHT_NEED =
   'read:remote-link:jira-software ' +
   'write:remote-link:jira-software ';
 
-export const atlassianProvider = AtlassianProvider({
-  clientId: process.env.ATLASSIAN_CLIENT_ID as string,
-  clientSecret: process.env.ATLASSIAN_CLIENT_SECRET as string,
-  authorization: {
-    params: {
-      scope: `${JIRA_API_CLASSIC_SCOPES}${USER_IDENTITY_API_CLASSIC_SCOPES}${SCOPE_FOR_REFRESH_TOKEN}${NECESSARY_GRANULAR_SCOPES}${SCOPES_THAT_I_MIGHT_NEED}`,
-    },
-  },
-});
+export const jira_scopes = `${JIRA_API_CLASSIC_SCOPES}${USER_IDENTITY_API_CLASSIC_SCOPES}${SCOPE_FOR_REFRESH_TOKEN}${NECESSARY_GRANULAR_SCOPES}${SCOPES_THAT_I_MIGHT_NEED}`;
