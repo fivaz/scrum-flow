@@ -38,3 +38,41 @@ It provides advanced data analysis, predictive insights, and interactive dashboa
    ```bash
    git clone https://github.com/fivaz/scrum-flow.git
    cd scrum-flow
+   ```
+
+---
+
+## 🔧 Environment Variables
+Create a `.env` file in the project root and provide the following variables:
+
+- NEXTAUTH_SECRET
+  - What: Secret used by NextAuth.js to sign/encrypt session tokens and cookies.
+  - How to set: It can be generated automatically by running: `npx auth`.
+- NEXTAUTH_URL
+  - What: The public URL of your Next.js app.
+  - Local example: `http://localhost:3000`.
+- AUTH_ATLASSIAN_ID and AUTH_ATLASSIAN_SECRET
+  - What: OAuth 2.0 Client ID and Client Secret for Atlassian (Jira) integration.
+  - How to get: Create an OAuth 2.0 integration in the Atlassian Developer Console and copy the Client ID and Client Secret.
+- NEXT_PUBLIC_BACKEND_URL
+  - What: Base URL of the Scrum-Flow backend API. This is exposed to the browser (NEXT_PUBLIC).
+  - Local example: `http://localhost:8000`.
+
+Example `.env` content:
+
+```bash
+# NextAuth
+NEXTAUTH_SECRET="<generated-by-npx-auth>"  # You can run: npx auth
+NEXTAUTH_URL="http://localhost:3000"       # Use your deployed URL in production
+
+# Atlassian OAuth (Jira)
+AUTH_ATLASSIAN_ID="<your-atlassian-oauth-client-id>"
+AUTH_ATLASSIAN_SECRET="<your-atlassian-oauth-client-secret>"
+
+# Backend API
+NEXT_PUBLIC_BACKEND_URL="http://localhost:8000"  # Use your backend URL in production
+```
+
+Notes:
+- In production, set NEXTAUTH_URL to your deployed frontend URL (e.g., https://scrum-flow.example.com).
+- When creating the Atlassian OAuth app, ensure redirect/callback URLs in the Atlassian Developer Console is [origin]/api/auth/callback/atlassian in which ***origin*** match your NEXTAUTH_URL callbacks configured in this app.
