@@ -33,7 +33,7 @@ async function getCloudIdClient(accessToken: string): Promise<string> {
 
   const response = await res.json();
 
-  const [validatedData] = validateData(
+  const validatedArray = validateData(
     z.array(
       z.object({
         id: z.string(),
@@ -42,6 +42,17 @@ async function getCloudIdClient(accessToken: string): Promise<string> {
     ),
     response
   );
+
+  if (validatedArray.length === 0) {
+    const errorMsg =
+      'Your Atlassian token has no accessible resources (Cloud IDs). This often means the required product scopes (e.g., read:jira-work) were not granted during authorization.';
+    console.error(errorMsg);
+    // You should throw an error here since you can't proceed without a Cloud ID
+    throw new Error(errorMsg);
+  }
+
+  // Extract the first element after confirming it exists
+  const [validatedData] = validatedArray;
 
   return validatedData.id;
 }
@@ -108,14 +119,14 @@ export async function callApi(
   const res = await fetch(url, options);
 
   if (!res.ok) {
+    console.log('res.status', res.status);
+    console.log('res.statusText', res.statusText);
+    console.error(`failed fetch from ${url}`, await res.text());
     if (res.status === 401) {
       throw new UnauthorizedError(
         "You don't have permission to access this resource, your token is probably invalid"
       );
     }
-    console.log('res.status', res.status);
-    console.log('res.statusText', res.statusText);
-    console.error(`failed fetch from ${url}`, await res.text());
     throw Error(`Failed to fetch from ${path}`);
   }
 
